@@ -1151,6 +1151,20 @@ def build_split_pages(en):
 
 
 def build_legal_pages(en):
+    def legal_nav_pills(current_slug):
+        items = [
+            ("about", "About PhotoKB"),
+            ("contact", "Contact & Bug Reports"),
+            ("privacy-policy", "Privacy & RAM Ledger"),
+            ("disclaimer", "Portal Disclaimer"),
+            ("terms", "Terms of Service"),
+        ]
+        pills = []
+        for s, label in items:
+            cur = ' aria-current="page"' if s == current_slug else ""
+            pills.append(f'<a href="/{s}/"{cur}>{label}</a>')
+        return f'<nav class="legal-pill-nav" aria-label="Trust and policy pages">{"".join(pills)}</nav>'
+
     def legal_shell(slug, nav_key, crumb, title, desc, schema_obj, body):
         url = f"{BASE}/{slug}/"
         return f"""<!DOCTYPE html>
@@ -1176,7 +1190,7 @@ def build_legal_pages(en):
 {head_icons_html()}
   <script type="application/ld+json">{json.dumps(schema_obj, ensure_ascii=False)}</script>
 </head>
-<body data-page="legal">
+<body data-page="legal" data-legal-page="{slug}">
 {header_html(nav_key, "en", en)}
   <main class="container">
     <nav class="breadcrumb-bar" aria-label="Breadcrumb">
@@ -1184,9 +1198,10 @@ def build_legal_pages(en):
       <span aria-hidden="true">/</span>
       <span>{html_lib.escape(crumb)}</span>
     </nav>
-    <section class="section-card">
+    <article class="editorial-article">
+{legal_nav_pills(slug)}
 {body}
-    </section>
+    </article>
   </main>
 {footer_html(en)}
 {SITE_SCRIPTS}
@@ -1223,13 +1238,13 @@ def build_legal_pages(en):
                 "@type": "AboutPage",
                 "@id": f"{BASE}/about/#webpage",
                 "url": f"{BASE}/about/",
-                "name": f'About Us | {en["brand_name"]}',
+                "name": f'About {en["brand_name"]} | Client-Side Binary KB Architecture',
                 "isPartOf": {"@id": f"{BASE}/#website"},
                 "mainEntity": {"@id": f"{BASE}/#person"},
                 "about": {"@id": f"{BASE}/#organization"},
                 "datePublished": LAST_UPDATED_ISO,
                 "dateModified": LAST_UPDATED_ISO,
-                "description": "Meet Akshay Pimple, creator of PhotoKB. Learn how our client-side binary-search KB compressor, DPI unit converter, and ZIP/PDF builders protect privacy.",
+                "description": "Why Akshay Pimple built PhotoKB: solving exam-portal upload rejections, binary KB undershoots, and remote ID-card privacy leaks inside pure browser Canvas.",
             },
             {
                 "@type": "BreadcrumbList",
@@ -1241,25 +1256,80 @@ def build_legal_pages(en):
             },
         ],
     }
-    about_body = f"""      <h1>About Us | {en["brand_name"]}</h1>
-      <p><em>Last updated: {LAST_UPDATED}</em></p>
-      <p><strong>{en["brand_name"]}</strong> (<code>{BASE}/</code>) is engineered and maintained by <strong>Akshay Pimple</strong>, an independent software developer building fast, privacy-first browser utilities. Traditional online photo KB resizers upload private ID scans and portraits to remote servers, clutter screens with intrusive overlays, or silently destroy sharpness by undershooting a 20 KB target down to 6 KB. PhotoKB eliminates those failures with zero-dependency HTML5 Canvas tools running completely in device memory.</p>
+    about_body = f"""      <div class="legal-hero-split">
+        <div>
+          <span class="legal-kicker">Engineering Spec &amp; Founder Note</span>
+          <h1>Why {en["brand_name"]} Exists &amp; How It Hits Exact KB Limits</h1>
+          <p><em>Last updated: {LAST_UPDATED}</em></p>
+          <p><strong>{en["brand_name"]}</strong> (<code>{BASE}/</code>) was created by independent software developer <strong>Akshay Pimple</strong> after testing more than a dozen popular photo KB compressors for government exams and visa applications and seeing the same three failures everywhere: tools crashing mid-batch, forcing private Aadhaar or passport scans onto unknown cloud servers, or shrinking a crisp 20 KB portrait down to an unreadable 7 KB blur.</p>
+          <p>Instead of piping sensitive documents through backend queues, {en["brand_name"]} compiles every binary-search pass, DPI unit conversion, white-background threshold pass, CRC-32 PKZIP archive, and PDF 1.4 export strictly inside your browser's RAM.</p>
+        </div>
+        <aside class="spec-card" aria-label="PhotoKB Runtime Architecture Specs">
+          <h2>Runtime Architecture Sheet</h2>
+          <ul class="spec-list">
+            <li class="spec-row"><span>Developer</span><strong><a href="https://akshaypimple8805.github.io/" target="_blank" rel="noopener">Akshay Pimple</a></strong></li>
+            <li class="spec-row"><span>Processing Location</span><strong>100% Local HTML5 Canvas RAM</strong></li>
+            <li class="spec-row"><span>Server Image Uploads</span><strong>Zero Bytes Transmitted</strong></li>
+            <li class="spec-row"><span>Compression Solver</span><strong>11-Step Binary Search (0.96 to 0.08)</strong></li>
+            <li class="spec-row"><span>Min-KB Byte Padding</span><strong>JPEG COM / PNG tEXt / WebP JUNK</strong></li>
+            <li class="spec-row"><span>Batch &amp; Document Output</span><strong>Up to 20 Photos (ZIP / PDF 1.4)</strong></li>
+            <li class="spec-row"><span>Support SLA</span><strong>Worldwide Remote (24 to 48h)</strong></li>
+          </ul>
+        </aside>
+      </div>
 
-      <h2>1. Client-Side Engineering &amp; Verification Methodology</h2>
-      <p>Every function inside <code>js/kb-engine.js</code> is deterministic, inspectable in browser DevTools, and verified by automated unit tests:</p>
-      <ul>
-        <li><strong>11-Step Binary-Search KB Compression:</strong> <code>encodeExactKB()</code> searches JPEG and WebP quality between <code>0.96</code> and <code>0.08</code> at your requested pixel grid first, selecting the highest quality that fits under your KB limit before gently scaling dimensions only when necessary.</li>
-        <li><strong>Precision Unit &amp; 300 DPI Geometry:</strong> <code>toPixels()</code> converts <code>px</code>, <code>cm</code>, <code>mm</code>, and <code>in</code> cleanly using exact <code>2.54 cm/in</code> constants so <code>3.5 x 4.5 cm @ 300 DPI</code> maps accurately to <code>413 x 531 px</code>.</li>
-        <li><strong>Zero-Dependency Padding, ZIP &amp; PDF 1.4:</strong> <code>padImageBytesToMinKB()</code> enforces minimum KB limits with valid JPEG COM or PNG <code>tEXt</code> chunks, while <code>buildZipBlob()</code> and <code>buildPdfBlob()</code> create CRC-32 PKZIP archives and valid PDF 1.4 documents locally.</li>
-      </ul>
+      <h2>Inside the PhotoKB Engine (4 Core Modules)</h2>
+      <div class="legal-bento-grid">
+        <div class="legal-bento-card">
+          <span class="legal-kicker">Module 01</span>
+          <h3>Dimension-Preserving KB Solver</h3>
+          <p><code>encodeExactKB()</code> in <code>js/kb-engine.js</code> runs an 11-iteration binary search across JPEG and WebP encoding quality before touching your pixel dimensions, preserving crisp ID numbers and signatures instead of aggressively downscaling first.</p>
+        </div>
+        <div class="legal-bento-card">
+          <span class="legal-kicker">Module 02</span>
+          <h3>Physical Print &amp; 300 DPI Geometry</h3>
+          <p><code>toPixels()</code> converts centimeters, millimeters, and inches at 72, 96, 150, or 300 DPI using exact <code>2.54 cm/in</code> constants, mapping <code>3.5 x 4.5 cm @ 300 DPI</code> straight to <code>413 x 531 px</code> and <code>2 x 2 in</code> to <code>600 x 600 px</code>.</p>
+        </div>
+        <div class="legal-bento-card">
+          <span class="legal-kicker">Module 03</span>
+          <h3>Minimum-KB Container Padding</h3>
+          <p>When portals reject undersized scans (such as requiring 20 KB to 50 KB), <code>padImageBytesToMinKB()</code> lifts the byte count safely with standards-compliant JPEG <code>0xFF 0xFE</code> COM, PNG <code>tEXt</code> CRC-32, or WebP <code>JUNK</code> chunks with zero facial blur.</p>
+        </div>
+        <div class="legal-bento-card">
+          <span class="legal-kicker">Module 04</span>
+          <h3>Paper Cleaner, PKZIP &amp; PDF 1.4</h3>
+          <p>Signature scans on dim paper pass through luminance thresholding inside <code>applyBackgroundWhitener()</code>, while <code>buildZipBlob()</code> and <code>buildPdfBlob()</code> package single or batch files without CDN dependencies.</p>
+        </div>
+      </div>
 
-      <h2>2. Zero Uploads, Accuracy Limits &amp; Advertising Disclosure</h2>
-      <p>Your photographs, signatures, and identity cards never touch any server. Because different government portals use slightly different decoders (1024-byte vs 1000-byte KB rounding), always inspect your downloaded file before submission. PhotoKB stays free with zero sign up and may display clearly marked Google AdSense ads to fund hosting and ongoing localization updates. Corrections and bug reports are reviewed promptly.</p>
+      <h2>Pre-Release Verification Benchmarks</h2>
+      <p>Every update to <code>js/kb-engine.js</code> is checked against deterministic automated unit assertions and real desktop/mobile Canvas tests before deployment:</p>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>Workflow Tested</th>
+              <th>Input Case</th>
+              <th>Expected Engine Behavior</th>
+              <th>Verification Method</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr><td><strong>Passport Photo 20 to 50 KB</strong></td><td>3.5 x 4.5 cm @ 300 DPI camera portrait</td><td>Locks 413 x 531 px JPG within strict binary KB bounds</td><td>11-step quality solver + live preview</td></tr>
+            <tr><td><strong>Signature Cleaner</strong></td><td>Gray notebook ink scan at 140 x 60 px</td><td>Lifts shadowed paper toward pure #ffffff under 20 KB</td><td>Pixel luminance sweep benchmark</td></tr>
+            <tr><td><strong>Undersized Boost</strong></td><td>Sharp 11 KB photo boosted to 50 KB min</td><td>Raises quality / injects valid COM chunk with zero artifacts</td><td>Node unit suite + JPG decode test</td></tr>
+            <tr><td><strong>Batch 20-File Export</strong></td><td>Mixed JPG/PNG/WebP uploads</td><td>Builds single CRC-32 ZIP or multi-KB PDF 1.4 in RAM</td><td>Binary offset &amp; xref header check</td></tr>
+          </tbody>
+        </table>
+      </div>
 
-      <h2>3. Worldwide Remote Support</h2>
-      <p>We offer worldwide remote support via <a href="mailto:{CONTACT_EMAIL}">{CONTACT_EMAIL}</a> or our <a href="/contact/">Contact Us</a> page with a 24 to 48 hour response SLA. Connect with Akshay Pimple on <a href="https://akshaypimple8805.github.io/" target="_blank" rel="noopener">Portfolio</a>, <a href="https://github.com/akshaypimple8805" target="_blank" rel="noopener">GitHub</a>, <a href="https://www.instagram.com/_akshay_pimpale/?hl=en" target="_blank" rel="noopener">Instagram</a>, or <a href="https://mr.quora.com/profile/Akshay-Pimpale-14" target="_blank" rel="noopener">Quora</a>.</p>"""
+      <h2>Editorial Integrity, Accuracy Boundaries &amp; Sustainability</h2>
+      <p>Exam boards, visa centers, and government validators periodically switch between binary kilobytes (1,024 bytes) and decimal kilobytes (1,000 bytes) or tighten pixel ratios. Always inspect your downloaded preview and file byte size before final portal upload. {en["brand_name"]} stays 100% free with zero accounts or watermarks, funded solely by clearly distinguished Google AdSense placements. Bug reports and specification updates sent to <a href="mailto:{CONTACT_EMAIL}">{CONTACT_EMAIL}</a> are reviewed promptly.</p>
+
+      <h2>Connect Worldwide With the Maintainer</h2>
+      <p>Need help with a portal dimension rule or browser encoding quirk? Reach out anytime via <a href="/contact/">Contact Us</a> or connect directly on <a href="https://akshaypimple8805.github.io/" target="_blank" rel="noopener">Portfolio</a>, <a href="https://github.com/akshaypimple8805" target="_blank" rel="noopener">GitHub</a>, <a href="https://www.instagram.com/_akshay_pimpale/?hl=en" target="_blank" rel="noopener">Instagram</a>, and <a href="https://mr.quora.com/profile/Akshay-Pimpale-14" target="_blank" rel="noopener">Quora</a>.</p>"""
     sanity_check_text(about_body, "about", is_html=True)
-    write_file("about/index.html", legal_shell("about", "", "About Us", f'About Us | {en["brand_name"]}', "Meet Akshay Pimple and review PhotoKB client-side HTML5 Canvas KB resizing and privacy standards.", about_schema, about_body))
+    write_file("about/index.html", legal_shell("about", "", "About Us", f'About {en["brand_name"]} | Architecture, Testing & Creator', "Meet Akshay Pimple and inspect PhotoKB's client-side binary-search KB compression engine, 300 DPI geometry, and zero-upload standards.", about_schema, about_body))
 
     contact_schema = {
         "@context": "https://schema.org",
@@ -1269,11 +1339,11 @@ def build_legal_pages(en):
                 "@type": "ContactPage",
                 "@id": f"{BASE}/contact/#webpage",
                 "url": f"{BASE}/contact/",
-                "name": f'Contact Us | {en["brand_name"]}',
+                "name": f'Contact Support | {en["brand_name"]}',
                 "isPartOf": {"@id": f"{BASE}/#website"},
                 "datePublished": LAST_UPDATED_ISO,
                 "dateModified": LAST_UPDATED_ISO,
-                "description": f"Contact Akshay Pimple at {CONTACT_EMAIL} for Worldwide remote support (24 to 48 hour SLA) on PhotoKB.",
+                "description": f"Send PhotoKB bug reports, exam size preset suggestions, or translation notes to Akshay Pimple ({CONTACT_EMAIL}).",
             },
             {
                 "@type": "BreadcrumbList",
@@ -1285,38 +1355,63 @@ def build_legal_pages(en):
             },
         ],
     }
-    contact_body = f"""      <h1>Contact Us &amp; Bug Reports</h1>
+    contact_body = f"""      <span class="legal-kicker">Worldwide Remote Support</span>
+      <h1>Contact {en["brand_name"]} &amp; Report Encoding Issues</h1>
       <p><em>Last updated: {LAST_UPDATED}</em></p>
-      <p>Found a browser quirk, exam preset request, or translation improvement? Email <a href="mailto:{CONTACT_EMAIL}">{CONTACT_EMAIL}</a> directly or draft your message locally below. We provide Worldwide remote support with a 24 to 48 hour response SLA. Please never attach private passport scans, signatures, or sensitive IDs to support messages.</p>
+      <p>Spotted an unexpected KB output on an Android, iPhone, or desktop browser, want a specific government exam preset added, or found a wording fix in one of our 72 languages? Draft your message below or email <a href="mailto:{CONTACT_EMAIL}">{CONTACT_EMAIL}</a> directly.</p>
 
-      <form id="contact-form">
-        <div class="field">
-          <label for="cf-name">Your Name</label>
-          <input id="cf-name" type="text" required placeholder="Enter your name">
+      <div class="legal-contact-split">
+        <div class="legal-bento-card">
+          <h2>Local Mail Composer</h2>
+          <p>Everything in this form formats inside your browser and opens your own email client so zero form data hits third-party relay servers.</p>
+          <form id="contact-form">
+            <div class="field">
+              <label for="cf-name">Your Name</label>
+              <input id="cf-name" type="text" required placeholder="Enter your name">
+            </div>
+            <div class="field">
+              <label for="cf-email">Reply Email</label>
+              <input id="cf-email" type="email" required placeholder="you@example.com">
+            </div>
+            <div class="field field--full">
+              <label for="cf-topic">Issue Category</label>
+              <select id="cf-topic">
+                <option value="Exact KB Solver or Output Byte Mismatch">Exact KB Solver or Output Byte Mismatch</option>
+                <option value="Exam Preset or DPI Dimension Request">Exam Preset or DPI Dimension Request</option>
+                <option value="Background Whitener / Signature Clarity">Background Whitener / Signature Clarity</option>
+                <option value="Batch ZIP or PDF 1.4 Export">Batch ZIP or PDF 1.4 Export</option>
+                <option value="72-Language Translation Feedback">72-Language Translation Feedback</option>
+              </select>
+            </div>
+            <div class="field field--full">
+              <label for="cf-msg">Device, Browser &amp; Target KB Details</label>
+              <textarea id="cf-msg" required placeholder="Mention phone/desktop OS, browser name, target KB, and portal rule..."></textarea>
+            </div>
+            <div class="field--full" style="display:flex;flex-wrap:wrap;gap:10px">
+              <button type="submit" class="btn-primary">Compose Email Locally</button>
+              <button id="btn-copy-email" type="button" class="btn-secondary" data-email="{CONTACT_EMAIL}">Copy Support Email</button>
+            </div>
+            <div id="cf-status" hidden role="status"></div>
+          </form>
         </div>
-        <div class="field">
-          <label for="cf-email">Your Email</label>
-          <input id="cf-email" type="email" required placeholder="you@example.com">
-        </div>
-        <div class="field field--full">
-          <label for="cf-topic">Topic</label>
-          <select id="cf-topic">
-            <option value="Photo KB Resizer Bug or Browser Issue">Photo KB Resizer Bug or Browser Issue</option>
-            <option value="Exam Preset or Unit Request">Exam Preset or Unit Request</option>
-            <option value="72-Language Translation Feedback">72-Language Translation Feedback</option>
-            <option value="General Inquiry">General Inquiry</option>
-          </select>
-        </div>
-        <div class="field field--full">
-          <label for="cf-msg">Message</label>
-          <textarea id="cf-msg" required placeholder="Describe your browser, device, or feature feedback..."></textarea>
-        </div>
-        <div class="field--full" style="display:flex;flex-wrap:wrap;gap:10px">
-          <button type="submit" class="btn-primary">Prepare Email Locally</button>
-          <button id="btn-copy-email" type="button" class="btn-secondary" data-email="{CONTACT_EMAIL}">Copy Support Email</button>
-        </div>
-        <div id="cf-status" hidden role="status"></div>
-      </form>
+
+        <aside class="legal-aside-stack" aria-label="Pre-flight diagnostics and support SLA">
+          <div class="spec-card">
+            <h3>Before You Write: 3 Quick Checks</h3>
+            <ul class="spec-list">
+              <li class="spec-row"><span>Target &lt;= 50 KB stuck?</span><strong>Switch Format from PNG to JPG</strong></li>
+              <li class="spec-row"><span>Binary vs Decimal KB?</span><strong>1 KB here = 1,024 bytes</strong></li>
+              <li class="spec-row"><span>Private ID Safety</span><strong>Never attach real passports/Aadhaar</strong></li>
+            </ul>
+          </div>
+          <div class="legal-bento-card">
+            <h3>Direct Support Desk</h3>
+            <p><strong>Email:</strong> <a href="mailto:{CONTACT_EMAIL}">{CONTACT_EMAIL}</a><br>
+            <strong>Response SLA:</strong> Worldwide remote support within 24 to 48 hours.</p>
+            <p style="margin-bottom:0"><strong>Maintainer Profiles:</strong> <a href="https://akshaypimple8805.github.io/" target="_blank" rel="noopener">Portfolio</a> &bull; <a href="https://github.com/akshaypimple8805" target="_blank" rel="noopener">GitHub</a> &bull; <a href="https://mr.quora.com/profile/Akshay-Pimpale-14" target="_blank" rel="noopener">Quora</a></p>
+          </div>
+        </aside>
+      </div>
       <script>
       (function(){{
         var f=document.getElementById("contact-form"), s=document.getElementById("cf-status");
@@ -1329,27 +1424,12 @@ def build_legal_pages(en):
           var ms=(document.getElementById("cf-msg")||{{}}).value||"";
           var mail="mailto:{CONTACT_EMAIL}?subject="+encodeURIComponent("[PhotoKB] "+tp)+"&body="+encodeURIComponent("Name: "+n+"\\nReply-To: "+em+"\\n\\n"+ms);
           s.hidden=false;
-          s.innerHTML='Prepared locally with zero server upload. <a href="'+mail+'">Open in your email app</a> or send to {CONTACT_EMAIL}.';
+          s.innerHTML='Drafted locally with zero server transmission. <a href="'+mail+'">Launch Email App</a> or send directly to {CONTACT_EMAIL}.';
         }});
       }})();
-      </script>
-
-      <div class="trust-strip" style="margin-top:20px">
-        <div class="trust-item">
-          <strong>Direct Support Email</strong>
-          <p><a href="mailto:{CONTACT_EMAIL}">{CONTACT_EMAIL}</a></p>
-        </div>
-        <div class="trust-item">
-          <strong>Worldwide Support SLA</strong>
-          <p>Remote worldwide response within 24 to 48 hours</p>
-        </div>
-        <div class="trust-item">
-          <strong>Maintainer</strong>
-          <p><a href="https://akshaypimple8805.github.io/" target="_blank" rel="noopener">Akshay Pimple</a> &bull; <a href="https://github.com/akshaypimple8805" target="_blank" rel="noopener">GitHub</a></p>
-        </div>
-      </div>"""
+      </script>"""
     sanity_check_text(contact_body, "contact", is_html=True)
-    write_file("contact/index.html", legal_shell("contact", "contact", "Contact Us", f'Contact Us | {en["brand_name"]}', f"Contact Akshay Pimple at {CONTACT_EMAIL} for 24-48h Worldwide remote support.", contact_schema, contact_body))
+    write_file("contact/index.html", legal_shell("contact", "contact", "Contact Us", f'Contact Us | {en["brand_name"]}', f"Contact Akshay Pimple at {CONTACT_EMAIL} for Worldwide PhotoKB support and preset requests.", contact_schema, contact_body))
 
     priv_schema = {
         "@context": "https://schema.org",
@@ -1359,11 +1439,11 @@ def build_legal_pages(en):
                 "@type": "WebPage",
                 "@id": f"{BASE}/privacy-policy/#webpage",
                 "url": f"{BASE}/privacy-policy/",
-                "name": f'Privacy Policy | {en["brand_name"]}',
+                "name": f'Privacy Policy & RAM Data Ledger | {en["brand_name"]}',
                 "isPartOf": {"@id": f"{BASE}/#website"},
                 "datePublished": LAST_UPDATED_ISO,
                 "dateModified": LAST_UPDATED_ISO,
-                "description": "Privacy Policy explaining zero server photo uploads, local HTML5 Canvas processing, Google Partner Sites disclosure, GDPR, CCPA, and COPPA.",
+                "description": "Data lifecycle ledger for PhotoKB detailing local HTML5 Canvas RAM image processing, Google Partner Sites cookie disclosure, GDPR, CCPA/CPRA, and COPPA.",
             },
             {
                 "@type": "BreadcrumbList",
@@ -1375,24 +1455,57 @@ def build_legal_pages(en):
             },
         ],
     }
-    priv_body = f"""      <h1>Privacy Policy</h1>
+    priv_body = f"""      <span class="legal-kicker">Client-Side Privacy Ledger</span>
+      <h1>Privacy Policy for {en["brand_name"]}</h1>
       <p><em>Effective Date: {LAST_UPDATED} &bull; Last updated: {LAST_UPDATED}</em></p>
-      <p><strong>{en["brand_name"]}</strong> (<code>{BASE}/</code>) is built to protect your image privacy. This Privacy Policy explains how local browser resizing, local storage preferences, and third-party advertising cookies operate on this website.</p>
+      <p><strong>{en["brand_name"]}</strong> (<code>{BASE}/</code>) processes passport portraits, identity scans, handwritten signatures, and multi-photo batches directly inside your browser. The ledger below traces every piece of data touched during a session.</p>
 
-      <h2>1. Zero Server Uploads of Your Photos, Signatures, or PDFs</h2>
-      <p>Every image you select, drop, or paste (<code>Ctrl+V</code>) is read strictly inside your browser using local JavaScript and rendered on an HTML5 Canvas in device RAM. We never upload, store, inspect, or log your photographs, passport scans, or signatures on any remote server. Only your Light/Dark theme preference remains saved locally in browser <code>localStorage</code>.</p>
+      <h2>1. Data Flow &amp; Storage Ledger</h2>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>Data Category</th>
+              <th>Where Processed</th>
+              <th>Server Upload / Storage</th>
+              <th>Retention / Cleanup</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr><td><strong>Uploaded, Pasted, or Dragged Images</strong></td><td>Local device RAM via File API &amp; HTML5 Canvas</td><td>None (0 image bytes ever leave browser)</td><td>Purged on tab close or clicking Clear</td></tr>
+            <tr><td><strong>Exported JPG / WebP / PNG / ZIP / PDF</strong></td><td>Local Blob bytes generated in memory</td><td>None (saved strictly to device Downloads)</td><td>Under your full local control</td></tr>
+            <tr><td><strong>Day / Dark Theme Choice</strong></td><td>Browser <code>localStorage</code> key</td><td>Never transmitted off device</td><td>Editable anytime via header toggle</td></tr>
+            <tr><td><strong>AdSense Delivery Signals</strong></td><td>Google AdSense partner network scripts</td><td>Handled under Google privacy terms</td><td>Manage via Google Ads Settings below</td></tr>
+          </tbody>
+        </table>
+      </div>
 
-      <h2>2. Google AdSense &amp; Partner Sites Disclosure</h2>
-      <ul>
-        <li>Third-party vendors, including Google, use cookies (such as the DoubleClick cookie) to serve ads based on a user's prior visits to this website or other websites on the internet.</li>
-        <li>Learn how Google uses data when you use our partners' sites or apps: <a href="https://policies.google.com/technologies/partner-sites" target="_blank" rel="noopener">https://policies.google.com/technologies/partner-sites</a>.</li>
-        <li>Users may opt out of personalized advertising anytime by visiting <a href="https://www.google.com/settings/ads" target="_blank" rel="noopener">Google Ads Settings</a>.</li>
-      </ul>
+      <h2>2. How Canvas Memory Replaces Cloud Upload Queues</h2>
+      <p>When you pick files, drag thumbnails, or press <code>Ctrl+V</code>, {en["brand_name"]} decodes pixels locally with browser APIs, computes binary-search compression on an offscreen HTML5 <code>&lt;canvas&gt;</code>, and lets you inspect the Before/After split slider offline. We maintain no image databases, no user accounts, and no filename telemetry logs.</p>
 
-      <h2>3. GDPR, CCPA &amp; COPPA Compliance</h2>
-      <p>Under GDPR (EEA/UK) and CCPA/CPRA (California), we do not sell personal data, and visitors may request deletion of any direct support emails sent to <a href="mailto:{CONTACT_EMAIL}">{CONTACT_EMAIL}</a>. Under COPPA, this utility is not directed to children under age 13, and we do not knowingly collect personal registration information from minors.</p>"""
+      <h2>3. Google AdSense &amp; Partner Sites Cookies</h2>
+      <div class="callout">
+        <p style="margin:0 0 8px">To keep all KB resizing, unit conversion, ZIP archiving, and PDF tools free worldwide, {en["brand_name"]} uses Google AdSense:</p>
+        <ul style="margin-bottom:0">
+          <li>Third-party vendors, including Google, use cookies (such as the DoubleClick cookie) to serve ads based on your prior visits to this site or other sites on the internet.</li>
+          <li>Review how Google processes partner-site data at <a href="https://policies.google.com/technologies/partner-sites" target="_blank" rel="noopener">https://policies.google.com/technologies/partner-sites</a>.</li>
+          <li>Disable personalized ads anytime via <a href="https://www.google.com/settings/ads" target="_blank" rel="noopener">Google Ads Settings</a>.</li>
+        </ul>
+      </div>
+
+      <h2>4. EEA/UK GDPR, California CCPA/CPRA &amp; COPPA</h2>
+      <div class="legal-bento-grid">
+        <div class="legal-bento-card">
+          <h3>GDPR (EEA &amp; UK Visitors)</h3>
+          <p>Because no images or user profiles reach our servers, you hold direct control over local browser permissions and ad-cookie consent. Any voluntary support correspondence emailed to <a href="mailto:{CONTACT_EMAIL}">{CONTACT_EMAIL}</a> can be erased on request.</p>
+        </div>
+        <div class="legal-bento-card">
+          <h3>CCPA / CPRA &amp; COPPA (&lt; 13)</h3>
+          <p>{en["brand_name"]} never sells or rents personal data to third parties. Furthermore, these utilities are intended for general exam, travel, and web publishing workflows and do not knowingly collect personal information from children under 13.</p>
+        </div>
+      </div>"""
     sanity_check_text(priv_body, "privacy-policy", is_html=True)
-    write_file("privacy-policy/index.html", legal_shell("privacy-policy", "", "Privacy Policy", f'Privacy Policy | {en["brand_name"]}', "Privacy Policy covering local HTML5 Canvas photo KB processing, Google Partner Sites disclosure, GDPR, CCPA, and COPPA.", priv_schema, priv_body))
+    write_file("privacy-policy/index.html", legal_shell("privacy-policy", "", "Privacy Policy", f'Privacy Policy & Data Ledger | {en["brand_name"]}', "Review PhotoKB's local RAM data ledger, Google Partner Sites ad disclosure, GDPR, CCPA/CPRA, and COPPA commitments.", priv_schema, priv_body))
 
     disc_schema = {
         "@context": "https://schema.org",
@@ -1402,11 +1515,11 @@ def build_legal_pages(en):
                 "@type": "WebPage",
                 "@id": f"{BASE}/disclaimer/#webpage",
                 "url": f"{BASE}/disclaimer/",
-                "name": f'Disclaimer | {en["brand_name"]}',
+                "name": f'Disclaimer & Portal Boundaries | {en["brand_name"]}',
                 "isPartOf": {"@id": f"{BASE}/#website"},
                 "datePublished": LAST_UPDATED_ISO,
                 "dateModified": LAST_UPDATED_ISO,
-                "description": "Disclaimer covering exam portal acceptance, print scaling verification, and explicit non-affiliation for PhotoKB.",
+                "description": "Verification notice, 1024-vs-1000 KB decoder differences, and explicit government/brand non-affiliation for PhotoKB.",
             },
             {
                 "@type": "BreadcrumbList",
@@ -1418,17 +1531,35 @@ def build_legal_pages(en):
             },
         ],
     }
-    disc_body = f"""      <h1>Disclaimer</h1>
+    disc_body = f"""      <span class="legal-kicker">Portal Verification Notice</span>
+      <h1>Disclaimer &amp; Official Upload Boundaries</h1>
       <p><em>Effective Date: {LAST_UPDATED} &bull; Last updated: {LAST_UPDATED}</em></p>
-      <p><strong>{en["brand_name"]}</strong> (<code>{BASE}/</code>) is provided free as a general-purpose browser image resizing, KB optimization, background cleaning, and PDF/ZIP export utility.</p>
+      <div class="callout">
+        <p style="margin:0"><strong>Pre-Submission Reminder:</strong> {en["brand_name"]} (<code>{BASE}/</code>) is an independent client-side image compression and resizing utility. Always inspect downloaded JPG, WebP, PNG, or PDF files inside the target exam or visa upload preview before submitting an official application.</p>
+      </div>
 
-      <h2>1. Official Portal &amp; Print Verification</h2>
-      <p>Examination boards, passport offices, visa centers, banks, and print shops enforce changing pixel, DPI, background, and file-size rules. Always inspect your downloaded JPG, WebP, PNG, or PDF output visually and verify its exact file properties before submitting any official form or printing physical photographs.</p>
+      <h2>Where Official Portals May Differ</h2>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>Technical Detail</th>
+              <th>How PhotoKB Computes It</th>
+              <th>What You Should Double-Check</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr><td><strong>Kilobyte Rounding</strong></td><td>Standard binary <code>1 KB = 1,024 bytes</code></td><td>Portals using decimal <code>1,000 bytes/KB</code> may read ~2.4% higher; leave a 2 KB safety buffer.</td></tr>
+            <tr><td><strong>Print Dimensions &amp; DPI</strong></td><td>Exact <code>cm / mm / in</code> pixel scaling at selected DPI</td><td>Physical studio prints depend on printer driver margins; browser Canvas writes standard pixels.</td></tr>
+            <tr><td><strong>White Background Tool</strong></td><td>Luminance threshold pass on paper scans</td><td>Verify handwritten ink strokes remain clear and unclipped before portal submission.</td></tr>
+          </tbody>
+        </table>
+      </div>
 
-      <h2>2. Explicit Non-Affiliation Statement</h2>
-      <p>{en["brand_name"]} is an independent static web project built by Akshay Pimple and is <strong>not affiliated with, endorsed by, or sponsored by Google, Apple, Microsoft, Samsung, Adobe, SSC, UPSC, India Post GDS, NSDL, or any government passport or identity authority</strong>.</p>"""
+      <h2>Independent Project &amp; Non-Affiliation Statement</h2>
+      <p>{en["brand_name"]} is maintained independently by Akshay Pimple for convenient web utility use and is <strong>not affiliated with, authorized by, endorsed by, or officially connected with Google, Apple, Microsoft, Samsung, Adobe, SSC, UPSC, India Post GDS, NSDL, UTIITSL, VFS, or any national passport, immigration, or testing agency</strong>. Trademarks and exam names appear strictly to describe common file-size formats requested by applicants.</p>"""
     sanity_check_text(disc_body, "disclaimer", is_html=True)
-    write_file("disclaimer/index.html", legal_shell("disclaimer", "", "Disclaimer", f'Disclaimer | {en["brand_name"]}', "Disclaimer covering portal rule verification and explicit non-affiliation.", disc_schema, disc_body))
+    write_file("disclaimer/index.html", legal_shell("disclaimer", "", "Disclaimer", f'Disclaimer & Portal Notice | {en["brand_name"]}', "Review official portal verification boundaries, binary-vs-decimal KB notes, and non-affiliation terms for PhotoKB.", disc_schema, disc_body))
 
     terms_schema = {
         "@context": "https://schema.org",
@@ -1438,11 +1569,11 @@ def build_legal_pages(en):
                 "@type": "WebPage",
                 "@id": f"{BASE}/terms/#webpage",
                 "url": f"{BASE}/terms/",
-                "name": f'Terms & Conditions | {en["brand_name"]}',
+                "name": f'Terms of Service | {en["brand_name"]}',
                 "isPartOf": {"@id": f"{BASE}/#website"},
                 "datePublished": LAST_UPDATED_ISO,
                 "dateModified": LAST_UPDATED_ISO,
-                "description": "Terms and Conditions for PhotoKB governed by the laws of India.",
+                "description": "Terms of Service, user image ownership, zero-warranty terms, and governing law of India for PhotoKB.",
             },
             {
                 "@type": "BreadcrumbList",
@@ -1454,20 +1585,37 @@ def build_legal_pages(en):
             },
         ],
     }
-    terms_body = f"""      <h1>Terms &amp; Conditions</h1>
+    terms_body = f"""      <span class="legal-kicker">Terms of Service</span>
+      <h1>Terms &amp; Conditions for Using {en["brand_name"]}</h1>
       <p><em>Effective Date: {LAST_UPDATED} &bull; Last updated: {LAST_UPDATED}</em></p>
-      <p>By accessing or using <strong>{en["brand_name"]}</strong> (<code>{BASE}/</code>), you agree to these Terms along with our <a href="/privacy-policy/">Privacy Policy</a> and <a href="/disclaimer/">Disclaimer</a>.</p>
+      <p>Accessing or running tools on <strong>{en["brand_name"]}</strong> (<code>{BASE}/</code>) confirms your acceptance of these Terms alongside our <a href="/privacy-policy/">Privacy Policy</a> and <a href="/disclaimer/">Disclaimer</a>.</p>
 
-      <h2>1. Acceptable Use &amp; User Content</h2>
-      <p>You retain full ownership and responsibility for all images you process locally in your browser. Automated scraping, cloning site source files for mirror sites, or unlawful use is prohibited.</p>
+      <div class="legal-bento-grid">
+        <div class="legal-bento-card">
+          <span class="legal-kicker">Permitted Use</span>
+          <h3>What You Can Do Freely</h3>
+          <ul>
+            <li>Compress, enlarge in KB, clean backgrounds, convert units, and export unlimited personal, exam, print, or commercial images free with zero watermarks.</li>
+            <li>Keep 100% ownership and copyright of every photo, signature, ZIP archive, and PDF generated locally in your browser.</li>
+          </ul>
+        </div>
+        <div class="legal-bento-card">
+          <span class="legal-kicker">Prohibited Conduct</span>
+          <h3>What Is Not Allowed</h3>
+          <ul>
+            <li>Mirroring, re-hosting, scraping, or bundling PhotoKB source scripts into clone websites or automated bulk bots.</li>
+            <li>Using browser tools for unlawful falsification of government identification or restricted material.</li>
+          </ul>
+        </div>
+      </div>
 
-      <h2>2. Limitation of Liability &amp; As-Is Warranty</h2>
-      <p>All tools and exports are provided strictly <strong>"as is"</strong> and <strong>"as available"</strong> without warranty of fitness for any specific application portal or commercial print job. In no event shall the maintainer be liable for rejected uploads, formatting issues, or data loss resulting from browser usage.</p>
+      <h2>Availability, As-Is Warranty &amp; Liability Limit</h2>
+      <p>{en["brand_name"]} tools are supplied strictly on an <strong>"as is"</strong> and <strong>"as available"</strong> basis without express or implied guarantees of uninterrupted uptime, browser codec parity, or guaranteed portal acceptance. To the fullest extent allowed by applicable law, Akshay Pimple shall not be liable for rejected exam forms, missed deadlines, print inaccuracies, or data loss arising from local browser usage.</p>
 
-      <h2>3. Governing Law &amp; Remote Support</h2>
-      <p>These Terms are governed by the <strong>laws of India</strong>. Worldwide remote user support is provided via <a href="mailto:{CONTACT_EMAIL}">{CONTACT_EMAIL}</a>.</p>"""
+      <h2>Governing Law &amp; Remote Support</h2>
+      <p>These Terms are governed by the <strong>laws of India</strong> without regard to conflict-of-law principles. For questions regarding licensing, DMCA/copyright notices, or bug reports worldwide, email <a href="mailto:{CONTACT_EMAIL}">{CONTACT_EMAIL}</a>.</p>"""
     sanity_check_text(terms_body, "terms", is_html=True)
-    write_file("terms/index.html", legal_shell("terms", "", "Terms & Conditions", f'Terms & Conditions | {en["brand_name"]}', "Terms and Conditions for PhotoKB governed by the laws of India.", terms_schema, terms_body))
+    write_file("terms/index.html", legal_shell("terms", "", "Terms & Conditions", f'Terms & Conditions | {en["brand_name"]}', "Terms of Service, user image ownership, zero-warranty notice, and governing law of India for PhotoKB.", terms_schema, terms_body))
 
     return ["about", "contact", "privacy-policy", "disclaimer", "terms"]
 

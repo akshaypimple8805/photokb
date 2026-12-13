@@ -278,6 +278,24 @@ button:disabled{opacity:.55;cursor:not-allowed;transform:none}
 .field input:focus,.field select:focus,.field textarea:focus{outline:none;border-color:var(--accent);box-shadow:0 0 0 3px var(--accent-soft)}
 #cf-status{grid-column:1/-1;padding:10px 12px;border-radius:var(--radius-sm);background:var(--ok-soft);border:1px solid var(--ok-border);color:var(--ok);font-size:.85rem;font-weight:700}
 
+/* Bespoke Legal & About Layouts (PhotoKB-specific, zero boilerplate) */
+.legal-hero-split,.legal-contact-split{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,.95fr);gap:18px;align-items:start;margin:14px 0 20px}
+@media(max-width:860px){.legal-hero-split,.legal-contact-split{grid-template-columns:minmax(0,1fr)}}
+.legal-bento-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;margin:14px 0 20px}
+@media(max-width:720px){.legal-bento-grid{grid-template-columns:minmax(0,1fr)}}
+.legal-bento-card,.spec-card{min-width:0;max-width:100%;padding:16px;border-radius:var(--radius-md);border:1px solid var(--border);background:var(--surface-2)}
+.legal-bento-card h3,.spec-card h2,.spec-card h3{margin:0 0 8px;font-size:1rem;font-weight:800;color:var(--text)}
+.legal-kicker{display:inline-block;margin-bottom:6px;padding:2px 9px;border-radius:var(--radius-pill);background:var(--accent-soft);border:1px solid var(--accent-border);color:var(--accent);font-size:.72rem;font-weight:800;letter-spacing:.03em;text-transform:uppercase}
+.spec-list{display:flex;flex-direction:column;gap:8px;margin:0;padding:0;list-style:none}
+.spec-row{display:flex;align-items:baseline;justify-content:space-between;gap:12px;padding-bottom:8px;border-bottom:1px dashed var(--border-strong);font-size:.86rem}
+.spec-row:last-child{padding-bottom:0;border-bottom:none}
+.spec-row span{color:var(--muted);font-weight:600}
+.spec-row strong{color:var(--text);text-align:end;overflow-wrap:anywhere}
+.legal-pill-nav{display:flex;flex-wrap:wrap;gap:8px;margin:14px 0 4px}
+.legal-pill-nav a{display:inline-flex;align-items:center;padding:5px 12px;border-radius:var(--radius-pill);border:1px solid var(--border-strong);background:var(--surface-2);color:var(--text);font-size:.8rem;font-weight:700}
+.legal-pill-nav a:hover,.legal-pill-nav a[aria-current="page"]{border-color:var(--accent);background:var(--accent-soft);color:var(--accent);text-decoration:none}
+.legal-aside-stack{display:flex;flex-direction:column;gap:12px;min-width:0}
+
 /* Mobile Sticky Jump Bar (< 768px only, cleanly contained inside container width) */
 #mobile-sticky-bar,.mobile-sticky-bar{display:none}
 @media(max-width:767px){
