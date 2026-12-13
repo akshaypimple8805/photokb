@@ -1,0 +1,12 @@
+# PhotoKB
+> Free 100% client-side browser tool to resize image in KB (10 KB, 20 KB, 50 KB, 100 KB, 200 KB), increase photo KB size, convert MB to KB, resize 3.5 x 4.5 cm passport photos at 300 DPI, clean gray backgrounds to white, and export batch ZIP or single-page PDF locally.
+
+## Core Tools
+- [Photo KB Resizer](https://photokb.maharashtraboardsolutions.net/): Exact 11-step binary-search image size reducer in KB with px/cm/mm/in units, DPI selector, batch up to 20 images with pure JS ZIP export, and PDF 1.4 output.
+- [Increase Image Size in KB](https://photokb.maharashtraboardsolutions.net/increase-photo-size-in-kb/): Raise undersized images up to 20 KB, 50 KB, 100 KB, 200 KB, 500 KB, or 1024 KB using quality boost, optional proportional upscaling, and valid JPEG/PNG metadata padding.
+- [Passport Photo & Signature KB](https://photokb.maharashtraboardsolutions.net/passport-photo-signature-kb/): Dedicated 3.5 x 4.5 cm (300 DPI), US Visa 2 x 2 in, and 140 x 60 px exam signature resizer with pure #ffffff background whitener and Min-Max KB presets.
+
+## Policies
+- Zero server uploads: all HTML5 Canvas, ZIP, and PDF work runs locally in browser RAM.
+- Contact: marathijosh143@gmail.com
+- Legal pages: /about/, /contact/, /privacy-policy/, /disclaimer/, /terms/

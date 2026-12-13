@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" role="img" aria-label="PhotoKB logo">
+  <defs>
+    <linearGradient id="pkbBg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#2563eb"/>
+      <stop offset="100%" stop-color="#1d4ed8"/>
+    </linearGradient>
+  </defs>
+  <rect width="512" height="512" rx="116" fill="url(#pkbBg)"/>
+  <!-- Left inward compression arrow -->
+  <path d="M36 240 H82 V204 L132 256 L82 308 V272 H36 A16 16 0 0 1 36 240 Z" fill="#ffffff"/>
+  <!-- Right inward compression arrow -->
+  <path d="M476 240 H430 V204 L380 256 L430 308 V272 H476 A16 16 0 0 0 476 240 Z" fill="#ffffff"/>
+  <!-- Center Crisp Photo Frame -->
+  <rect x="148" y="106" width="216" height="300" rx="28" fill="#ffffff" stroke="#bfdbfe" stroke-width="6"/>
+  <rect x="170" y="128" width="172" height="204" rx="16" fill="#eff6ff"/>
+  <circle cx="218" cy="176" r="22" fill="#60a5fa"/>
+  <path d="M170 296 L220 236 L262 276 L298 242 L342 292 L342 332 L170 332 Z" fill="#1d4ed8"/>
+  <rect x="196" y="352" width="120" height="24" rx="12" fill="#2563eb"/>
+</svg>

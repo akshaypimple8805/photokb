@@ -1,0 +1,21 @@
+{
+  "name": "PhotoKB",
+  "short_name": "PhotoKB",
+  "description": "Free client-side tool to resize and compress photos to exact KB (20 KB, 50 KB, 100 KB), cm/mm/inch DPI, Passport Whitener, and PDF.",
+  "start_url": "/",
+  "display": "standalone",
+  "theme_color": "#2563eb",
+  "background_color": "#f6f8fc",
+  "icons": [
+    {
+      "src": "/android-chrome-192x192.png",
+      "sizes": "192x192",
+      "type": "image/png"
+    },
+    {
+      "src": "/android-chrome-512x512.png",
+      "sizes": "512x512",
+      "type": "image/png"
+    }
+  ]
+}
