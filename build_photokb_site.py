@@ -488,7 +488,6 @@ def home_editorial_and_faqs_html(t):
     <article id="kb-guide" class="editorial-article">
       <h2>{html_lib.escape(t['guide_h2'])}</h2>
       <p>{html_lib.escape(t['intro_p'])} Every workflow here is designed to keep faces sharp, documents readable, and exact byte counts verified in real time inside your browser with zero sign up and no app install.</p>
-      <p><strong>Author &amp; Verification:</strong> {html_lib.escape(t['author_bio'])} Read full details on our <a href="/about/">About &amp; Engineering Methodology</a> page.</p>
 
       <h2 id="sec-compression">{html_lib.escape(t['guide_s1_h2'])}</h2>
       <p>Most free photo KB resize websites use naive one-shot compression. When you ask for a <strong>20 kb photo resize</strong>, legacy tools hardcode quality to 0.25 and silently shrink a 400 x 300 portrait down to 114 x 85 pixels, producing a blurry 6.8 KB file that wastes 65% of your allowed clarity budget. PhotoKB fixes both problems with an 11-step binary search across JPEG and WebP quality levels (`0.96` down to `0.08`) at your exact requested pixels first.</p>

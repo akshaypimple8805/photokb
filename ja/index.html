@@ -397,7 +397,6 @@
     <article id="kb-guide" class="editorial-article">
       <h2>完全な写真 KB リサイザーガイド：正確な圧縮、単位、モバイルおよび試験仕様</h2>
       <p>正確なキロバイト目標に合わせて画像をリサイズしても、顔がぼやけたり、プライベートなスキャンを未知のサーバーにアップロードしたりすることはありません。試験用フォーム用の20 KB写真リサイズ、品質を損なわない50 KBまたは100 KB JPG圧縮、Windowsや携帯電話でのMBからKBへの変換、3.5 x 4.5 cmのパスポートサイズ写真300 DPIなど、PhotoKBは完全にブラウザ内で動作します。 Every workflow here is designed to keep faces sharp, documents readable, and exact byte counts verified in real time inside your browser with zero sign up and no app install.</p>
-      <p><strong>Author &amp; Verification:</strong> Akshay Pimpleによって設計および検証。HTML5 Canvas、決定論的11ステップ二分探索 KB 圧縮、ISO 300 DPI単位計算、純JavaScript ZIP/PDFビルダーを使用。 Read full details on our <a href="/about/">About &amp; Engineering Methodology</a> page.</p>
 
       <h2 id="sec-compression">1. 品質を損なわずに写真サイズを KB で縮小（二分探索 vs 不足）</h2>
       <p>Most free photo KB resize websites use naive one-shot compression. When you ask for a <strong>20 kb photo resize</strong>, legacy tools hardcode quality to 0.25 and silently shrink a 400 x 300 portrait down to 114 x 85 pixels, producing a blurry 6.8 KB file that wastes 65% of your allowed clarity budget. PhotoKB fixes both problems with an 11-step binary search across JPEG and WebP quality levels (`0.96` down to `0.08`) at your exact requested pixels first.</p>

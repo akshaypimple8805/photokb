@@ -397,7 +397,6 @@
     <article id="kb-guide" class="editorial-article">
       <h2>완벽한 사진 KB 리사이더 가이드: 정확한 압축, 단위, 모바일 및 시험 사양</h2>
       <p>이미지를 정확한 킬로바이트 크기로 조정할 때 얼굴이 흐릿해지거나 개인 스캔 파일을 알 수 없는 서버에 업로드해서는 안 됩니다. 시험 응시 원서용 20KB 사진 크기 조정, 품질 손실 없는 50KB 또는 100KB JPG 압축, Windows 또는 휴대폰에서의 MB에서 KB 변환, 300 DPI의 3.5 x 4.5 cm 여권 사진 등 PhotoKB는 브라우저 내에서 완전히 작동합니다. Every workflow here is designed to keep faces sharp, documents readable, and exact byte counts verified in real time inside your browser with zero sign up and no app install.</p>
-      <p><strong>Author &amp; Verification:</strong> Akshay Pimple가 HTML5 Canvas, 결정론적 11단계 KB 압축, ISO 300 DPI 단위 수학 및 순수 JavaScript ZIP/PDF 빌더로 검증 및 엔지니어링함. Read full details on our <a href="/about/">About &amp; Engineering Methodology</a> page.</p>
 
       <h2 id="sec-compression">1. 화질 저하 없이 KB 단위로 사진 크기 줄이기 (이진 탐색 vs. 저평가)</h2>
       <p>Most free photo KB resize websites use naive one-shot compression. When you ask for a <strong>20 kb photo resize</strong>, legacy tools hardcode quality to 0.25 and silently shrink a 400 x 300 portrait down to 114 x 85 pixels, producing a blurry 6.8 KB file that wastes 65% of your allowed clarity budget. PhotoKB fixes both problems with an 11-step binary search across JPEG and WebP quality levels (`0.96` down to `0.08`) at your exact requested pixels first.</p>

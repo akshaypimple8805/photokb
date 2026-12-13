@@ -397,7 +397,6 @@
     <article id="kb-guide" class="editorial-article">
       <h2>完整照片 KB 调整指南：精确压缩、单位、移动端与考试规格</h2>
       <p>将图片调整到精确的千字节目标，既不应模糊人脸，也不应将私人扫描件上传到未知服务器。无论您需要为考试表格调整 20 KB 照片大小，还是在不损失质量的情况下压缩 50 KB 或 100 KB JPG，或在 Windows 或手机上进行 MB 到 KB 转换，亦或是制作 300 DPI 的 3.5 x 4.5 厘米护照尺寸照片，PhotoKB 均完全在浏览器中运行。 Every workflow here is designed to keep faces sharp, documents readable, and exact byte counts verified in real time inside your browser with zero sign up and no app install.</p>
-      <p><strong>Author &amp; Verification:</strong> 由 Akshay Pimple 工程并验证，使用 HTML5 Canvas、确定性 11 步二分搜索 KB 压缩、ISO 300 DPI 单位计算和纯 JavaScript ZIP/PDF 构建器。 Read full details on our <a href="/about/">About &amp; Engineering Methodology</a> page.</p>
 
       <h2 id="sec-compression">1. 在 KB 中无损压缩照片（二分搜索 vs. 欠压）</h2>
       <p>Most free photo KB resize websites use naive one-shot compression. When you ask for a <strong>20 kb photo resize</strong>, legacy tools hardcode quality to 0.25 and silently shrink a 400 x 300 portrait down to 114 x 85 pixels, producing a blurry 6.8 KB file that wastes 65% of your allowed clarity budget. PhotoKB fixes both problems with an 11-step binary search across JPEG and WebP quality levels (`0.96` down to `0.08`) at your exact requested pixels first.</p>
