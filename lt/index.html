@@ -112,7 +112,7 @@
         <a href="/lt/" class="active" aria-current="page">Photo KB Resizer</a>
         <a href="/increase-photo-size-in-kb/">Padidinti KB</a>
         <a href="/passport-photo-signature-kb/">Pasas ir Parašas</a>
-        <a href="#kb-guide">Paskaitos</a>
+        <a href="#kb-guide">Kaip tai veikia</a>
         <a href="/contact/">Kontaktai</a>
       </nav>
       <div class="header-controls">
@@ -197,10 +197,10 @@
                   <div class="control-block">
                     <label class="control-label" for="dpi-select">Spausdinimo DPI</label>
                     <select id="dpi-select" class="studio-select">
-                      <option value="72">72 DPI (Screen)</option>
+                      <option value="72">72 DPI (Ekranas)</option>
                       <option value="96">96 DPI (Windows)</option>
-                      <option value="150">150 DPI (Standard Print)</option>
-                      <option value="300" selected>300 DPI (Passport / Photo Lab)</option>
+                      <option value="150">150 DPI (Paprastas spausdinimas)</option>
+                      <option value="300" selected>300 DPI (Pasas / Nuotraukos laboratorija)</option>
                     </select>
                   </div>
                 </div>
@@ -220,9 +220,9 @@
                     <select id="output-max-width" class="studio-select">
                       <option value="0" selected>Originalus plotis</option>
                       <option value="1920">1920 px (Full HD)</option>
-                      <option value="1200">1200 px (Blog / Portal)</option>
+                      <option value="1200">1200 px (Blogas / Portalas)</option>
                       <option value="1080">1080 px (Instagram)</option>
-                      <option value="800">800 px (Web Light)</option>
+                      <option value="800">800 px (Svetainė)</option>
                     </select>
                   </div>
                 </div>
@@ -230,11 +230,11 @@
                 <div class="controls-2col">
                   <div class="control-block">
                     <label class="control-label" for="dim-width">Plotis</label>
-                    <input id="dim-width" class="studio-input" type="number" min="1" step="any" value="" placeholder="Auto">
+                    <input id="dim-width" class="studio-input" type="number" min="1" step="any" value="" placeholder="Automatiškai">
                   </div>
                   <div class="control-block">
                     <label class="control-label" for="dim-height">Aukštis</label>
-                    <input id="dim-height" class="studio-input" type="number" min="1" step="any" value="" placeholder="Auto">
+                    <input id="dim-height" class="studio-input" type="number" min="1" step="any" value="" placeholder="Automatiškai">
                   </div>
                 </div>
 
@@ -381,7 +381,7 @@
     </section>
 
     <nav class="toc-card" aria-label="Table of contents">
-      <h2 class="toc-title">Greitas pasiekiamas vadovas</h2>
+      <h2 class="toc-title">Apibendrinamos temos</h2>
       <ul class="toc-list">
         <li><a href="#sec-compression">1. Nuotraukos KB sumažinimas be kokybės praradimo (Binarinė ieška vs. žemesnis rezultatas)</a></li>
         <li><a href="#sec-mb-to-kb">2. Konvertuoti MB į KB ir pasiekti tikslų 20 KB, 50 KB, 100 KB ir 200 KB tikslius</a></li>
@@ -395,126 +395,126 @@
     </nav>
 
     <article id="kb-guide" class="editorial-article">
-      <h2>Viso apibendrinamo Photo KB Keitimo vadovas: Tikslus kompresijos, vienetai, mobilūs ir eksamino specifikacija</h2>
-      <p>Vaizdo paverstimas į tikslinį kilobaitų kiekį nigadina veidų ir nekelia privatių skenavimų į nežinamus serverius. Ar reikia 20 KB vaizdo paverstimo į egzamino formą, 50 KB arba 100 KB JPG kompresavimo be kokybės nuostolių, MB konvertavimo į KB kompiuteryje arba telefone, arba pasąpausio vaizdo 3,5 x 4,5 cm su 300 DPI, PhotoKB veikia visiškai naršyklėje. Every workflow here is designed to keep faces sharp, documents readable, and exact byte counts verified in real time inside your browser with zero sign up and no app install.</p>
+      <h2>Kaip resiziuoti paveikslėlių KB į 20 KB, 50 KB, 100 KB ir pasiūlymus pasirinkimų specifikacijas</h2>
+      <p>Vaizdo paverstimas į tikslinį kilobaitų kiekį nigadina veidų ir nekelia privatių skenavimų į nežinamus serverius. Ar reikia 20 KB vaizdo paverstimo į egzamino formą, 50 KB arba 100 KB JPG kompresavimo be kokybės nuostolių, MB konvertavimo į KB kompiuteryje arba telefone, arba pasąpausio vaizdo 3,5 x 4,5 cm su 300 DPI, PhotoKB veikia visiškai naršyklėje. Kiekvienas darbo sritis dirbtos, kad pamainytų veidrodžius išsiaiškinti, dokumentai galima skaityti ir tikslūs baitų skaičius patikrintos realiuoju laiku tavo naršyklėje be registracijos ir programos įdiegimo.</p>
 
       <h2 id="sec-compression">1. Nuotraukos KB sumažinimas be kokybės praradimo (Binarinė ieška vs. žemesnis rezultatas)</h2>
-      <p>Most free photo KB resize websites use naive one-shot compression. When you ask for a <strong>20 kb photo resize</strong>, legacy tools hardcode quality to 0.25 and silently shrink a 400 x 300 portrait down to 114 x 85 pixels, producing a blurry 6.8 KB file that wastes 65% of your allowed clarity budget. PhotoKB fixes both problems with an 11-step binary search across JPEG and WebP quality levels (`0.96` down to `0.08`) at your exact requested pixels first.</p>
-      <p>If a 413 x 531 passport image fits cleanly under 20 KB at quality `0.68`, our image size reducer in KB picks `0.68` (`~18.4 KB`), keeping skin texture, glasses, and dates crisp. Only when quality `0.08` still exceeds your cap (and Smart Scale is enabled) does PhotoKB gently scale dimensions down proportionally using square-root byte math until the output lands just inside your byte limit.</p>
+      <p>Dauguma laisvių nuotraukų KB atlikimo svetainės naudoja naifų vieno žingsnio kompresiją. Kai prašote 20 KB nuotraukos atlikimą, senosios įrangos įrenginiai uždaro kokybės lygį į 0.25 ir be baimės sumažina 400 x 300 portretą iki 114 x 85 pikselių, gamintį blūrus 6.8 KB failą, kuris išlieka 65% jūsų leista šviesumo budgeto. PhotoKB išspręsta abu problemas su 11 žingsniuikis binary search įvykdžiu JPEG ir WebP kokybės lygmenimis (0.96 iki 0.08) tavo tiksliai uždarytų pikselių.</p>
+      <p>Jei 413 x 531 pasiūlymo nuotrauka be problemų atlieka sąlygą mažiau nei 20 KB kokybės lygmeniu 0.68, mūsų KB nuotraukos sumažėtojas pasirinks 0.68 (~18.4 KB), laikant dėžutes, geležinius ir datus kristaliniškais. Tik tada, kai kokybės lygmenis 0.08 ir vėl išlieka jūsų limitas (ir įjungtas Smart Scale) PhotoKB lengvai proporcionaliai sumažina dydį pagrįstas kvadratinės šaknis matematikos principu, kol išvestis įeina tiesiog į jūsų baito limitą.</p>
 
       <div class="table-wrap">
         <table>
           <thead>
             <tr>
-              <th>Capability / Metric</th>
-              <th>PhotoKB (Local Binary Search)</th>
+              <th>Galimybė / Matrica</th>
+              <th>PhotoKB (Likšnysis binerinis paieška)</th>
               <th>Pi7 / SimpleImageResizer / 11zon</th>
-              <th>Generic Suites (iLoveIMG / ReduceImages)</th>
+              <th>Bendrosios rinkos įrangos (iLoveIMG / ReduceImages)</th>
             </tr>
           </thead>
           <tbody>
-            <tr><td><strong>Exact 20 KB Accuracy</strong></td><td>~18 to 19.8 KB (highest quality fit)</td><td>Often undershoots to 6.8 to 12.8 KB (blurry)</td><td>No direct target KB selector</td></tr>
-            <tr><td><strong>Silent Dimension Shrink</strong></td><td>Never unless Smart Scale fallback is required</td><td>Silent 400x300 to 114x85 shrink</td><td>Manual pixel box only, no byte cap</td></tr>
-            <tr><td><strong>Min to Max KB Range</strong></td><td>Built-in (10 to 20 KB, 20 to 50 KB + padding)</td><td>Missing minimum KB enforcement</td><td>Missing</td></tr>
-            <tr><td><strong>Server Upload &amp; Privacy</strong></td><td>0% upload (100% browser RAM Canvas)</td><td>Remote server upload + heavy ad overlays</td><td>Cloud queue + login walls for batch</td></tr>
-            <tr><td><strong>Batch ZIP &amp; PDF Export</strong></td><td>Up to 20 images in 1 pure-JS ZIP or PDF 1.4</td><td>Single-file only or CORS/hang errors on PNG</td><td>Paid tier for batch or PDF limits</td></tr>
+            <tr><td><strong>Tikslus 20 KB</strong></td><td>~18 iki 19,8 KB (geriausia kokybės pasirinkimas)</td><td>Paprastai žemiau 6,8 iki 12,8 KB (blūstas)</td><td>Nėra tiesiogio KB pasirinkimo</td></tr>
+            <tr><td><strong>Nesilaikantis matų sumažinimas</strong></td><td>Niekada, nebent reikalingas Smart Scale atgalinis variantas</td><td>Nesilaikantis 400x300 iki 114x85 sumažinimas</td><td>Tik rankinis pikselių laukas, be baitų ribos</td></tr>
+            <tr><td><strong>Minimalus ir maksimalus KB diapazonas</strong></td><td>Įmontuota (10 iki 20 KB, 20 iki 50 KB + papildymas)</td><td>Trūksta minimalaus KB įgyvendinimo</td><td>Neįmanoma</td></tr>
+            <tr><td><strong>Serverio įkėlimas ir privatumas</strong></td><td>0 % įkėlimo (100 % naršyklės RAM Canvas)</td><td>Užsienio serverio įkėlimas + dideli reklamos sluoksniai</td><td>Debesų eilė + prisijungimo sienos pakopiniam apdorojimui</td></tr>
+            <tr><td><strong>Pakopinio ZIP ir PDF eksportas</strong></td><td>Iki 20 vaizdų viename švario JS ZIP arba PDF 1.4</td><td>Tik vienas failas arba CORS / užkliūtimų klaidų PNG</td><td>Mokamas lygis pakopiniam arba PDF riboms</td></tr>
           </tbody>
         </table>
       </div>
 
       <h2 id="sec-mb-to-kb">2. Konvertuoti MB į KB ir pasiekti tikslų 20 KB, 50 KB, 100 KB ir 200 KB tikslius</h2>
-      <p>Modern smartphone cameras shoot 12 MP to 48 MP photos weighing 3 MB to 8 MB (`3,072 KB` to `8,192 KB`), while scholarship forms, job portals, and visa applications routinely enforce strict limits such as <strong>20 KB</strong>, <strong>50 KB</strong>, <strong>100 KB</strong>, or <strong>200 KB</strong>. Converting MB to KB cleanly requires understanding binary kilobyte thresholds (`1 KB = 1,024 bytes`, `1 MB = 1,024 KB`) so portal validators never reject a 50.4 KB file that looked like 50 KB in Finder or Explorer.</p>
+      <p>Modernūs telefono kameros fotografoja 12 MP iki 48 MP nuotraukas, kurių svoris 3 MB iki 8 MB (3 072 KB iki 8 192 KB), o stipendijų formos, darbo portalai ir viza užklausos dažnai nustato ribas tokias kaip 20 KB, 50 KB, 100 KB arba 200 KB. Konvertuojant MB į KB be klaidų reikia suprasti binarinį kilobaitų ribą (1 KB = 1 024 baitai, 1 MB = 1 024 KB), kad portalų validatoriai neatsistumtų 50,4 KB failo, kuris Finder arba Explorer atrodytų kaip 50 KB.</p>
 
       <div class="table-wrap">
         <table>
           <thead>
             <tr>
-              <th>Target Size Preset</th>
-              <th>Exact Byte Limit (1024 Basis)</th>
-              <th>Typical Pixel Sweet Spot</th>
-              <th>Common Real-World Use Case</th>
+              <th>Tikslinio dydžio nustatymas</th>
+              <th>Tikslus baitų limitas (1024 pagrindas)</th>
+              <th>Tipikus pikselių optimalus taškas</th>
+              <th>Paprastosios realiosios atvejai</th>
             </tr>
           </thead>
           <tbody>
-            <tr><td><strong>10 KB to 20 KB</strong></td><td>10,240 to 20,480 bytes</td><td>140 x 60 px to 300 x 150 px (Sign) or 250 x 320 px</td><td>Exam signatures, thumb impressions, tight bank KYC icons</td></tr>
-            <tr><td><strong>20 KB to 50 KB</strong></td><td>20,480 to 51,200 bytes</td><td>3.5 x 4.5 cm (413 x 531 px) @ 300 DPI</td><td>SSC, UPSC, India Post GDS, university admit card passport photos</td></tr>
-            <tr><td><strong>100 KB Target</strong></td><td>102,400 bytes max</td><td>600 x 600 px to 1080 px wide JPG</td><td>PAN card documents, scholarship PDFs, government portal attachments</td></tr>
-            <tr><td><strong>200 KB to 500 KB</strong></td><td>204,800 to 512,000 bytes</td><td>1200 to 1920 px Full HD JPG / WebP</td><td>Resume portraits, property listings, fast WordPress blog images</td></tr>
+            <tr><td><strong>10 KB iki 20 KB</strong></td><td>10 240 iki 20 480 baitų</td><td>140 x 60 px iki 300 x 150 px (Žymėjimas) arba 250 x 320 px</td><td>Žymėjimų imtimai, priekinių išsiaiškinimas, tipti banko KYC ikonos</td></tr>
+            <tr><td><strong>20 KB iki 50 KB</strong></td><td>20 480 iki 51 200 baitų</td><td>3,5 x 4,5 cm (413 x 531 px) @ 300 DPI</td><td>SSC, UPSC, India Post GDS, universitetų įvesties kortelės pasiūlymai</td></tr>
+            <tr><td><strong>100 KB tikslas</strong></td><td>102 400 baitų maksimaliam</td><td>600 x 600 px iki 1080 px platus JPG</td><td>PAN kortelės dokumentai, stipendijų PDF, valdžios portalo priedai</td></tr>
+            <tr><td><strong>200 KB iki 500 KB</strong></td><td>204 800 iki 512 000 baitų</td><td>1200 iki 1920 px Full HD JPG / WebP</td><td>Rezume portretai, pašalinimo sąrašai, greitas WordPress blogo paveikslėliai</td></tr>
           </tbody>
         </table>
       </div>
 
       <div class="eave-grid">
         <div class="eave-box">
-          <h3>Compress JPG Without Losing Quality</h3>
-          <p>JPG uses discrete cosine transform (DCT) blocks tuned for natural photography. Keeping pixel dimensions intact while lowering JPEG quality from `0.95` to `0.78` often reduces a 2.4 MB photo down to ~180 KB with virtually zero visible banding to human eyes.</p>
+          <h3>JPG kompresija be kokybės praradimo</h3>
+          <p>JPG naudoja diskretinį kosinuso transformavimą (DCT) blokus, skirtus natūraliems fotografijoms. Išlaikant pikselių matmenis, mažinant JPEG kokybę nuo 0,95 iki 0,78, dažnai sumažina 2,4 MB nuotrauką iki ~180 KB be matomų juostelių žmogaus akiai.</p>
         </div>
         <div class="eave-box">
-          <h3>When WebP Beats JPG</h3>
-          <p>Publishing blog heroes, e-commerce thumbnails, or portfolio galleries? Switching output format to <strong>WebP</strong> typically achieves 25% to 35% smaller KB sizes than JPG at matching visual sharpness while preserving alpha transparency.</p>
+          <h3>Kai WebP pralaikosi JPG</h3>
+          <p>Blogerio herojams, parduotuvės miniatiūromams ar portfolio galerioms? WebP formatą pasirinkus, dažniausiai gauname 25%–35% mažesnus KB dydžius nei JPG, atitinkančiame vizualų šūkį, išsaugodamos alfa šviesumą.</p>
         </div>
       </div>
 
       <h2 id="sec-units-dpi">3. Pakeisti vaizdo dydį pikseliais, cm, mm ir coliais 300 DPI (su pavyzdžiais)</h2>
-      <p>Official instructions rarely ask for pixels directly. Instead, passport offices and exam boards specify physical print units in centimeters (`cm`), millimeters (`mm`), or inches (`in`) paired with a Dots Per Inch (`DPI`) density such as `300 DPI`. Inside Step 3 More Options, switching `#dim-unit` between `px`, `cm`, `mm`, and `in` recalculates exact integer pixels automatically using `1 inch = 2.54 cm = 25.4 mm`.</p>
+      <p>Oficialios instrukcijos dažnai neprasideda su pikseliais tiesiai. Tiesiogai pasportų biurai ir eksaminų komitetai nurodo fizinį spausdinimo matmenis centimeters (cm), milimetrais (mm) arba inches (in) su DPI kokybės matmenimis, pvz., 300 DPI. Trečios žingsnio „More Options“ skyriuje keisdami vieneto pasirinkimo langą tarp px, cm, mm ir in, automatiškai skaičiuojamos teisingos pikselių skaičiaus reikšmės pagal teisingą 1 inčiaus = 2,54 cm = 25,4 mm formulę.</p>
 
       <div class="formula-box">
-        <strong>Worked Unit-to-Pixel &amp; KB Math (Passport Size Photo 3.5 x 4.5 cm @ 300 DPI):</strong><br>
-        Formula: <code>Pixels = round((Centimeters / 2.54) * DPI)</code><br>
-        Width: <code>round((3.5 / 2.54) * 300) = round(413.38) = 413 px</code><br>
-        Height: <code>round((4.5 / 2.54) * 300) = round(531.49) = 531 px</code><br>
-        US Visa / OCI (2 x 2 in @ 300 DPI): <code>2 * 300 = 600 x 600 px</code><br>
-        Uncompressed RGB Bitmap = <code>413 * 531 * 3 bytes = 657,909 bytes (~642 KB)</code><br>
-        Binary-Search JPEG @ q=0.72 (~14:1 compression) = <code>~45 KB</code> (fits squarely inside a 20 to 50 KB portal window).
+        <strong>Dirbamos vienetų į pikselius ir KB matematika (Paspartas nuotrauka 3,5 x 4,5 cm @ 300 DPI):</strong><br>
+        <code>Formulė: Taškai = apvalinti((Centimetrai / 2.54) * DPI)</code><br>
+        <code>Plotis: apvalinti((3.5 / 2.54) * 300) = 413 px</code><br>
+        <code>Aukštis: apvalinti((4.5 / 2.54) * 300) = 531 px</code><br>
+        <code>Amerikos viza / OCI (2 x 2 col @ 300 DPI): 2 * 300 = 600 x 600 px</code><br>
+        <code>Nesuspaustas RGB bitmatas = 413 * 531 * 3 baitai = 657,909 baitai (~642 KB)</code><br>
+        <code>Binarinė paieška JPEG @ q=0.72 (~14:1 kompresija) = ~45 KB (tinka 20 iki 50 KB portalo langui).</code>
       </div>
 
       <h2 id="sec-passport-sign">4. Pasąs fotka 3.5 x 4.5 cm, parašo dydis KB ir baltos fono fotka</h2>
-      <p>Rejected exam applications almost always fail on three details: wrong aspect ratio, shadows across white paper backgrounds, or falling just outside a strict Min-Max KB range (for example, an image compressed down to 14 KB when the portal demands 20 KB to 50 KB). Use our dedicated <a href="/passport-photo-signature-kb/">Passport Photo &amp; Signature KB Resizer</a> to lock dimensions, whiten gray studio or notebook backgrounds to pure `#ffffff`, and enforce both Minimum KB and Maximum KB in one click.</p>
+      <p>Atmestas egzamino prašymas beveik visada neįvyksta dėl trijų detalių: neteisingo krūvio proporcijų, šypsenų ant baltų popieriaus fonų arba tiesiog išorėje dėl strict Min-Max KB diapazono (pavyzdžiui, vaizdas suspaustas iki 14 KB, kai portalas reikalauja 20 KB iki 50 KB). Atidarykite mūsų skirtią įrankį: <a href="/passport-photo-signature-kb/">Pasasai ir parašai KB</a> užfiksavus matmenis, pilkai studijos arba tetračių foną pervęsti į tikslią #ffffff, ir vienu klikumi įvykdyti minimalią ir maksimalų KB ribą.</p>
 
       <div class="table-wrap">
         <table>
           <thead>
             <tr>
-              <th>Portal / Document Type</th>
-              <th>Physical / Pixel Dimensions</th>
-              <th>DPI / Aspect</th>
-              <th>Required KB Range</th>
+              <th>Portalas / Dokumento tipas</th>
+              <th>Fiziniai / pikselių matmenys</th>
+              <th>DPI / santykis</th>
+              <th>Reikalingas KB diapazonas</th>
             </tr>
           </thead>
           <tbody>
-            <tr><td><strong>Passport Size Photo (IN / EU)</strong></td><td>3.5 x 4.5 cm (413 x 531 px)</td><td>300 DPI (7:9)</td><td>20 KB to 50 KB JPG</td></tr>
-            <tr><td><strong>US Visa / OCI Square Photo</strong></td><td>2 x 2 in (600 x 600 px)</td><td>300 DPI (1:1)</td><td>50 KB to 240 KB JPG</td></tr>
-            <tr><td><strong>Exam Signature (Standard)</strong></td><td>140 x 60 px (or 3.5 x 1.5 cm)</td><td>Landscape</td><td>10 KB to 20 KB JPG</td></tr>
-            <tr><td><strong>SSC / UPSC / GDS / RTPS Photo</strong></td><td>3.5 x 4.5 cm (or 200 x 230 px)</td><td>300 DPI</td><td>20 KB to 50 KB JPG</td></tr>
-            <tr><td><strong>NSDL / UTIITSL PAN Card</strong></td><td>2.5 x 3.5 cm (213 x 213 px PAN)</td><td>200 to 300 DPI</td><td>Under 50 KB JPG</td></tr>
+            <tr><td><strong>Pasų fototvaistė (IN / ES)</strong></td><td>3.5 x 4.5 cm (413 x 531 px)</td><td>300 DPI (7:9)</td><td>20 KB iki 50 KB JPG</td></tr>
+            <tr><td><strong>Amerikos viza / OCI kvadratinė fototvaistė</strong></td><td>2 x 2 col (600 x 600 px)</td><td>300 DPI (1:1)</td><td>50 KB iki 240 KB JPG</td></tr>
+            <tr><td><strong>Egzamino parašas (standartinis)</strong></td><td>140 x 60 px (arba 3,5 x 1,5 cm)</td><td>Landscape</td><td>10 KB iki 20 KB JPG</td></tr>
+            <tr><td><strong>SSC / UPSC / GDS / RTPS Nuotrauka</strong></td><td>3,5 x 4,5 cm (arba 200 x 230 px)</td><td>300 DPI</td><td>20 KB iki 50 KB JPG</td></tr>
+            <tr><td><strong>NSDL / UTIITSL PAN kortelė</strong></td><td>2,5 x 3,5 cm (213 x 213 px PAN)</td><td>200 iki 300 DPI</td><td>Iššūkiau 50 KB JPG</td></tr>
           </tbody>
         </table>
       </div>
 
       <h2 id="sec-increase-pdf">5. Padidinti vaizdo dydį KB ir pakeisti vaizdo dydį PDF vietoje</h2>
-      <p>Two common portal edge cases trip up standard compressors: undersized photos that fail a minimum KB check, and portals that require a single-page PDF under 100 KB or 200 KB.</p>
+      <p>Dvi paplitošios portaloje susijusios problemas privalo dėmesį: mažai nuotraukos, kurių nėra 1 KB, ir portai, kurie reikalaujamos vieno puslapių PDF failo mažiau nei 100 KB arba 200 KB.</p>
       <ul>
-        <li><strong>Increase Image Size in KB Cleanly:</strong> When a sharp 12 KB scan gets rejected for being under 20 KB or 50 KB, open <a href="/increase-photo-size-in-kb/">Increase Image Size in KB</a> (or fill Optional Min KB on this page). PhotoKB raises quality to `1.0`, optionally applies crisp proportional upscaling, or injects a valid JPEG COM (`0xFF 0xFE`) or PNG `tEXt` chunk so the file opens everywhere at your exact minimum KB without pixelating faces.</li>
-        <li><strong>Resize Image in PDF Without Server Uploads:</strong> Select <strong>PDF</strong> in the output format pills under the preview card. PhotoKB first runs its binary-search JPEG encoder to hit your target KB and embeds the resulting image inside a zero-dependency PDF 1.4 `/DCTDecode` container locally in RAM.</li>
+        <li><strong>Padidinkite nuotraukos KB be praradimo kokybės:</strong> Kai skamba 12 KB skenavimas atmestas dėl to, kad yra mažiau nei 20 KB arba 50 KB, įveskite Optional Min KB šioje pusėje arba atidarykite mūsų Increase KB įrankį. PhotoKB padidėlia kokybę iki 1.0, pasirenkamai taiko krūpų proporcionalų didinimą arba įterpia validų JPEG COM (0xFF 0xFE) arba PNG tEXt bloką, kad failas atsidurtų visur jūsų nustatytu minimalu KB be veidų pikselizavimo. (<a href="/increase-photo-size-in-kb/">Nuotraukos KB didinimas</a>)</li>
+        <li><strong>PDF nuotraukos atvaizdavimas be serverio įkėlimų:</strong> Pasirinkite PDF išvesties formatą pilių kartelėje, esančios įspėjimo kortelėje. PhotoKB pirmiausia paleidžia savo binerinį JPEG kodėlį, siekiant pasiekti norimą KB ir įterpia gautą paveikslėlį į nulemiančią PDF 1.4 konteinerį RAM eigoje.</li>
       </ul>
 
       <h2 id="sec-devices">6. PhotoKB vaizdo keitimas iPhone, Android, Samsung ir Windows (be programos, neįregistruojantis)</h2>
-      <p>PhotoKB needs no app download, no Play Store permissions, and no account registration across phones or desktops:</p>
+      <p>PhotoKB reikalauja nė kokių programų atsisiųstinimo, Play Market teisių ir registracijos telefonuose ar kompiuteryje:</p>
       <ul>
-        <li><strong>iPhone &amp; iPad (Safari):</strong> Tap the upload box and select <em>Photo Library</em> or <em>Choose File</em>. Safari decodes Apple HEIC photos locally into HTML5 Canvas pixels so you can convert a 4 MB iPhone shot down to 50 KB or 100 KB JPG instantly.</li>
-        <li><strong>Android &amp; Samsung Galaxy (Chrome):</strong> Select up to 20 pictures from Samsung Gallery or Google Photos, pick a preset such as 20 KB or 100 KB, and download individual JPGs or one batch ZIP straight into your Downloads folder.</li>
-        <li><strong>Windows 10 / 11 &amp; macOS:</strong> Take a screenshot with <code>Win + Shift + S</code> (Windows) or <code>Cmd + Ctrl + Shift + 4</code> (Mac), click anywhere on PhotoKB, and press <code>Ctrl + V</code> (or <code>Cmd + V</code>) to compress directly from your clipboard.</li>
+        <li><strong>iPhone &amp; iPad (Safari):</strong> Pasirinkite įkelti nuotrauką arba pasirinkite Failus. Safari atšifruoja Apple HEIC nuotraukas į HTML5 Canvas pikselius, todėl galite instantiškai konvertuoti 4 MB iPhone nuotrauką į 50 KB arba 100 KB JPG.</li>
+        <li><strong>Android &amp; Samsung Galaxy (Chrome):</strong> Pasirinkite iki 20 nuotraukų iš Samsung Galerijos ar Google Photos, pasirinkite nustatymą, pvz., 20 KB arba 100 KB, ir atsisiųskite atskiras JPG ar vieną paketą ZIP tiesiog į Failų katalogą.</li>
+        <li><strong>Windows 10 / 11 &amp; macOS:</strong> Įsitikinkite, kad pasirinkote teisingą failo tipą, kad išvengtumėte klaidos „Neteisingas failo tipas“.</li>
       </ul>
 
       <h2 id="sec-mistakes">7. Septyni dažūs klaidos, kompresuojant JPG nuotraukas internetinių portalų reikalavimams</h2>
       <ol>
-        <li><strong>Leaving PNG selected when aiming for 20 KB or 50 KB:</strong> PNG is lossless DEFLATE compression and rarely drops under 120 KB for real camera portraits. Always switch Output Format to <strong>JPG</strong> for small KB targets.</li>
-        <li><strong>Uploading gray, shadowy phone scans of signatures:</strong> Indoor bulbs turn white notebook paper dark gray, wasting bytes and failing automated white-background checks. Toggle <strong>White Background Photo Cleaner</strong> on before downloading.</li>
-        <li><strong>Using 72 DPI measurements for 300 DPI print specs:</strong> Resizing 3.5 x 4.5 cm at 72 DPI yields only 99 x 127 pixels, which looks blocky when printed. Keep Print DPI at <strong>300 DPI</strong> for passports and exam forms.</li>
-        <li><strong>Ignoring Minimum KB rules:</strong> Portals that specify "20 KB to 50 KB" reject 16 KB files just as strictly as 55 KB files. Enter `20` in Optional Min KB and `50` in Target Max KB so PhotoKB guarantees both bounds.</li>
-        <li><strong>Distorting aspect ratios on portrait headshots:</strong> Unchecking Lock Aspect Ratio stretches faces vertically or horizontally. Keep Lock Aspect Ratio checked unless an exact rectangular signature box requires trimming first.</li>
-        <li><strong>Sending Aadhaar, passports, or bank documents to random cloud compressors:</strong> Local Canvas compression matches or beats server quality while keeping private ID bytes strictly inside your browser memory.</li>
-        <li><strong>Uploading raw 4000 x 3000 px files without checking dimensions:</strong> Keeping a 12 MP pixel grid inside 20 KB forces extreme compression artifacts. Enable Smart Scale or cap Max Width to `800 px` or `1200 px` for crisp small files.</li>
+        <li><strong>PNG likimas, siekiant 20 KB arba 50 KB:</strong> PNG yra bežudikinio DEFLATE kompresija ir retkai mažėja žemiau 120 KB realių kameros portretų. Visada perjunkite Išvesties formatą į JPG mažoms KB reikšmėms.</li>
+        <li><strong>Pilki, nelygūs telefono skenavimai su parašais:</strong> Patalpūs šviesuliai padaro baltą nuotrauką pilką, prasideda baitai ir nepateikia automatinio baltos fono tikrinimo. Įjunkite Baltos nuotraukos valymą prieš atsisiunčiant.</li>
+        <li><strong>72 DPI matavimų naudojimas 300 DPI spausdinimo specifikacijoms:</strong> 3,5 x 4,5 cm dydžio keitimas 72 DPI suteikia tik 99 x 127 pikselių, kas atrodo kvadratu spausdintas. Palikite Spausdinimo DPI 300 DPI pasų ir egzaminų formoms.</li>
+        <li><strong>Minimalaus KB taisyklių ignavimas:</strong> Portalai, nurodžiusi 20 KB iki 50 KB, atmeta 16 KB failus tik tiek tiksliai, kaip ir 55 KB failus. Įveskite 20 Pasirinktinai Min KB ir 50 Tikslinis Max KB, kad PhotoKB užtikrintų abiejų ribų.</li>
+        <li><strong>Aspektinio santykio sutrikimas portretų nuotraukuose:</strong> Lock Aspect Ratio nepažymimas ištiesina veidus vertikaliai arba horizontaliu. Palikite Lock Aspect Ratio pažymėtą, nebent tikslus stačiakampis parašo langui reikalauja apkirpimo pirmiau.</li>
+        <li><strong>Aadhaar, pasų arba banko dokumentų siuntimas atsitiktiniems debesies kompresuotojams:</strong> Lokali Canvas kompresija sutampa arba viršija serverio kokybę, laikdama privatus ID baitus tik naršyklės atmintyje.</li>
+        <li><strong>Raw 4000 x 3000 px failų įkėlimas be matavimų patikrinimo:</strong> 12 MP pikselių grido laikymas 20 KB reikalauja ekstremalių kompresijos artefaktų. Įjunkite Smart Scale arba ribuokite Max Width 800 px arba 1200 px, kad gautumėte švarūs maži failai.</li>
       </ol>
     </article>
 

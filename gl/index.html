@@ -112,7 +112,7 @@
         <a href="/gl/" class="active" aria-current="page">Redimensionador de Photo KB</a>
         <a href="/increase-photo-size-in-kb/">Aumentar KB</a>
         <a href="/passport-photo-signature-kb/">Pasaporte &amp; Firme</a>
-        <a href="#kb-guide">Guía</a>
+        <a href="#kb-guide">Como Funciona</a>
         <a href="/contact/">Contacto</a>
       </nav>
       <div class="header-controls">
@@ -197,10 +197,10 @@
                   <div class="control-block">
                     <label class="control-label" for="dpi-select">Resolución DPI</label>
                     <select id="dpi-select" class="studio-select">
-                      <option value="72">72 DPI (Screen)</option>
+                      <option value="72">72 DPI (Tela)</option>
                       <option value="96">96 DPI (Windows)</option>
-                      <option value="150">150 DPI (Standard Print)</option>
-                      <option value="300" selected>300 DPI (Passport / Photo Lab)</option>
+                      <option value="150">150 DPI (Impresión Normal)</option>
+                      <option value="300" selected>300 DPI (Pasaporte / Laboratorio de Fotos)</option>
                     </select>
                   </div>
                 </div>
@@ -222,7 +222,7 @@
                       <option value="1920">1920 px (Full HD)</option>
                       <option value="1200">1200 px (Blog / Portal)</option>
                       <option value="1080">1080 px (Instagram)</option>
-                      <option value="800">800 px (Web Light)</option>
+                      <option value="800">800 px (Web Lixeira)</option>
                     </select>
                   </div>
                 </div>
@@ -381,7 +381,7 @@
     </section>
 
     <nav class="toc-card" aria-label="Table of contents">
-      <h2 class="toc-title">Guía de Salto Rápido</h2>
+      <h2 class="toc-title">Tópicos Cubiertos</h2>
       <ul class="toc-list">
         <li><a href="#sec-compression">1. Reducir o Tamaño da Foto en KB Sen Perder Calidade (Busca Binaria vs. Se queden abaixo do objetivo)</a></li>
         <li><a href="#sec-mb-to-kb">2. Converter MB a KB e atingir os obxectivos exactos de 20 KB, 50 KB, 100 KB e 200 KB</a></li>
@@ -395,126 +395,126 @@
     </nav>
 
     <article id="kb-guide" class="editorial-article">
-      <h2>Guía Completa de Redimensionamento de KB de Foto: Compresión Exacta, Unidades, Móbil e Especificacións de Examen</h2>
-      <p>Redimensionar unha imaxe a un tamaño exacto en kilobytes nunca debería borrar os rostros nin subir escaneos privados a servidores descoñecidos. Se precisas un redimensionado de 20 KB para un formulario de exame, comprimir un JPG de 50 KB ou 100 KB sen perder calidade, converter de MB a KB en Windows ou no teléfono, ou unha foto de carné de 3,5 x 4,5 cm a 300 DPI, PhotoKB funciona completamente no teu navegador. Every workflow here is designed to keep faces sharp, documents readable, and exact byte counts verified in real time inside your browser with zero sign up and no app install.</p>
+      <h2>Como Redimensionar Imaxe en KB Online Gratis (20 KB, 50 KB, 100 KB &amp; Especificacións de Pasaporte)</h2>
+      <p>Redimensionar unha imaxe a un tamaño exacto en kilobytes nunca debería borrar os rostros nin subir escaneos privados a servidores descoñecidos. Se precisas un redimensionado de 20 KB para un formulario de exame, comprimir un JPG de 50 KB ou 100 KB sen perder calidade, converter de MB a KB en Windows ou no teléfono, ou unha foto de carné de 3,5 x 4,5 cm a 300 DPI, PhotoKB funciona completamente no teu navegador. Todo o fluxo de traballo aquí está disenado para manter as caras nítidas, os documentos legibles e os contados de bytes exactos verificados en tempo real dentro do seu navegador sen rexistrarse e sen instalar ningunha aplicación.</p>
 
       <h2 id="sec-compression">1. Reducir o Tamaño da Foto en KB Sen Perder Calidade (Busca Binaria vs. Se queden abaixo do objetivo)</h2>
-      <p>Most free photo KB resize websites use naive one-shot compression. When you ask for a <strong>20 kb photo resize</strong>, legacy tools hardcode quality to 0.25 and silently shrink a 400 x 300 portrait down to 114 x 85 pixels, producing a blurry 6.8 KB file that wastes 65% of your allowed clarity budget. PhotoKB fixes both problems with an 11-step binary search across JPEG and WebP quality levels (`0.96` down to `0.08`) at your exact requested pixels first.</p>
-      <p>If a 413 x 531 passport image fits cleanly under 20 KB at quality `0.68`, our image size reducer in KB picks `0.68` (`~18.4 KB`), keeping skin texture, glasses, and dates crisp. Only when quality `0.08` still exceeds your cap (and Smart Scale is enabled) does PhotoKB gently scale dimensions down proportionally using square-root byte math until the output lands just inside your byte limit.</p>
+      <p>A maioría dos sitios web de redimensionamento de fotos gratis usan compressión unipaso ingenua. Cantos pides un redimensionamento de 20 KB, as ferramentas legais bloquean a calidade a 0.25 e encurtan silenciosamente un retrato de 400 x 300 a 114 x 85 píxeles, producindo un ficheiro borroso de 6.8 KB que desperdiza o 65% do teu presupuesto de claridade. PhotoKB arregla os dous problemas cun busca binaria de 11 pasos por niveis de calidade JPEG e WebP (0.96 a 0.08) primeiro no píxeles solicitados.</p>
+      <p>Se unha imaxe de pasaporte de 413 x 531 entra limpo baixo 20 KB na calidade 0.68, o noso reductor de tamaño de imaxe en KB escolle 0.68 (~18.4 KB), mantendo a textura da piel, os óxelos e as datas nítidas. Só cando a calidade 0.08 aínda excede o teu límite (e Smart Scale está activado) o PhotoKB escala suavemente as dimensións de forma proporcionada usando matemática de bytes raíz cadrada ata que o resultado quede justo dentro do límite de bytes.</p>
 
       <div class="table-wrap">
         <table>
           <thead>
             <tr>
-              <th>Capability / Metric</th>
-              <th>PhotoKB (Local Binary Search)</th>
+              <th>Capacidade / Métrica</th>
+              <th>PhotoKB (Búsqueda Binaria Lóxica)</th>
               <th>Pi7 / SimpleImageResizer / 11zon</th>
-              <th>Generic Suites (iLoveIMG / ReduceImages)</th>
+              <th>Xenéricos Conxuntos (iLoveIMG / ReduceImages)</th>
             </tr>
           </thead>
           <tbody>
-            <tr><td><strong>Exact 20 KB Accuracy</strong></td><td>~18 to 19.8 KB (highest quality fit)</td><td>Often undershoots to 6.8 to 12.8 KB (blurry)</td><td>No direct target KB selector</td></tr>
-            <tr><td><strong>Silent Dimension Shrink</strong></td><td>Never unless Smart Scale fallback is required</td><td>Silent 400x300 to 114x85 shrink</td><td>Manual pixel box only, no byte cap</td></tr>
-            <tr><td><strong>Min to Max KB Range</strong></td><td>Built-in (10 to 20 KB, 20 to 50 KB + padding)</td><td>Missing minimum KB enforcement</td><td>Missing</td></tr>
-            <tr><td><strong>Server Upload &amp; Privacy</strong></td><td>0% upload (100% browser RAM Canvas)</td><td>Remote server upload + heavy ad overlays</td><td>Cloud queue + login walls for batch</td></tr>
-            <tr><td><strong>Batch ZIP &amp; PDF Export</strong></td><td>Up to 20 images in 1 pure-JS ZIP or PDF 1.4</td><td>Single-file only or CORS/hang errors on PNG</td><td>Paid tier for batch or PDF limits</td></tr>
+            <tr><td><strong>Precisión Exacta 20 KB</strong></td><td>~18 a 19,8 KB (meilleor calidade posible)</td><td>Frecuentemente subestima a 6,8 a 12,8 KB (borroso)</td><td>Sen selectoro KB directo</td></tr>
+            <tr><td><strong>Redución de dimensións silenciosa</strong></td><td>Nunca a menos que sexa necesario o fallback de Smart Scale</td><td>Redución silenciosa de 400x300 a 114x85</td><td>Sólo caixa de píxeles manual, sen límite de bytes</td></tr>
+            <tr><td><strong>Rango KB mínimo a máximo</strong></td><td>Integrado (10 a 20 KB, 20 a 50 KB + relleno)</td><td>Falta a aplicación do KB mínimo</td><td>Indisponible</td></tr>
+            <tr><td><strong>Subida ao servidor e privacidade</strong></td><td>0% subida (100% RAM do navegador Canvas)</td><td>Subida ao servidor remoto + anuncios pesados</td><td>Cola na nube e muros de acceso para lotes</td></tr>
+            <tr><td><strong>Exportación de lote ZIP e PDF</strong></td><td>Hasta 20 imaxes nun ZIP puro-JS ou PDF 1.4</td><td>Sólo un arquivo ou erros CORS/bloqueo en PNG</td><td>Nivel de pago para lotes ou límites de PDF</td></tr>
           </tbody>
         </table>
       </div>
 
       <h2 id="sec-mb-to-kb">2. Converter MB a KB e atingir os obxectivos exactos de 20 KB, 50 KB, 100 KB e 200 KB</h2>
-      <p>Modern smartphone cameras shoot 12 MP to 48 MP photos weighing 3 MB to 8 MB (`3,072 KB` to `8,192 KB`), while scholarship forms, job portals, and visa applications routinely enforce strict limits such as <strong>20 KB</strong>, <strong>50 KB</strong>, <strong>100 KB</strong>, or <strong>200 KB</strong>. Converting MB to KB cleanly requires understanding binary kilobyte thresholds (`1 KB = 1,024 bytes`, `1 MB = 1,024 KB`) so portal validators never reject a 50.4 KB file that looked like 50 KB in Finder or Explorer.</p>
+      <p>As cámaras dos smartphones modernos teñen entre 12 MP e 48 MP e poden facer fotos que pesan entre 3 MB e 8 MB (3.072 KB a 8.192 KB), mentres que os formularios de becas, portais de emprego e solicitudes de visado impoñen normalmente límites estritos como 20 KB, 50 KB, 100 KB ou 200 KB. Converter MB a KB de forma correcta requiere entender os umbrales do kilobyte binario (1 KB = 1.024 bytes, 1 MB = 1.024 KB) para que os validadores dos portais non rechacen un ficheiro de 50,4 KB que pareceu de 50 KB no Finder ou no Explorer.</p>
 
       <div class="table-wrap">
         <table>
           <thead>
             <tr>
-              <th>Target Size Preset</th>
-              <th>Exact Byte Limit (1024 Basis)</th>
-              <th>Typical Pixel Sweet Spot</th>
-              <th>Common Real-World Use Case</th>
+              <th>Preset de tamaño obxectivo</th>
+              <th>Límite de bytes exacto (base 1024)</th>
+              <th>Punto óptimo típico de píxeles</th>
+              <th>Caso de uso real común</th>
             </tr>
           </thead>
           <tbody>
-            <tr><td><strong>10 KB to 20 KB</strong></td><td>10,240 to 20,480 bytes</td><td>140 x 60 px to 300 x 150 px (Sign) or 250 x 320 px</td><td>Exam signatures, thumb impressions, tight bank KYC icons</td></tr>
-            <tr><td><strong>20 KB to 50 KB</strong></td><td>20,480 to 51,200 bytes</td><td>3.5 x 4.5 cm (413 x 531 px) @ 300 DPI</td><td>SSC, UPSC, India Post GDS, university admit card passport photos</td></tr>
-            <tr><td><strong>100 KB Target</strong></td><td>102,400 bytes max</td><td>600 x 600 px to 1080 px wide JPG</td><td>PAN card documents, scholarship PDFs, government portal attachments</td></tr>
-            <tr><td><strong>200 KB to 500 KB</strong></td><td>204,800 to 512,000 bytes</td><td>1200 to 1920 px Full HD JPG / WebP</td><td>Resume portraits, property listings, fast WordPress blog images</td></tr>
+            <tr><td><strong>10 KB a 20 KB</strong></td><td>10.240 a 20.480 bytes</td><td>140 x 60 px a 300 x 150 px (Firma) ou 250 x 320 px</td><td>Firmas de exames, impressões digitais, ícones de banco KYC ajustados</td></tr>
+            <tr><td><strong>20 KB a 50 KB</strong></td><td>20.480 a 51.200 bytes</td><td>3,5 x 4,5 cm (413 x 531 px) @ 300 DPI</td><td>SSC, UPSC, India Post GDS, fotos de admitentes universitarios</td></tr>
+            <tr><td><strong>Obxectivo 100 KB</strong></td><td>Máx. 102.400 bytes</td><td>600 x 600 px a 1080 px ancho JPG</td><td>Documentos PAN, PDFs de becas, adjuntos de portais xeitoriais</td></tr>
+            <tr><td><strong>200 KB a 500 KB</strong></td><td>204.800 a 512.000 bytes</td><td>1200 a 1920 px JPG / WebP HD completo</td><td>Retratos de currículo, listados de propiedades, imaxes rápidas para blogs WordPress</td></tr>
           </tbody>
         </table>
       </div>
 
       <div class="eave-grid">
         <div class="eave-box">
-          <h3>Compress JPG Without Losing Quality</h3>
-          <p>JPG uses discrete cosine transform (DCT) blocks tuned for natural photography. Keeping pixel dimensions intact while lowering JPEG quality from `0.95` to `0.78` often reduces a 2.4 MB photo down to ~180 KB with virtually zero visible banding to human eyes.</p>
+          <h3>Comprimir JPG sen perder calidade</h3>
+          <p>JPG utiliza blocos de transformada cosínea discreta (DCT) optimizados para fotografía natural. Mantendo as dimensións dos píxeles intactas e baixando a calidade JPEG de 0,95 a 0,78, se reduce a menudo unha foto de 2,4 MB a uns 180 KB con praticamente ningún banding visible para os ollos humanos.</p>
         </div>
         <div class="eave-box">
-          <h3>When WebP Beats JPG</h3>
-          <p>Publishing blog heroes, e-commerce thumbnails, or portfolio galleries? Switching output format to <strong>WebP</strong> typically achieves 25% to 35% smaller KB sizes than JPG at matching visual sharpness while preserving alpha transparency.</p>
+          <h3>Quando WebP supera a JPG</h3>
+          <p>Publicando heróis de blog, miniaturras de e-commerce ou galerias de portfólio? Cambiar o formato de saída a WebP normalmente logra tamaños de 25% a 35% menores que o JPG na mesma nitidez visual mentres se preserva a transparencia alfa.</p>
         </div>
       </div>
 
       <h2 id="sec-units-dpi">3. Cambiar o tamaño da imaxe en píxeles, cm, mm e pulgadas a 300 DPI (con exemplo práctico)</h2>
-      <p>Official instructions rarely ask for pixels directly. Instead, passport offices and exam boards specify physical print units in centimeters (`cm`), millimeters (`mm`), or inches (`in`) paired with a Dots Per Inch (`DPI`) density such as `300 DPI`. Inside Step 3 More Options, switching `#dim-unit` between `px`, `cm`, `mm`, and `in` recalculates exact integer pixels automatically using `1 inch = 2.54 cm = 25.4 mm`.</p>
+      <p>As instrucións oficiais rara vez piden píxeles directamente. En cambio, as oficinas de pasaporte e os xornais especificañan unidades físicas en centímetros (cm), milímetros (mm) ou pulgadas (in) combinadas con unha densidad de puntos por pulgada (DPI) como 300 DPI. Dentro do Paso 3 Outras opcións, cambiar o menú desplegable de unidades entre px, cm, mm e in recalcula automáticamente píxeles enteros exactos usando a conversión exacta de 1 pulgada = 2,54 cm = 25,4 mm.</p>
 
       <div class="formula-box">
-        <strong>Worked Unit-to-Pixel &amp; KB Math (Passport Size Photo 3.5 x 4.5 cm @ 300 DPI):</strong><br>
-        Formula: <code>Pixels = round((Centimeters / 2.54) * DPI)</code><br>
-        Width: <code>round((3.5 / 2.54) * 300) = round(413.38) = 413 px</code><br>
-        Height: <code>round((4.5 / 2.54) * 300) = round(531.49) = 531 px</code><br>
-        US Visa / OCI (2 x 2 in @ 300 DPI): <code>2 * 300 = 600 x 600 px</code><br>
-        Uncompressed RGB Bitmap = <code>413 * 531 * 3 bytes = 657,909 bytes (~642 KB)</code><br>
-        Binary-Search JPEG @ q=0.72 (~14:1 compression) = <code>~45 KB</code> (fits squarely inside a 20 to 50 KB portal window).
+        <strong>Trabaxo matemático de unidades a píxeles (Foto de pasaporte 3,5 x 4,5 cm @ 300 DPI):</strong><br>
+        <code>Fórmula: Píxeles = round((Centímetros / 2.54) * DPI)</code><br>
+        <code>Largura: round((3.5 / 2.54) * 300) = 413 px</code><br>
+        <code>Altura: round((4.5 / 2.54) * 300) = 531 px</code><br>
+        <code>Visado EE. UU. / OCI (2 x 2 in @ 300 DPI): 2 * 300 = 600 x 600 px</code><br>
+        <code>Mapa de bits RGB sin comprimir = 413 * 531 * 3 bytes = 657.909 bytes (~642 KB)</code><br>
+        <code>JPEG con busca binaria @ q=0.72 (~14:1 compresión) = ~45 KB (encaxe dentro da xanela de 20 a 50 KB do portal).</code>
       </div>
 
       <h2 id="sec-passport-sign">4. Foto de pasaporte 3,5 x 4,5 cm, tamaño da firma en KB e foto con fondo branco</h2>
-      <p>Rejected exam applications almost always fail on three details: wrong aspect ratio, shadows across white paper backgrounds, or falling just outside a strict Min-Max KB range (for example, an image compressed down to 14 KB when the portal demands 20 KB to 50 KB). Use our dedicated <a href="/passport-photo-signature-kb/">Passport Photo &amp; Signature KB Resizer</a> to lock dimensions, whiten gray studio or notebook backgrounds to pure `#ffffff`, and enforce both Minimum KB and Maximum KB in one click.</p>
+      <p>As solicitudes de exame rechazadas fallan casi sempre por tres detalles: proporción incorrecta, sombras sobre fondos de papel branco, ou quedarse fóra dun estrito rango Min-Max KB (por exemplo, unha imaxe comprimida a 14 KB cando o portal exige de 20 KB a 50 KB). Abre a nosa ferramenta dedicada: <a href="/passport-photo-signature-kb/">Foto de Pasaporte e Firma en KB</a> para bloquear as dimensións, blanquear fondos de estúdio ou cuaderno gris a #ffffff puro, e impoñer tanto o KB mínimo como o máximo nun só clic.</p>
 
       <div class="table-wrap">
         <table>
           <thead>
             <tr>
-              <th>Portal / Document Type</th>
-              <th>Physical / Pixel Dimensions</th>
-              <th>DPI / Aspect</th>
-              <th>Required KB Range</th>
+              <th>Tipo de portal / documento</th>
+              <th>Dimensións físicas / en píxeles</th>
+              <th>DPI / Aspecto</th>
+              <th>Intervalo KB necesario</th>
             </tr>
           </thead>
           <tbody>
-            <tr><td><strong>Passport Size Photo (IN / EU)</strong></td><td>3.5 x 4.5 cm (413 x 531 px)</td><td>300 DPI (7:9)</td><td>20 KB to 50 KB JPG</td></tr>
-            <tr><td><strong>US Visa / OCI Square Photo</strong></td><td>2 x 2 in (600 x 600 px)</td><td>300 DPI (1:1)</td><td>50 KB to 240 KB JPG</td></tr>
-            <tr><td><strong>Exam Signature (Standard)</strong></td><td>140 x 60 px (or 3.5 x 1.5 cm)</td><td>Landscape</td><td>10 KB to 20 KB JPG</td></tr>
-            <tr><td><strong>SSC / UPSC / GDS / RTPS Photo</strong></td><td>3.5 x 4.5 cm (or 200 x 230 px)</td><td>300 DPI</td><td>20 KB to 50 KB JPG</td></tr>
-            <tr><td><strong>NSDL / UTIITSL PAN Card</strong></td><td>2.5 x 3.5 cm (213 x 213 px PAN)</td><td>200 to 300 DPI</td><td>Under 50 KB JPG</td></tr>
+            <tr><td><strong>Foto tamaño carné (IN / UE)</strong></td><td>3.5 x 4.5 cm (413 x 531 px)</td><td>300 DPI (7:9)</td><td>20 KB a 50 KB JPG</td></tr>
+            <tr><td><strong>Foto cadrada para visado EE. UU. / OCI</strong></td><td>2 x 2 in (600 x 600 px)</td><td>300 DPI (1:1)</td><td>50 KB a 240 KB JPG</td></tr>
+            <tr><td><strong>Firma para exame (estándar)</strong></td><td>140 x 60 px (ou 3,5 x 1,5 cm)</td><td>Landscape</td><td>10 KB a 20 KB JPG</td></tr>
+            <tr><td><strong>Foto SSC / UPSC / GDS / RTPS</strong></td><td>3,5 x 4,5 cm (ou 200 x 230 px)</td><td>300 DPI</td><td>20 KB a 50 KB JPG</td></tr>
+            <tr><td><strong>NSDL / UTIITSL PAN</strong></td><td>2,5 x 3,5 cm (213 x 213 px PAN)</td><td>200 a 300 DPI</td><td>Menos de 50 KB JPG</td></tr>
           </tbody>
         </table>
       </div>
 
       <h2 id="sec-increase-pdf">5. Aumentar o tamaño da imaxe en KB e cambiar o tamaño da imaxe en PDF localmente</h2>
-      <p>Two common portal edge cases trip up standard compressors: undersized photos that fail a minimum KB check, and portals that require a single-page PDF under 100 KB or 200 KB.</p>
+      <p>Dos casos de bordos comunes nas portas fallan aos compressores estándar: fotos subimensionadas que fallan no chequeo mínimo de KB, e portas que exixen unha única páxina PDF baixo de 100 KB ou 200 KB.</p>
       <ul>
-        <li><strong>Increase Image Size in KB Cleanly:</strong> When a sharp 12 KB scan gets rejected for being under 20 KB or 50 KB, open <a href="/increase-photo-size-in-kb/">Increase Image Size in KB</a> (or fill Optional Min KB on this page). PhotoKB raises quality to `1.0`, optionally applies crisp proportional upscaling, or injects a valid JPEG COM (`0xFF 0xFE`) or PNG `tEXt` chunk so the file opens everywhere at your exact minimum KB without pixelating faces.</li>
-        <li><strong>Resize Image in PDF Without Server Uploads:</strong> Select <strong>PDF</strong> in the output format pills under the preview card. PhotoKB first runs its binary-search JPEG encoder to hit your target KB and embeds the resulting image inside a zero-dependency PDF 1.4 `/DCTDecode` container locally in RAM.</li>
+        <li><strong>Aumentar o tamaño da imaxe en KB limpo:</strong> Cando un escaneo nítido de 12 KB é rechazado por estar por baixo de 20 KB ou 50 KB, preenche Min KB opcional nesta páxina ou abre a nosa ferramenta Increase KB. PhotoKB aumenta a calidade a 1.0, opcionalmente aplica un escalado proporcional nítido, ou inxeta un chunk COM (0xFF 0xFE) de JPEG ou tEXt de PNG válido para que o arquivo se abra en calquera sitio ao teu KB mínimo exacto sen pixelar as caras. (<a href="/increase-photo-size-in-kb/">Aumentar o Tamaño da Imaxe en KB</a>)</li>
+        <li><strong>Redimensionar imaxe en PDF sen cargas no servidor:</strong> Selecciona o PDF no formato de pastillas baixo a tarxeta de previsualización. PhotoKB primeiro executa o seu codificador binario de JPEG para alcanzar o KB obxectivo e incrustar a imaxe resultante dentro dun contenedor PDF 1.4 sen dependencias localmente na RAM.</li>
       </ul>
 
       <h2 id="sec-devices">6. Photo KB Resize en iPhone, Android, Samsung e Windows (sen aplicación, sen rexistro)</h2>
-      <p>PhotoKB needs no app download, no Play Store permissions, and no account registration across phones or desktops:</p>
+      <p>PhotoKB non precisa descargar aplicación, permisos de Play Store ou rexistro de conta en celulares ou escritorio:</p>
       <ul>
-        <li><strong>iPhone &amp; iPad (Safari):</strong> Tap the upload box and select <em>Photo Library</em> or <em>Choose File</em>. Safari decodes Apple HEIC photos locally into HTML5 Canvas pixels so you can convert a 4 MB iPhone shot down to 50 KB or 100 KB JPG instantly.</li>
-        <li><strong>Android &amp; Samsung Galaxy (Chrome):</strong> Select up to 20 pictures from Samsung Gallery or Google Photos, pick a preset such as 20 KB or 100 KB, and download individual JPGs or one batch ZIP straight into your Downloads folder.</li>
-        <li><strong>Windows 10 / 11 &amp; macOS:</strong> Take a screenshot with <code>Win + Shift + S</code> (Windows) or <code>Cmd + Ctrl + Shift + 4</code> (Mac), click anywhere on PhotoKB, and press <code>Ctrl + V</code> (or <code>Cmd + V</code>) to compress directly from your clipboard.</li>
+        <li><strong>iPhone &amp; iPad (Safari):</strong> Toca o recadro de carga e selecciona Biblioteca de fotos ou Elegir arquivo. Safari decodifica as fotos Apple HEIC localmente en píxeles de HTML5 Canvas para poder converter unha imaxe de 4 MB do iPhone a 50 KB ou 100 KB JPG instantaneamente.</li>
+        <li><strong>Android &amp; Samsung Galaxy (Chrome):</strong> Selecciona ata 20 imaxes da Galería Samsung ou Google Photos, elixe un xezo como 20 KB ou 100 KB, e descarrega imaxes JPG individuais ou un ZIP conjunto directo na carpeta de Descargas.</li>
+        <li><strong>Windows 10 / 11 &amp; macOS:</strong> Fa unha captura de pantalla con Win + Shift + S (Windows) ou Cmd + Ctrl + Shift + 4 (Mac), clique en calquera lugar de PhotoKB, e prema Ctrl + V (ou Cmd + V) para comprimir directamente desde o portapapeis.</li>
       </ul>
 
       <h2 id="sec-mistakes">7. Sete erros comuns ao comprimir fotos JPG para portais en liña</h2>
       <ol>
-        <li><strong>Leaving PNG selected when aiming for 20 KB or 50 KB:</strong> PNG is lossless DEFLATE compression and rarely drops under 120 KB for real camera portraits. Always switch Output Format to <strong>JPG</strong> for small KB targets.</li>
-        <li><strong>Uploading gray, shadowy phone scans of signatures:</strong> Indoor bulbs turn white notebook paper dark gray, wasting bytes and failing automated white-background checks. Toggle <strong>White Background Photo Cleaner</strong> on before downloading.</li>
-        <li><strong>Using 72 DPI measurements for 300 DPI print specs:</strong> Resizing 3.5 x 4.5 cm at 72 DPI yields only 99 x 127 pixels, which looks blocky when printed. Keep Print DPI at <strong>300 DPI</strong> for passports and exam forms.</li>
-        <li><strong>Ignoring Minimum KB rules:</strong> Portals that specify "20 KB to 50 KB" reject 16 KB files just as strictly as 55 KB files. Enter `20` in Optional Min KB and `50` in Target Max KB so PhotoKB guarantees both bounds.</li>
-        <li><strong>Distorting aspect ratios on portrait headshots:</strong> Unchecking Lock Aspect Ratio stretches faces vertically or horizontally. Keep Lock Aspect Ratio checked unless an exact rectangular signature box requires trimming first.</li>
-        <li><strong>Sending Aadhaar, passports, or bank documents to random cloud compressors:</strong> Local Canvas compression matches or beats server quality while keeping private ID bytes strictly inside your browser memory.</li>
-        <li><strong>Uploading raw 4000 x 3000 px files without checking dimensions:</strong> Keeping a 12 MP pixel grid inside 20 KB forces extreme compression artifacts. Enable Smart Scale or cap Max Width to `800 px` or `1200 px` for crisp small files.</li>
+        <li><strong>Deixar PNG seleccionado cando se busca 20 KB ou 50 KB:</strong> PNG é compressión sen perda DEFLATE e rara vez baixa de 120 KB para retratos reais de cámara. Sempre cambie o Formato de Saída a JPG para obxectivos de KB pequenos.</li>
+        <li><strong>Subir escaneos de teléfono grisos ou con sombras de firmas:</strong> As bombillas de interior convierten o papel de cuaderno branco en gris escuro, gastando bytes e fallando as comprobacións automatizadas de fondo branco. Active o Limpiador de Fotos de Fondo Branco antes de descargar.</li>
+        <li><strong>Usar medidas de 72 DPI para especificacións de impresión de 300 DPI:</strong> Redimensionar 3.5 x 4.5 cm a 72 DPI dá só 99 x 127 píxeles, que se ve pixelado ao imprimir. Manteña o DPI de Impresión en 300 DPI para pasaportes e formularios de exame.</li>
+        <li><strong>Ignorar as regras de KB mínimo:</strong> Os portais que especifican 20 KB a 50 KB rechazan ficheiros de 16 KB tan estritamente como os de 55 KB. Introduza 20 en KB Mínimo Opcional e 50 en KB Máximo Obxectivo para que PhotoKB garanta ambos os límites.</li>
+        <li><strong>Distorsionar as proporcións nas fotografías de retrato:</strong> Desmarcar Bloquear Proporción estira as caras vertical ou horizontalmente. Manteña Bloquear Proporción marcado a menos que un caixón de firma rectangular exacto requira recortar primeiro.</li>
+        <li><strong>Enviar Aadhaar, pasaportes ou documentos bancarios a compressores en nube aleatorios:</strong> A compressión local de Canvas iguala ou supera a calidade do servidor mentres mantén os bytes privados de identidade estritamente dentro da memoria do seu navegador.</li>
+        <li><strong>Subir ficheiros brutos de 4000 x 3000 px sen comprobar as dimensións:</strong> Manter unha xícula de 12 MP dentro de 20 KB forza artefactos de compressión extremos. Active Escala Intelixente ou limite a Anchura Máxima a 800 px ou 1200 px para ficheiros pequenos nítidos.</li>
       </ol>
     </article>
 

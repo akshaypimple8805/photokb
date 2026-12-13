@@ -112,7 +112,7 @@
         <a href="/sq/" class="active" aria-current="page">Reshizo Photo KB</a>
         <a href="/increase-photo-size-in-kb/">Shpërnda KB</a>
         <a href="/passport-photo-signature-kb/">Pasport &amp; Sign</a>
-        <a href="#kb-guide">Brosim</a>
+        <a href="#kb-guide">Si Çavilon</a>
         <a href="/contact/">Kontakt</a>
       </nav>
       <div class="header-controls">
@@ -197,10 +197,10 @@
                   <div class="control-block">
                     <label class="control-label" for="dpi-select">DPI e printimit</label>
                     <select id="dpi-select" class="studio-select">
-                      <option value="72">72 DPI (Screen)</option>
+                      <option value="72">72 DPI (Ekran)</option>
                       <option value="96">96 DPI (Windows)</option>
-                      <option value="150">150 DPI (Standard Print)</option>
-                      <option value="300" selected>300 DPI (Passport / Photo Lab)</option>
+                      <option value="150">150 DPI (Çyrpje Standarde)</option>
+                      <option value="300" selected>300 DPI (Passport / Foto Labet)</option>
                     </select>
                   </div>
                 </div>
@@ -220,9 +220,9 @@
                     <select id="output-max-width" class="studio-select">
                       <option value="0" selected>Lartësia Asil</option>
                       <option value="1920">1920 px (Full HD)</option>
-                      <option value="1200">1200 px (Blog / Portal)</option>
+                      <option value="1200">1200 px (Blog / Portali)</option>
                       <option value="1080">1080 px (Instagram)</option>
-                      <option value="800">800 px (Web Light)</option>
+                      <option value="800">800 px (Web i Lehtë)</option>
                     </select>
                   </div>
                 </div>
@@ -381,7 +381,7 @@
     </section>
 
     <nav class="toc-card" aria-label="Table of contents">
-      <h2 class="toc-title">Rrugëzimi i Shpejtë</h2>
+      <h2 class="toc-title">Topika e Përgjithshme</h2>
       <ul class="toc-list">
         <li><a href="#sec-compression">1. Zgjidhni Mbeti Foto KB Pa Humbu Cilësisë (Binary Search vs. Undershoot)</a></li>
         <li><a href="#sec-mb-to-kb">2. Konverto MB në KB &amp; Përfito targetet e veçantë 20 KB, 50 KB, 100 KB, dhe 200 KB</a></li>
@@ -395,81 +395,81 @@
     </nav>
 
     <article id="kb-guide" class="editorial-article">
-      <h2>Rrugëzimi i Plotë i KB të Fotot: Kompresi të Ekakte, Saturi, Mobile &amp; Specifikimi i Examit</h2>
-      <p>Ridimensionimi i imazhit në një cilës target në kilobajtë duhet të mos e blerë fytyrat dhe të mos ngarkoni skanime private në shërbime të panjohura. Pse ju duhet një resize 20 KB për formular të provimit, një kompresim 50 KB ose 100 KB JPG pa humbje të cilësisë, konvertim MB në KB në Windows ose telefon, ose një foto pasaport 3.5 x 4.5 cm në 300 DPI, PhotoKB funksionon plotësisht në shfletësin tuaj. Every workflow here is designed to keep faces sharp, documents readable, and exact byte counts verified in real time inside your browser with zero sign up and no app install.</p>
+      <h2>Si të Zbulosh Foto në KB Online Falas (20 KB, 50 KB, 100 KB &amp; Specifik Passport)</h2>
+      <p>Ridimensionimi i imazhit në një cilës target në kilobajtë duhet të mos e blerë fytyrat dhe të mos ngarkoni skanime private në shërbime të panjohura. Pse ju duhet një resize 20 KB për formular të provimit, një kompresim 50 KB ose 100 KB JPG pa humbje të cilësisë, konvertim MB në KB në Windows ose telefon, ose një foto pasaport 3.5 x 4.5 cm në 300 DPI, PhotoKB funksionon plotësisht në shfletësin tuaj. Çdo punësonjëtorë në kete faqe është dizajtuar për të ruajtur lartësitë e frymës, dokumentet të lexueshme dhe numrat e bytëve të vërtetë të verifikuar në kohë real në browser me zero sign up dhe pa instalim aplikacion.</p>
 
       <h2 id="sec-compression">1. Zgjidhni Mbeti Foto KB Pa Humbu Cilësisë (Binary Search vs. Undershoot)</h2>
-      <p>Most free photo KB resize websites use naive one-shot compression. When you ask for a <strong>20 kb photo resize</strong>, legacy tools hardcode quality to 0.25 and silently shrink a 400 x 300 portrait down to 114 x 85 pixels, producing a blurry 6.8 KB file that wastes 65% of your allowed clarity budget. PhotoKB fixes both problems with an 11-step binary search across JPEG and WebP quality levels (`0.96` down to `0.08`) at your exact requested pixels first.</p>
-      <p>If a 413 x 531 passport image fits cleanly under 20 KB at quality `0.68`, our image size reducer in KB picks `0.68` (`~18.4 KB`), keeping skin texture, glasses, and dates crisp. Only when quality `0.08` still exceeds your cap (and Smart Scale is enabled) does PhotoKB gently scale dimensions down proportionally using square-root byte math until the output lands just inside your byte limit.</p>
+      <p>Shtepi web më shumë të lirë për resize të fotot përdoren kompresion të një shot të thjeshtë. Kur kërkoni një resize të fotot 20 KB, ngjyrat e kaluara mbanen në 0.25 dhe shpërnda një portrait 400 x 300 në 114 x 85 piksel, krijuesisht një file blurry 6.8 KB që kalon 65% nga budgeti i klaritetit të juaj. PhotoKB hap dy probleme me kërkesë një kërkim binar 11-step në levelët e kvalitetit JPEG dhe WebP (0.96 deri në 0.08) në pikselët e juaj e kërkuara paraqes.</p>
+      <p>Nëse një image 413 x 531 për pasaport fiton të jetë të qartë në 20 KB në kvalitet 0.68, reduktori i ngjyrave tonë në KB zgjidh 0.68 (~18.4 KB), duke ruajtur teksturin e dritës, shpecat dhe datat të qartë. Vetëm kur kvaliteti 0.08 po kalon kapacitetin tuaj (dhe Smart Scale është i aktivizuar) PhotoKB shpërnda proportionisht dimensioneve në baze matematik të byte-ve të vitit tëkatror deri sa rezultati hapësiraje në limitin e bytës tuaj.</p>
 
       <div class="table-wrap">
         <table>
           <thead>
             <tr>
-              <th>Capability / Metric</th>
-              <th>PhotoKB (Local Binary Search)</th>
+              <th>Kapacitet / Metri</th>
+              <th>PhotoKB (Linear Binary Search)</th>
               <th>Pi7 / SimpleImageResizer / 11zon</th>
-              <th>Generic Suites (iLoveIMG / ReduceImages)</th>
+              <th>Suites të Gjerë (iLoveIMG / ReduceImages)</th>
             </tr>
           </thead>
           <tbody>
-            <tr><td><strong>Exact 20 KB Accuracy</strong></td><td>~18 to 19.8 KB (highest quality fit)</td><td>Often undershoots to 6.8 to 12.8 KB (blurry)</td><td>No direct target KB selector</td></tr>
-            <tr><td><strong>Silent Dimension Shrink</strong></td><td>Never unless Smart Scale fallback is required</td><td>Silent 400x300 to 114x85 shrink</td><td>Manual pixel box only, no byte cap</td></tr>
-            <tr><td><strong>Min to Max KB Range</strong></td><td>Built-in (10 to 20 KB, 20 to 50 KB + padding)</td><td>Missing minimum KB enforcement</td><td>Missing</td></tr>
-            <tr><td><strong>Server Upload &amp; Privacy</strong></td><td>0% upload (100% browser RAM Canvas)</td><td>Remote server upload + heavy ad overlays</td><td>Cloud queue + login walls for batch</td></tr>
-            <tr><td><strong>Batch ZIP &amp; PDF Export</strong></td><td>Up to 20 images in 1 pure-JS ZIP or PDF 1.4</td><td>Single-file only or CORS/hang errors on PNG</td><td>Paid tier for batch or PDF limits</td></tr>
+            <tr><td><strong>Akurata e 20 KB</strong></td><td>~18 deri në 19.8 KB (fitësia më e lartë)</td><td>Ofthen nënshkëlqyer në 6.8 deri në 12.8 KB (mbljetër)</td><td>Nuk ka selektor KB të drejtpërdrejtë</td></tr>
+            <tr><td><strong>Ndryshim i yndodhes së qetë</strong></td><td>Kurr, nëse Smart Scale fallback nuk duhet</td><td>Ndryshim i qetë 400x300 në 114x85</td><td>Vetëm boks piksel manual, pa kufi bajt</td></tr>
+            <tr><td><strong>Interval Min te Max KB</strong></td><td>I ndërgjegjshëm (10 te 20 KB, 20 te 50 KB + padding)</td><td>Mungon ekzekutimi i minimit KB</td><td>I pavlefshëm</td></tr>
+            <tr><td><strong>Ngarkim në server &amp; Privatësia</strong></td><td>0% ngarkim (100% RAM Canvas në browser)</td><td>Ngarkim në server udal + overlajë reklama te zgjuara</td><td>Linjë e cloud + murga logjike për batch</td></tr>
+            <tr><td><strong>ZIP dhe PDF batch</strong></td><td>Disa nga 20 images në ZIP ose PDF 1.4 vetëm me JS</td><td>Faqe vetëm ose gabime CORS/hang në PNG</td><td>Tërë për batch ose limitar PDF</td></tr>
           </tbody>
         </table>
       </div>
 
       <h2 id="sec-mb-to-kb">2. Konverto MB në KB &amp; Përfito targetet e veçantë 20 KB, 50 KB, 100 KB, dhe 200 KB</h2>
-      <p>Modern smartphone cameras shoot 12 MP to 48 MP photos weighing 3 MB to 8 MB (`3,072 KB` to `8,192 KB`), while scholarship forms, job portals, and visa applications routinely enforce strict limits such as <strong>20 KB</strong>, <strong>50 KB</strong>, <strong>100 KB</strong>, or <strong>200 KB</strong>. Converting MB to KB cleanly requires understanding binary kilobyte thresholds (`1 KB = 1,024 bytes`, `1 MB = 1,024 KB`) so portal validators never reject a 50.4 KB file that looked like 50 KB in Finder or Explorer.</p>
+      <p>Kamerat moderne të smartphone-ve fotografojnë 12 MP deri në 48 MP me peshë 3 MB deri në 8 MB (3,072 KB deri në 8,192 KB), ndërsa formularat e skollave, portalet punës dhe aplikimet për vizë kufizojnë rutinisht kufira të kufitshme si 20 KB, 50 KB, 100 KB ose 200 KB. Konvertimi i MB-s në KB të pastër kërkuen kuptimin e pragjeve binare të kilobajtit (1 KB = 1,024 bytes, 1 MB = 1,024 KB) sahtu që validuesit e portalit të mos refuzojnë një file 50.4 KB që duket si 50 KB në Finder ose Explorer.</p>
 
       <div class="table-wrap">
         <table>
           <thead>
             <tr>
-              <th>Target Size Preset</th>
-              <th>Exact Byte Limit (1024 Basis)</th>
-              <th>Typical Pixel Sweet Spot</th>
-              <th>Common Real-World Use Case</th>
+              <th>Paraprakë Madhësi Target</th>
+              <th>Kufi Bajt Të Përkatshëm (Bazë 1024)</th>
+              <th>Piksel Sweet Spot Tipik</th>
+              <th>Përdorim në jetë të jetshme</th>
             </tr>
           </thead>
           <tbody>
-            <tr><td><strong>10 KB to 20 KB</strong></td><td>10,240 to 20,480 bytes</td><td>140 x 60 px to 300 x 150 px (Sign) or 250 x 320 px</td><td>Exam signatures, thumb impressions, tight bank KYC icons</td></tr>
-            <tr><td><strong>20 KB to 50 KB</strong></td><td>20,480 to 51,200 bytes</td><td>3.5 x 4.5 cm (413 x 531 px) @ 300 DPI</td><td>SSC, UPSC, India Post GDS, university admit card passport photos</td></tr>
-            <tr><td><strong>100 KB Target</strong></td><td>102,400 bytes max</td><td>600 x 600 px to 1080 px wide JPG</td><td>PAN card documents, scholarship PDFs, government portal attachments</td></tr>
-            <tr><td><strong>200 KB to 500 KB</strong></td><td>204,800 to 512,000 bytes</td><td>1200 to 1920 px Full HD JPG / WebP</td><td>Resume portraits, property listings, fast WordPress blog images</td></tr>
+            <tr><td><strong>10 KB deri 20 KB</strong></td><td>10.240 deri 20.480 bite</td><td>140 x 60 px deri 300 x 150 px (Sign) ose 250 x 320 px</td><td>Kyçje signatur, impronta e dedi, ikonë KYC e bankit të rralla</td></tr>
+            <tr><td><strong>20 KB deri 50 KB</strong></td><td>20.480 deri 51.200 bite</td><td>3,5 x 4,5 cm (413 x 531 px) @ 300 DPI</td><td>SSC, UPSC, India Post GDS, foto të kërkuar universiteta</td></tr>
+            <tr><td><strong>Target 100 KB</strong></td><td>102.400 bite maksimale</td><td>600 x 600 px deri 1080 px të lartë JPG</td><td>Dokumente PAN, PDF-ë të shkolarës, shtylla e portaleve guvernorike</td></tr>
+            <tr><td><strong>200 KB deri 500 KB</strong></td><td>204.800 deri 512.000 bite</td><td>JPG / WebP Full HD 1200 deri 1920 px</td><td>Portrete të CV-s, listë e të drejta, imagjina blog WordPress të shpejta</td></tr>
           </tbody>
         </table>
       </div>
 
       <div class="eave-grid">
         <div class="eave-box">
-          <h3>Compress JPG Without Losing Quality</h3>
-          <p>JPG uses discrete cosine transform (DCT) blocks tuned for natural photography. Keeping pixel dimensions intact while lowering JPEG quality from `0.95` to `0.78` often reduces a 2.4 MB photo down to ~180 KB with virtually zero visible banding to human eyes.</p>
+          <h3>Kompreso JPG pa humbje e kvalitetit</h3>
+          <p>JPG përdor blloqe të transformimit të kosinës diskrete (DCT) të kaluara për fotografi natyrore. Ruajtja e dimensioneve të pikselve duke ulur cilësinë e JPEG nga 0.95 në 0.78 rrisht një foto 2.4 MB deri në rreth 180 KB me praktikisht asnjë banding të duket nga sytë e njeriut.</p>
         </div>
         <div class="eave-box">
-          <h3>When WebP Beats JPG</h3>
-          <p>Publishing blog heroes, e-commerce thumbnails, or portfolio galleries? Switching output format to <strong>WebP</strong> typically achieves 25% to 35% smaller KB sizes than JPG at matching visual sharpness while preserving alpha transparency.</p>
+          <h3>Kur WebP fiton kundër JPG</h3>
+          <p>Publishing blog heroes, e-commerce thumbnails, or portfolio galleries? Switching output format to WebP tiparë 25% to 35% më pak KB se JPG në njëjta afishuar shpërndarje vizuale duke ruajtur alfa transparentë.</p>
         </div>
       </div>
 
       <h2 id="sec-units-dpi">3. Rridh imazhin në piksele, cm, mm, dhe inç në 300 DPI (me shembull matematikor)</h2>
-      <p>Official instructions rarely ask for pixels directly. Instead, passport offices and exam boards specify physical print units in centimeters (`cm`), millimeters (`mm`), or inches (`in`) paired with a Dots Per Inch (`DPI`) density such as `300 DPI`. Inside Step 3 More Options, switching `#dim-unit` between `px`, `cm`, `mm`, and `in` recalculates exact integer pixels automatically using `1 inch = 2.54 cm = 25.4 mm`.</p>
+      <p>Instruksionet oficial shpesh nuk kërkojnë pikselë të drejta. Në vend, oficëra e pasaportit dhe komisionet e ekzaminat specifikojnë satë fisnike fizike në centimetër (cm), milimetër (mm), ose inchë (in) bashkë me densitetin e pikave sipas inç (DPI) si 300 DPI. Nën Krok 3 More Options, ndryshimi i dropdown-i i satës midis px, cm, mm, dhe in llogarit automatikisht pikselë integerë të drejta duke përdorur 1 inch = 2,54 cm = 25,4 mm.</p>
 
       <div class="formula-box">
-        <strong>Worked Unit-to-Pixel &amp; KB Math (Passport Size Photo 3.5 x 4.5 cm @ 300 DPI):</strong><br>
-        Formula: <code>Pixels = round((Centimeters / 2.54) * DPI)</code><br>
-        Width: <code>round((3.5 / 2.54) * 300) = round(413.38) = 413 px</code><br>
-        Height: <code>round((4.5 / 2.54) * 300) = round(531.49) = 531 px</code><br>
-        US Visa / OCI (2 x 2 in @ 300 DPI): <code>2 * 300 = 600 x 600 px</code><br>
-        Uncompressed RGB Bitmap = <code>413 * 531 * 3 bytes = 657,909 bytes (~642 KB)</code><br>
-        Binary-Search JPEG @ q=0.72 (~14:1 compression) = <code>~45 KB</code> (fits squarely inside a 20 to 50 KB portal window).
+        <strong>Përpunim Matematikë Unit-to-Pixel &amp; KB (Foto e pasporti 3,5 x 4,5 cm @ 300 DPI):</strong><br>
+        <code>Formula: Pixels = round((Centimeters / 2.54) * DPI)</code><br>
+        <code>Width: round((3.5 / 2.54) * 300) = 413 px</code><br>
+        <code>Height: round((4.5 / 2.54) * 300) = 531 px</code><br>
+        <code>Viza / OCI US (2 x 2 in @ 300 DPI): 2 * 300 = 600 x 600 px</code><br>
+        <code>Bitmap necompresuar RGB = 413 * 531 * 3 bytes = 657,909 bytes (~642 KB)</code><br>
+        <code>JPEG Binary-Search @ q=0.72 (~14:1 compression) = ~45 KB (fiton plotësisht në një pazar 20 deri në 50 KB).</code>
       </div>
 
       <h2 id="sec-passport-sign">4. Foto pasaporti 3.5 x 4.5 cm, madhësia e sematurës në KB dhe foto me background të bardhë</h2>
-      <p>Rejected exam applications almost always fail on three details: wrong aspect ratio, shadows across white paper backgrounds, or falling just outside a strict Min-Max KB range (for example, an image compressed down to 14 KB when the portal demands 20 KB to 50 KB). Use our dedicated <a href="/passport-photo-signature-kb/">Passport Photo &amp; Signature KB Resizer</a> to lock dimensions, whiten gray studio or notebook backgrounds to pure `#ffffff`, and enforce both Minimum KB and Maximum KB in one click.</p>
+      <p>Aplikimet e refuzuara për provë dështojnë në pothuajse gjithcka në tre detaje: rati i gabuar i aspect-ut, hije në fund të letrave të bardha, ose ndjekje jashtë intervalit të kufizuar Min-Max KB (p.sh., një imazh i kompresuar në 14 KB kur portali kërkon 20 KB deri 50 KB). Hapni tool-in tonë specializuar: <a href="/passport-photo-signature-kb/">Fotoja e Pasaportit &amp; Firmat KB</a> për të ngarkuar dimensionet, bërthim gray studio ose notbukë të ftohtë në #ffffff të pastër, dhe të enforcohet një Minimum KB dhe Maximum KB në një klik.</p>
 
       <div class="table-wrap">
         <table>
@@ -484,37 +484,37 @@
           <tbody>
             <tr><td><strong>Passport Size Photo (IN / EU)</strong></td><td>3.5 x 4.5 cm (413 x 531 px)</td><td>300 DPI (7:9)</td><td>20 KB to 50 KB JPG</td></tr>
             <tr><td><strong>US Visa / OCI Square Photo</strong></td><td>2 x 2 in (600 x 600 px)</td><td>300 DPI (1:1)</td><td>50 KB to 240 KB JPG</td></tr>
-            <tr><td><strong>Exam Signature (Standard)</strong></td><td>140 x 60 px (or 3.5 x 1.5 cm)</td><td>Landscape</td><td>10 KB to 20 KB JPG</td></tr>
-            <tr><td><strong>SSC / UPSC / GDS / RTPS Photo</strong></td><td>3.5 x 4.5 cm (or 200 x 230 px)</td><td>300 DPI</td><td>20 KB to 50 KB JPG</td></tr>
-            <tr><td><strong>NSDL / UTIITSL PAN Card</strong></td><td>2.5 x 3.5 cm (213 x 213 px PAN)</td><td>200 to 300 DPI</td><td>Under 50 KB JPG</td></tr>
+            <tr><td><strong>Exam Signature (Standard)</strong></td><td>140 x 60 px (ose 3.5 x 1,5 cm)</td><td>Landscape</td><td>10 KB deri 20 KB JPG</td></tr>
+            <tr><td><strong>SSC / UPSC / GDS / RTPS Foto</strong></td><td>3,5 x 4,5 cm (ose 200 x 230 px)</td><td>300 DPI</td><td>20 KB deri 50 KB JPG</td></tr>
+            <tr><td><strong>NSDL / UTIITSL PAN Card</strong></td><td>2,5 x 3,5 cm (213 x 213 px PAN)</td><td>200 deri 300 DPI</td><td>Under 50 KB JPG</td></tr>
           </tbody>
         </table>
       </div>
 
       <h2 id="sec-increase-pdf">5. Rridh madhësin e imazhit në KB dhe rridh imazhin në PDF në vend</h2>
-      <p>Two common portal edge cases trip up standard compressors: undersized photos that fail a minimum KB check, and portals that require a single-page PDF under 100 KB or 200 KB.</p>
+      <p>Dy atdhemes në portale të thjeshta kërkojnë fotos që nuk janë të standardizuara: fotos të vogël që dështojnë kontrollin minim KB, dhe portale që kërkojnë PDF të një faqe në mënyr të vogël se 100 KB ose 200 KB.</p>
       <ul>
-        <li><strong>Increase Image Size in KB Cleanly:</strong> When a sharp 12 KB scan gets rejected for being under 20 KB or 50 KB, open <a href="/increase-photo-size-in-kb/">Increase Image Size in KB</a> (or fill Optional Min KB on this page). PhotoKB raises quality to `1.0`, optionally applies crisp proportional upscaling, or injects a valid JPEG COM (`0xFF 0xFE`) or PNG `tEXt` chunk so the file opens everywhere at your exact minimum KB without pixelating faces.</li>
-        <li><strong>Resize Image in PDF Without Server Uploads:</strong> Select <strong>PDF</strong> in the output format pills under the preview card. PhotoKB first runs its binary-search JPEG encoder to hit your target KB and embeds the resulting image inside a zero-dependency PDF 1.4 `/DCTDecode` container locally in RAM.</li>
+        <li><strong>Zbrit Nëllësimin e KB në mënyr të thjeshtë:</strong> Kur një skan i thellë 12 KB refuzohet për shkak se është nën 20 KB ose 50 KB, mbushni fushën Opsional Min KB në këtë faqe ose hapni tool-in tonë Increase KB. PhotoKB rris cilësinë në 1.0, aplikon opsionalisht upscaling proporcional i thellë, ose injekton një COM (0xFF 0xFE) të vlefshëm të JPEG-it ose një tEXt chunk të PNG-s, sa që skedën të hapet në çdo vend në KB-n tuaj të kufizuar minimum, pa pikselizuar fytyrat. (<a href="/increase-photo-size-in-kb/">Rrisni KB e Fotot</a>)</li>
+        <li><strong>Zbrit PDF në faqe pa ngarkim në server:</strong> Zgjedh PDF në formatin e pillave në kartën e preview-it. PhotoKB po ekzekuton encoder JPEG binar-search të tij për të ullër KB-target dhe po ndërton imagjin e rezultats në një contenitore PDF 1.4 zero-dependency lokal në RAM.</li>
       </ul>
 
       <h2 id="sec-devices">6. Photo KB Resize në iPhone, Android, Samsung &amp; Windows (pa aplikacion, pa regjistrim)</h2>
-      <p>PhotoKB needs no app download, no Play Store permissions, and no account registration across phones or desktops:</p>
+      <p>PhotoKB nuk kërkon ngarkim të aplikacionit, të izinësh Play Store, ose regjistrim të llogarise në telefon ose desktop:</p>
       <ul>
-        <li><strong>iPhone &amp; iPad (Safari):</strong> Tap the upload box and select <em>Photo Library</em> or <em>Choose File</em>. Safari decodes Apple HEIC photos locally into HTML5 Canvas pixels so you can convert a 4 MB iPhone shot down to 50 KB or 100 KB JPG instantly.</li>
-        <li><strong>Android &amp; Samsung Galaxy (Chrome):</strong> Select up to 20 pictures from Samsung Gallery or Google Photos, pick a preset such as 20 KB or 100 KB, and download individual JPGs or one batch ZIP straight into your Downloads folder.</li>
-        <li><strong>Windows 10 / 11 &amp; macOS:</strong> Take a screenshot with <code>Win + Shift + S</code> (Windows) or <code>Cmd + Ctrl + Shift + 4</code> (Mac), click anywhere on PhotoKB, and press <code>Ctrl + V</code> (or <code>Cmd + V</code>) to compress directly from your clipboard.</li>
+        <li><strong>iPhone &amp; iPad (Safari):</strong> Tërheq kutu i ngarkimit dhe zgjidh Foto Library ose Choose File. Safari dekodizon fotos Apple HEIC në piksel HTML5 Canvas nënësisht, duke ju lejuar të përkrahet një shot 4 MB i iPhone në JPG 50 KB ose 100 KB nënësisht.</li>
+        <li><strong>Android &amp; Samsung Galaxy (Chrome):</strong> Zgjidh në maksimum 20 fotot nga Samsung Gallery ose Google Photos, zgjidh preset të njëjtë si 20 KB ose 100 KB, dhe ngarko JPGs individuale ose një ZIP batch në folderin e Downloads.</li>
+        <li><strong>Windows 10 / 11 &amp; macOS:</strong> Merr një screenshot me Win + Shift + S (Windows) ose Cmd + Ctrl + Shift + 4 (Mac), klikoni ku do në PhotoKB, dhe shtypni Ctrl + V (ose Cmd + V) për të kompresuar drejtpërdrejt nga papajti.</li>
       </ul>
 
       <h2 id="sec-mistakes">7. Shtatë gabime të zakonshëm kur kompresoni foto JPG për portale online</h2>
       <ol>
-        <li><strong>Leaving PNG selected when aiming for 20 KB or 50 KB:</strong> PNG is lossless DEFLATE compression and rarely drops under 120 KB for real camera portraits. Always switch Output Format to <strong>JPG</strong> for small KB targets.</li>
-        <li><strong>Uploading gray, shadowy phone scans of signatures:</strong> Indoor bulbs turn white notebook paper dark gray, wasting bytes and failing automated white-background checks. Toggle <strong>White Background Photo Cleaner</strong> on before downloading.</li>
-        <li><strong>Using 72 DPI measurements for 300 DPI print specs:</strong> Resizing 3.5 x 4.5 cm at 72 DPI yields only 99 x 127 pixels, which looks blocky when printed. Keep Print DPI at <strong>300 DPI</strong> for passports and exam forms.</li>
-        <li><strong>Ignoring Minimum KB rules:</strong> Portals that specify "20 KB to 50 KB" reject 16 KB files just as strictly as 55 KB files. Enter `20` in Optional Min KB and `50` in Target Max KB so PhotoKB guarantees both bounds.</li>
-        <li><strong>Distorting aspect ratios on portrait headshots:</strong> Unchecking Lock Aspect Ratio stretches faces vertically or horizontally. Keep Lock Aspect Ratio checked unless an exact rectangular signature box requires trimming first.</li>
-        <li><strong>Sending Aadhaar, passports, or bank documents to random cloud compressors:</strong> Local Canvas compression matches or beats server quality while keeping private ID bytes strictly inside your browser memory.</li>
-        <li><strong>Uploading raw 4000 x 3000 px files without checking dimensions:</strong> Keeping a 12 MP pixel grid inside 20 KB forces extreme compression artifacts. Enable Smart Scale or cap Max Width to `800 px` or `1200 px` for crisp small files.</li>
+        <li><strong>Lë PNG zgjedhur kur dëshironi 20 KB ose 50 KB:</strong> PNG është kompresim i pavarësëm DEFLATE dhe rrallë rënë nën 120 KB për portreta reale të kamerës. Ndryshoni formatin e daljes në JPG për objektive të vogla KB.</li>
+        <li><strong>Ngarkimi i skenimeve të errët me senjë të telefonit të semnatave:</strong> Lampat në shtëpi e ngjallin letërin e bardhë të librit në gri të errët, duke i dëbuar bajtë dhe dështuar kontrollet e fundit me fund të bardhë. Aktivizoni White Background Photo Cleaner para se të shkarkoni.</li>
+        <li><strong>Përdorimi i matjeve 72 DPI për specifikimet e printimit 300 DPI:</strong> Ridimensiimi i 3,5 x 4,5 cm në 72 DPI jep vetëm 99 x 127 piksele, i cili duket i blloqur kur printohet. Mbajni Print DPI në 300 DPI për pasaportë dhe formularë të provimeve.</li>
+        <li><strong>Ndihmja e rregullave të Min KB:</strong> Portalet që specifikojnë 20 KB deri në 50 KB rënë 16 KB files ashtu rëndomtë sa 55 KB files. Shkruani 20 në Optional Min KB dhe 50 në Target Max KB sa PhotoKB të siguron të dy kufijtë.</li>
+        <li><strong>Distorsioni i raportit të aspectit në portreta:</strong> Çekja e Lock Aspect Ratio e zgjeron fytyrat vertikali ose horizontali. Mbajni Lock Aspect Ratio të çekur nëse një kutie e veçantë drejtkëndëshe të semnatës kërkon trimmim paraqitje.</li>
+        <li><strong>Dërgimi i Aadhaar, pasaportave, ose dokumente bankare në kompresues të rastësishëm në cloud:</strong> Kompresimi lokal Canvas përputhet ose mposht cilësinë e serverit duke ruajtur bajtët privat ID brenda memorieve të shfletuesit.</li>
+        <li><strong>Ngarkimi i skedave të bruta 4000 x 3000 px pa kontrolluar dimensione:</strong> Ruajtja e rrjetit pikselor 12 MP brenda 20 KB kërkon artefakte të ekstremë kompresimi. Aktivizoni Smart Scale ose kufizoni Max Width në 800 px ose 1200 px për skeda të vogla të qarta.</li>
       </ol>
     </article>
 

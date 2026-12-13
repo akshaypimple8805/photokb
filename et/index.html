@@ -112,7 +112,7 @@
         <a href="/et/" class="active" aria-current="page">Photo KB Suurendaja</a>
         <a href="/increase-photo-size-in-kb/">Suurenda KB</a>
         <a href="/passport-photo-signature-kb/">Pass ja allkirja</a>
-        <a href="#kb-guide">Juhib</a>
+        <a href="#kb-guide">Kuidas see toimib</a>
         <a href="/contact/">Kontakt</a>
       </nav>
       <div class="header-controls">
@@ -197,10 +197,10 @@
                   <div class="control-block">
                     <label class="control-label" for="dpi-select">Print DPI</label>
                     <select id="dpi-select" class="studio-select">
-                      <option value="72">72 DPI (Screen)</option>
+                      <option value="72">72 DPI (Näitlus)</option>
                       <option value="96">96 DPI (Windows)</option>
-                      <option value="150">150 DPI (Standard Print)</option>
-                      <option value="300" selected>300 DPI (Passport / Photo Lab)</option>
+                      <option value="150">150 DPI (Standardne trükkimine)</option>
+                      <option value="300" selected>300 DPI (Pass / Foto labor)</option>
                     </select>
                   </div>
                 </div>
@@ -219,10 +219,10 @@
                     <label class="control-label" for="output-max-width">Maksimaalne laiuskapp</label>
                     <select id="output-max-width" class="studio-select">
                       <option value="0" selected>Algne laius</option>
-                      <option value="1920">1920 px (Full HD)</option>
-                      <option value="1200">1200 px (Blog / Portal)</option>
+                      <option value="1920">1920 px (Täisfull HD)</option>
+                      <option value="1200">1200 px (Blog / Portaal)</option>
                       <option value="1080">1080 px (Instagram)</option>
-                      <option value="800">800 px (Web Light)</option>
+                      <option value="800">800 px (Webi valgus)</option>
                     </select>
                   </div>
                 </div>
@@ -381,7 +381,7 @@
     </section>
 
     <nav class="toc-card" aria-label="Table of contents">
-      <h2 class="toc-title">Kiirjuhend</h2>
+      <h2 class="toc-title">Peamised teemad</h2>
       <ul class="toc-list">
         <li><a href="#sec-compression">1. Pildi KB suuruse vähendamine ilma kvaliteeti kadmata (Binaarotsing vs. alahinnamine)</a></li>
         <li><a href="#sec-mb-to-kb">2. Konverteeri MB KB-d ja saavuta täpsed 20 KB, 50 KB, 100 KB ja 200 KB eesmärgid</a></li>
@@ -395,126 +395,126 @@
     </nav>
 
     <article id="kb-guide" class="editorial-article">
-      <h2>Täielik Photo KB Resizer juhend: Tarkus kompressioon, mõõtühikud, mobiil ja eksami spekseid</h2>
-      <p>Pildi suurendamine või vähendamine täpsesse kilobaitide sihtkohta ei tohi kunagi hämarta näusid ega üles laadida privaatseid skaneerimisi teadmata serveritele. Olul on teil vaja 20 KB pildi suurendamist eksami vormile, 50 KB või 100 KB JPG komprimeerimist kvaliteedi kaotamata, MB teisendamist KBiteks Windowsi või telefonil, või passifotot 3,5 x 4,5 cm 300 DPI, PhotoKB töötab täielikult teie brauseris. Every workflow here is designed to keep faces sharp, documents readable, and exact byte counts verified in real time inside your browser with zero sign up and no app install.</p>
+      <h2>Kuidas pilti muuta KB-sse Online tasuta (20 KB, 50 KB, 100 KB &amp; passiandmed)</h2>
+      <p>Pildi suurendamine või vähendamine täpsesse kilobaitide sihtkohta ei tohi kunagi hämarta näusid ega üles laadida privaatseid skaneerimisi teadmata serveritele. Olul on teil vaja 20 KB pildi suurendamist eksami vormile, 50 KB või 100 KB JPG komprimeerimist kvaliteedi kaotamata, MB teisendamist KBiteks Windowsi või telefonil, või passifotot 3,5 x 4,5 cm 300 DPI, PhotoKB töötab täielikult teie brauseris. Iga töövoog siin on disainitud, et hoiaksid naerad kasva, dokumendid loetavad ja eksakte büütide arvude kontrollimise teie brauseris aegselt, ilma sisse logimata ja ilma rakenduse installimata.</p>
 
       <h2 id="sec-compression">1. Pildi KB suuruse vähendamine ilma kvaliteeti kadmata (Binaarotsing vs. alahinnamine)</h2>
-      <p>Most free photo KB resize websites use naive one-shot compression. When you ask for a <strong>20 kb photo resize</strong>, legacy tools hardcode quality to 0.25 and silently shrink a 400 x 300 portrait down to 114 x 85 pixels, producing a blurry 6.8 KB file that wastes 65% of your allowed clarity budget. PhotoKB fixes both problems with an 11-step binary search across JPEG and WebP quality levels (`0.96` down to `0.08`) at your exact requested pixels first.</p>
-      <p>If a 413 x 531 passport image fits cleanly under 20 KB at quality `0.68`, our image size reducer in KB picks `0.68` (`~18.4 KB`), keeping skin texture, glasses, and dates crisp. Only when quality `0.08` still exceeds your cap (and Smart Scale is enabled) does PhotoKB gently scale dimensions down proportionally using square-root byte math until the output lands just inside your byte limit.</p>
+      <p>Kõige rohkem vaba pildi KB suurendamise veebilehed kasutavad lihtsustatud ühekordse kompressiooni. Kui palubite 20 KB pildi suurendamist, võtavad vanad tööriistad kvaliteedi kiiresti 0,25-ni ja hiljem ilma teavitamata pildistavad 400 x 300 pordi pildi 114 x 85-piksiliseks, tootes teravalt teravikulise 6,8 KB faili, mis jäetakse 65% teie lubatud rõhku rahuldamata. PhotoKB lahendab mõlemad probleemid 11 sammu pikaotsinguga JPEG- ja WebP-kvaliteetsedel (0,96 kuni 0,08) vastavalt soovitud pikslitele esimesena.</p>
+      <p>Juhendpildi, mis on 413 x 531 pikslit, mahub puhuks alla 20 KB kvaliteetse 0,68-ga, ja meie pildi suurendaja KB valib 0,68 (~18,4 KB), säilitades nahkstruktur, silmased ja kuupäevad teravina. Ainus kord, kui kvaliteet 0,08 on juba üle teie piirangu (ja Smart Scale on sisse lülitatud), vähendab PhotoKB hiliselt mõõtmed protsentsiaalselt ruutjuurtega büti meetoodika kasutades, kuni väljund asub just oma büti piiranguse sisse.</p>
 
       <div class="table-wrap">
         <table>
           <thead>
             <tr>
-              <th>Capability / Metric</th>
-              <th>PhotoKB (Local Binary Search)</th>
+              <th>Võimekus / Meetrik</th>
+              <th>PhotoKB (Paikne Binaarse Otsing)</th>
               <th>Pi7 / SimpleImageResizer / 11zon</th>
-              <th>Generic Suites (iLoveIMG / ReduceImages)</th>
+              <th>Üldised pakettid (iLoveIMG / ReduceImages)</th>
             </tr>
           </thead>
           <tbody>
-            <tr><td><strong>Exact 20 KB Accuracy</strong></td><td>~18 to 19.8 KB (highest quality fit)</td><td>Often undershoots to 6.8 to 12.8 KB (blurry)</td><td>No direct target KB selector</td></tr>
-            <tr><td><strong>Silent Dimension Shrink</strong></td><td>Never unless Smart Scale fallback is required</td><td>Silent 400x300 to 114x85 shrink</td><td>Manual pixel box only, no byte cap</td></tr>
-            <tr><td><strong>Min to Max KB Range</strong></td><td>Built-in (10 to 20 KB, 20 to 50 KB + padding)</td><td>Missing minimum KB enforcement</td><td>Missing</td></tr>
-            <tr><td><strong>Server Upload &amp; Privacy</strong></td><td>0% upload (100% browser RAM Canvas)</td><td>Remote server upload + heavy ad overlays</td><td>Cloud queue + login walls for batch</td></tr>
-            <tr><td><strong>Batch ZIP &amp; PDF Export</strong></td><td>Up to 20 images in 1 pure-JS ZIP or PDF 1.4</td><td>Single-file only or CORS/hang errors on PNG</td><td>Paid tier for batch or PDF limits</td></tr>
+            <tr><td><strong>Tõene 20 KB tarkus</strong></td><td>~18 kuni 19,8 KB (kõige parema kvaliteedi sobivus)</td><td>Külgselt alandub 6,8 kuni 12,8 KB (mürg)</td><td>Kohaliku siht-KB valikut pole</td></tr>
+            <tr><td><strong>Näidatu mõõtude vähendamine</strong></td><td>Ainult siis, kui Smart Scale tagasivõttu on vaja</td><td>Näidatu 400x300-st 114x85-ks vähendamine</td><td>Ainult käsitsi pikslivöönd, baitipiirangut pole</td></tr>
+            <tr><td><strong>Minimumi ja maksimumi KB vahemik</strong></td><td>Sisseehitatud (10 to 20 KB, 20 to 50 KB + padding)</td><td>Minimaalse KB täitmise puudumine</td><td>Saadamatu</td></tr>
+            <tr><td><strong>Serverisse üleslaadimine ja privaatsus</strong></td><td>0% üleslaadimist (100% brauseri RAM Canvas)</td><td>Kaugserverisse üleslaadimine + raske reklaamite kate</td><td>Mõlkujärjekord + sisselogimise seined paketide jaoks</td></tr>
+            <tr><td><strong>Paketi ZIP- ja PDF-ekspordimine</strong></td><td>Kuni 20 pilt ühe puhta-JS ZIP-is või PDF 1.4-is</td><td>Ainult üks fail või CORS-/pöördumisvigu PNG puhul</td><td>Makstud taseme paketide või PDF-piirangute jaoks</td></tr>
           </tbody>
         </table>
       </div>
 
       <h2 id="sec-mb-to-kb">2. Konverteeri MB KB-d ja saavuta täpsed 20 KB, 50 KB, 100 KB ja 200 KB eesmärgid</h2>
-      <p>Modern smartphone cameras shoot 12 MP to 48 MP photos weighing 3 MB to 8 MB (`3,072 KB` to `8,192 KB`), while scholarship forms, job portals, and visa applications routinely enforce strict limits such as <strong>20 KB</strong>, <strong>50 KB</strong>, <strong>100 KB</strong>, or <strong>200 KB</strong>. Converting MB to KB cleanly requires understanding binary kilobyte thresholds (`1 KB = 1,024 bytes`, `1 MB = 1,024 KB`) so portal validators never reject a 50.4 KB file that looked like 50 KB in Finder or Explorer.</p>
+      <p>Näidiskameraid kasutavad nutitelefonid võtvad 12 MP kuni 48 MP piltu, mis kaaluvad 3 MB kuni 8 MB (3 072 KB kuni 8 192 KB), samal ajal kui stipendiumivormid, tööportaalid ja viisa taotlused nõuavad tavaliselt piiratud mahtu, näiteks 20 KB, 50 KB, 100 KB või 200 KB. MB teisendamine KB puhtalt edendab binaarkilobaitide (1 KB = 1 024 baiti, 1 MB = 1 024 KB) teadmist, et portaali validaatorid ei hülkaks 50,4 KB faili, mis Finderis või Exploreri vaates näenes 50 KB-ga.</p>
 
       <div class="table-wrap">
         <table>
           <thead>
             <tr>
-              <th>Target Size Preset</th>
-              <th>Exact Byte Limit (1024 Basis)</th>
-              <th>Typical Pixel Sweet Spot</th>
-              <th>Common Real-World Use Case</th>
+              <th>Sihtsuurus eelmääratud</th>
+              <th>Täielik baitipiirang (1024 alusel)</th>
+              <th>Tavaline pikslide õige koht</th>
+              <th>Väljakutsed tõusvaid aspekte</th>
             </tr>
           </thead>
           <tbody>
-            <tr><td><strong>10 KB to 20 KB</strong></td><td>10,240 to 20,480 bytes</td><td>140 x 60 px to 300 x 150 px (Sign) or 250 x 320 px</td><td>Exam signatures, thumb impressions, tight bank KYC icons</td></tr>
-            <tr><td><strong>20 KB to 50 KB</strong></td><td>20,480 to 51,200 bytes</td><td>3.5 x 4.5 cm (413 x 531 px) @ 300 DPI</td><td>SSC, UPSC, India Post GDS, university admit card passport photos</td></tr>
-            <tr><td><strong>100 KB Target</strong></td><td>102,400 bytes max</td><td>600 x 600 px to 1080 px wide JPG</td><td>PAN card documents, scholarship PDFs, government portal attachments</td></tr>
-            <tr><td><strong>200 KB to 500 KB</strong></td><td>204,800 to 512,000 bytes</td><td>1200 to 1920 px Full HD JPG / WebP</td><td>Resume portraits, property listings, fast WordPress blog images</td></tr>
+            <tr><td><strong>10 KB kuni 20 KB</strong></td><td>10 240 kuni 20 480 baiti</td><td>140 x 60 px kuni 300 x 150 px (märk) või 250 x 320 px</td><td>Märkide allkirjad, sünnituspilved, tihti panki KYC märkmed</td></tr>
+            <tr><td><strong>20 KB kuni 50 KB</strong></td><td>20 480 kuni 51 200 baiti</td><td>3,5 x 4,5 cm (413 x 531 px) @ 300 DPI</td><td>SSC, UPSC, India Post GDS, ülikooli kohanemiskirjade passifoto</td></tr>
+            <tr><td><strong>100 KB eesmärk</strong></td><td>102 400 baiti max</td><td>600 x 600 px kuni 1080 px lai JPG</td><td>PAN kaardi dokumendid, stipendium PDF-d, valitsuse portaali lisanded</td></tr>
+            <tr><td><strong>200 KB kuni 500 KB</strong></td><td>204 800 kuni 512 000 baiti</td><td>1200 kuni 1920 px Täishäälikes JPG / WebP</td><td>Elustikportreeid, majad, kiire WordPressi blogi pilte</td></tr>
           </tbody>
         </table>
       </div>
 
       <div class="eave-grid">
         <div class="eave-box">
-          <h3>Compress JPG Without Losing Quality</h3>
-          <p>JPG uses discrete cosine transform (DCT) blocks tuned for natural photography. Keeping pixel dimensions intact while lowering JPEG quality from `0.95` to `0.78` often reduces a 2.4 MB photo down to ~180 KB with virtually zero visible banding to human eyes.</p>
+          <h3>JPG pakkumata laadingu kahjustamata tihti</h3>
+          <p>JPG kasutab discreetsa kosinustransformatsiooni (DCT) plokke, mis on optimeeritud loodustele fotodele. Pikslite mõõtmed säilitades ja JPEG kvaliteeti madaltades 0,95-st 0,78-le, vähendatakse 2,4 MB pilt umbes 180 KB-ks, mille eristamine silmalt on praktiliselt mahutamatult.</p>
         </div>
         <div class="eave-box">
-          <h3>When WebP Beats JPG</h3>
-          <p>Publishing blog heroes, e-commerce thumbnails, or portfolio galleries? Switching output format to <strong>WebP</strong> typically achieves 25% to 35% smaller KB sizes than JPG at matching visual sharpness while preserving alpha transparency.</p>
+          <h3>Kui WebP võtab JPG-ga voitu</h3>
+          <p>Blogi heroid, e-poe miniatüürid või portfoolio galerid? Väljundi vormi muutmine WebP tavaliselt saavutab 25%–35% väiksema KB mõõde JPG-ga vastavises teravuses, säilitades samal ajal alfa läbipaistvust.</p>
         </div>
       </div>
 
       <h2 id="sec-units-dpi">3. Muuda pildi suurust pikslites, sentimeetrites, millimetrites ja tollides 300 DPI-ga (näidisarvutuste kooduga)</h2>
-      <p>Official instructions rarely ask for pixels directly. Instead, passport offices and exam boards specify physical print units in centimeters (`cm`), millimeters (`mm`), or inches (`in`) paired with a Dots Per Inch (`DPI`) density such as `300 DPI`. Inside Step 3 More Options, switching `#dim-unit` between `px`, `cm`, `mm`, and `in` recalculates exact integer pixels automatically using `1 inch = 2.54 cm = 25.4 mm`.</p>
+      <p>Võimaldusjuhendid haruldalt ei palve pikslite suhteid direkt. Sijasta, passi- ja eksamiametid määravad füüsilist trükit pikkuseks sentimeetrit (cm), millimeetrit (mm) või tolli (in) koos Dotsi Per Inch (DPI) tihedusega, näiteks 300 DPI. Samas 3. samm – Lisavad valikud, muudab valikutahvel vahelt px, cm, mm, in automaatseks täpsuse arvutamiseks täpselt 1 toll = 2,54 cm = 25,4 mm.</p>
 
       <div class="formula-box">
-        <strong>Worked Unit-to-Pixel &amp; KB Math (Passport Size Photo 3.5 x 4.5 cm @ 300 DPI):</strong><br>
-        Formula: <code>Pixels = round((Centimeters / 2.54) * DPI)</code><br>
-        Width: <code>round((3.5 / 2.54) * 300) = round(413.38) = 413 px</code><br>
-        Height: <code>round((4.5 / 2.54) * 300) = round(531.49) = 531 px</code><br>
-        US Visa / OCI (2 x 2 in @ 300 DPI): <code>2 * 300 = 600 x 600 px</code><br>
-        Uncompressed RGB Bitmap = <code>413 * 531 * 3 bytes = 657,909 bytes (~642 KB)</code><br>
-        Binary-Search JPEG @ q=0.72 (~14:1 compression) = <code>~45 KB</code> (fits squarely inside a 20 to 50 KB portal window).
+        <strong>Toodud ühik-piksel &amp; KB arvutus (Passifoto 3,5 x 4,5 cm @ 300 DPI):</strong><br>
+        <code>Valem: Pikslid = round((Sentimeetrid / 2.54) * DPI)</code><br>
+        <code>Laius: round((3.5 / 2.54) * 300) = 413 px</code><br>
+        <code>Kõrgus: round((4.5 / 2.54) * 300) = 531 px</code><br>
+        <code>USA viisa / OCI (2 x 2 tuuma @ 300 DPI): 2 * 300 = 600 x 600 px</code><br>
+        <code>Pakkimata RGB bittikaart = 413 * 531 * 3 baiti = 657 909 baiti (~642 KB)</code><br>
+        <code>Binaarotsing JPEG @ q=0,72 (~14:1 pakkimine) = ~45 KB (sobib ruudulisse 20 kuni 50 KB portaali vahemikku).</code>
       </div>
 
       <h2 id="sec-passport-sign">4. Passi foto 3,5 x 4,5 cm, allkirja suurus KB-d ja valgetaustaline foto</h2>
-      <p>Rejected exam applications almost always fail on three details: wrong aspect ratio, shadows across white paper backgrounds, or falling just outside a strict Min-Max KB range (for example, an image compressed down to 14 KB when the portal demands 20 KB to 50 KB). Use our dedicated <a href="/passport-photo-signature-kb/">Passport Photo &amp; Signature KB Resizer</a> to lock dimensions, whiten gray studio or notebook backgrounds to pure `#ffffff`, and enforce both Minimum KB and Maximum KB in one click.</p>
+      <p>Tühistatud eksami taotlused ebaõnnestuvad peaaegu alati kolm detaili tõttu: vale kujutis-suhte, varjud valgetel taustadel või lihtsalt täpselt Min-Max KB vahemiku väljas jäämine (näiteks pilt, mis on pakitud 14 KB-ks, kui portaal nõuab 20 KB kuni 50 KB). Ava meie eraldiseisev tööriist: <a href="/passport-photo-signature-kb/">Passi- ja allkirja KB</a> mõõtmete lukustamiseks, harma stuudio- või kirjutuslaudataustade valgemiseks puhtaks #ffffff ja mõlema minimaalse ja maksimaalse KB ühekordselt kehtestamiseks.</p>
 
       <div class="table-wrap">
         <table>
           <thead>
             <tr>
-              <th>Portal / Document Type</th>
-              <th>Physical / Pixel Dimensions</th>
-              <th>DPI / Aspect</th>
-              <th>Required KB Range</th>
+              <th>Portaali / dokumendi tüüp</th>
+              <th>Füüsilised / pikslimõõdud</th>
+              <th>DPI / kujutis</th>
+              <th>Nõutav KB vahemik</th>
             </tr>
           </thead>
           <tbody>
-            <tr><td><strong>Passport Size Photo (IN / EU)</strong></td><td>3.5 x 4.5 cm (413 x 531 px)</td><td>300 DPI (7:9)</td><td>20 KB to 50 KB JPG</td></tr>
-            <tr><td><strong>US Visa / OCI Square Photo</strong></td><td>2 x 2 in (600 x 600 px)</td><td>300 DPI (1:1)</td><td>50 KB to 240 KB JPG</td></tr>
-            <tr><td><strong>Exam Signature (Standard)</strong></td><td>140 x 60 px (or 3.5 x 1.5 cm)</td><td>Landscape</td><td>10 KB to 20 KB JPG</td></tr>
-            <tr><td><strong>SSC / UPSC / GDS / RTPS Photo</strong></td><td>3.5 x 4.5 cm (or 200 x 230 px)</td><td>300 DPI</td><td>20 KB to 50 KB JPG</td></tr>
-            <tr><td><strong>NSDL / UTIITSL PAN Card</strong></td><td>2.5 x 3.5 cm (213 x 213 px PAN)</td><td>200 to 300 DPI</td><td>Under 50 KB JPG</td></tr>
+            <tr><td><strong>Passi suurusega foto (IN / EU)</strong></td><td>3,5 x 4,5 cm (413 x 531 px)</td><td>300 DPI (7:9)</td><td>20 KB kuni 50 KB JPG</td></tr>
+            <tr><td><strong>USA viisa / OCI ruut foto</strong></td><td>2 x 2 tuuma (600 x 600 px)</td><td>300 DPI (1:1)</td><td>50 KB kuni 240 KB JPG</td></tr>
+            <tr><td><strong>Eksamiallkirja (standard)</strong></td><td>140 x 60 px (või 3,5 x 1,5 cm)</td><td>Landscape</td><td>10 KB kuni 20 KB JPG</td></tr>
+            <tr><td><strong>SSC / UPSC / GDS / RTPS Pilti</strong></td><td>3,5 x 4,5 cm (või 200 x 230 px)</td><td>300 DPI</td><td>20 KB kuni 50 KB JPG</td></tr>
+            <tr><td><strong>NSDL / UTIITSL PAN Kaart</strong></td><td>2,5 x 3,5 cm (213 x 213 px PAN)</td><td>200 kuni 300 DPI</td><td>Alljooks 50 KB JPG</td></tr>
           </tbody>
         </table>
       </div>
 
       <h2 id="sec-increase-pdf">5. Suurenda pildi suurust KB-d ja muuda pildi suurust PDF-is kohalikus arvutis</h2>
-      <p>Two common portal edge cases trip up standard compressors: undersized photos that fail a minimum KB check, and portals that require a single-page PDF under 100 KB or 200 KB.</p>
+      <p>Kaks lemmikportaali põhilist piispa tõstab välja tavalised kompressori: alushinnaga pilte, mis nurjubvad minimikontrolli, ja portaalid, mis nõuavad ühekülgsest PDFist alla 100 KB või 200 KB.</p>
       <ul>
-        <li><strong>Increase Image Size in KB Cleanly:</strong> When a sharp 12 KB scan gets rejected for being under 20 KB or 50 KB, open <a href="/increase-photo-size-in-kb/">Increase Image Size in KB</a> (or fill Optional Min KB on this page). PhotoKB raises quality to `1.0`, optionally applies crisp proportional upscaling, or injects a valid JPEG COM (`0xFF 0xFE`) or PNG `tEXt` chunk so the file opens everywhere at your exact minimum KB without pixelating faces.</li>
-        <li><strong>Resize Image in PDF Without Server Uploads:</strong> Select <strong>PDF</strong> in the output format pills under the preview card. PhotoKB first runs its binary-search JPEG encoder to hit your target KB and embeds the resulting image inside a zero-dependency PDF 1.4 `/DCTDecode` container locally in RAM.</li>
+        <li><strong>Kasvesta Pildi KB Ilma Lahendamata:</strong> Kui terav 12 KB skaneerimine tühistatakse, sest see on alla 20 KB või 50 KB, täida selle lehe Valikuline Min KB või ava meie Suurenda KB tööriist. PhotoKB tõstab kvaliteedi 1.0-le, rakendab valikuliselt terava proporsionaalse suurenduse või lisab kehtiva JPEG COM (0xFF 0xFE) või PNG tEXt tükki, et fail avaks igal kohal teie täpsel minimaalses KB suuruses pikslite pikslitamata. (<a href="/increase-photo-size-in-kb/">Pildi suuruse kasvamine KB-ssä</a>)</li>
+        <li><strong>Muuda Pildi PDF Ilma Serveri Laadimata:</strong> Vali PDF valideerimisnupud väljapaistva pildi peal. PhotoKB esmalt kasutab binaarotsingut JPEG-kooderit, et saavutada soovitud KB-määra, ja segab saadud pildi nullise sõltuvuse PDF 1.4 konteinerisse RAM-i.</li>
       </ul>
 
       <h2 id="sec-devices">6. Photo KB suuruse muutus iPhone-is, Androidis, Samsungis ja Windowsi arvutis (mitte rakendust, mitte registreerumist)</h2>
-      <p>PhotoKB needs no app download, no Play Store permissions, and no account registration across phones or desktops:</p>
+      <p>PhotoKB vajab rakenduse alla laadimist, Play Store õigust ja kontori registreerimist mitte ainult telefonide või arvutite seas:</p>
       <ul>
-        <li><strong>iPhone &amp; iPad (Safari):</strong> Tap the upload box and select <em>Photo Library</em> or <em>Choose File</em>. Safari decodes Apple HEIC photos locally into HTML5 Canvas pixels so you can convert a 4 MB iPhone shot down to 50 KB or 100 KB JPG instantly.</li>
-        <li><strong>Android &amp; Samsung Galaxy (Chrome):</strong> Select up to 20 pictures from Samsung Gallery or Google Photos, pick a preset such as 20 KB or 100 KB, and download individual JPGs or one batch ZIP straight into your Downloads folder.</li>
-        <li><strong>Windows 10 / 11 &amp; macOS:</strong> Take a screenshot with <code>Win + Shift + S</code> (Windows) or <code>Cmd + Ctrl + Shift + 4</code> (Mac), click anywhere on PhotoKB, and press <code>Ctrl + V</code> (or <code>Cmd + V</code>) to compress directly from your clipboard.</li>
+        <li><strong>iPhone &amp; iPad (Safari):</strong> Vajuta laadi lahti lahti ja vali Pilti või Vali fail. Safari lahendab Apple HEIC pildi paikse HTML5 Canvas piksleid, et saaksid muuta 4 MB-i iPhone pilti hetkel 50 KB või 100 KB JPG-ks.</li>
+        <li><strong>Android &amp; Samsung Galaxy (Chrome):</strong> Vali kuni 20 pilti Samsung Gallery-st või Google Photos, vali preset, nagu 20 KB või 100 KB, ja lae alla eraldi JPGB või ühekülgselt ZIP direkti Laadimisi kausta.</li>
+        <li><strong>Windows 10 / 11 &amp; macOS:</strong> Võta ekranipilt klahvide abil Win + Shift + S (Windows) või Cmd + Ctrl + Shift + 4 (Mac), klõpsa PhotoKB mis tahes kohal ja vajuta Ctrl + V (või Cmd + V), et komprimeerida otse lõikelaualt.</li>
       </ul>
 
       <h2 id="sec-mistakes">7. Seitsme tavalist viga JPG-fotode komprimeerimisel veebipordide jaoks</h2>
       <ol>
-        <li><strong>Leaving PNG selected when aiming for 20 KB or 50 KB:</strong> PNG is lossless DEFLATE compression and rarely drops under 120 KB for real camera portraits. Always switch Output Format to <strong>JPG</strong> for small KB targets.</li>
-        <li><strong>Uploading gray, shadowy phone scans of signatures:</strong> Indoor bulbs turn white notebook paper dark gray, wasting bytes and failing automated white-background checks. Toggle <strong>White Background Photo Cleaner</strong> on before downloading.</li>
-        <li><strong>Using 72 DPI measurements for 300 DPI print specs:</strong> Resizing 3.5 x 4.5 cm at 72 DPI yields only 99 x 127 pixels, which looks blocky when printed. Keep Print DPI at <strong>300 DPI</strong> for passports and exam forms.</li>
-        <li><strong>Ignoring Minimum KB rules:</strong> Portals that specify "20 KB to 50 KB" reject 16 KB files just as strictly as 55 KB files. Enter `20` in Optional Min KB and `50` in Target Max KB so PhotoKB guarantees both bounds.</li>
-        <li><strong>Distorting aspect ratios on portrait headshots:</strong> Unchecking Lock Aspect Ratio stretches faces vertically or horizontally. Keep Lock Aspect Ratio checked unless an exact rectangular signature box requires trimming first.</li>
-        <li><strong>Sending Aadhaar, passports, or bank documents to random cloud compressors:</strong> Local Canvas compression matches or beats server quality while keeping private ID bytes strictly inside your browser memory.</li>
-        <li><strong>Uploading raw 4000 x 3000 px files without checking dimensions:</strong> Keeping a 12 MP pixel grid inside 20 KB forces extreme compression artifacts. Enable Smart Scale or cap Max Width to `800 px` or `1200 px` for crisp small files.</li>
+        <li><strong>PNG valitud jätmine, kui eesmärk on 20 KB või 50 KB:</strong> PNG on kaotamatu DEFLATE kompressioon ja haridusega tõmbab all 120 KB tõeliste kaamera portreide puhul. Valige alati väljundformaadiks JPG väikeste KB eesmärkide puhul.</li>
+        <li><strong>Halled, varjudega telefonis skaneeritud allkirjade üleslaadimine:</strong> Sisemised lampid teevad valge kirja tumedahariks, kulutas baitidega ja ei läbi automaatse valge tausta kontrolli. Lülita Valge tausta puhastus sisse enne allalaadimist.</li>
+        <li><strong>72 DPI mõõtete kasutamine 300 DPI trükispesifikatsioonide puhul:</strong> 3,5 x 4,5 cm suurendamine 72 DPI annab vaid 99 x 127 pikslit, mis trükitud välja vaadata tükkelikult. Pidage trükitud DPI 300 DPI-l passide ja eksami vormide puhul.</li>
+        <li><strong>Minimaalse KB reegli puuduma jätmine:</strong> Portaalid, mis määravad 20 KB kuni 50 KB, takistavad 16 KB faile samuti täpselt nagu 55 KB faile. Sisestage 20 valikulisse Min KB ja 50 sihtseks maksimaalseks KB, et PhotoKB tagaks mõlemad piired.</li>
+        <li><strong>Kõrguse ja laiuse suhte vääristamine portreipildide puhul:</strong> Lukustatud suhte eemaldamine venitab kaske vertikaalselt või horisontaalselt. Pidage Lukusta suhte märgitult, kui täpselt ristkülikulise allkirjakasti puhul ei vaja enne trimmedimist.</li>
+        <li><strong>Aadhaar-, pass- või pangadokumentide saatmine suvalistele pilvekompressoritele:</strong> Lokaalne Canvas kompressioon võrdub või ületab serverikvaliteedi, hoides privaatse ID baitide täielikult sinu brauseri mälu sees.</li>
+        <li><strong>Tõmbamata 4000 x 3000 px failide üleslaadimine mõõtmeid kontrollimata:</strong> 12 MP piksliruudu hoidmine 20 KB sees pakendab eriti raskesti kompressiooni artefaktidega. Lülita Smart Scale sisse või piirake maksimaalne laius 800 px või 1200 px-l teravate väikeste failide saamiseks.</li>
       </ol>
     </article>
 

@@ -112,7 +112,7 @@
         <a href="/mn/" class="active" aria-current="page">Зураг хэмжээг өөрчилбө</a>
         <a href="/increase-photo-size-in-kb/">KB нэмэх</a>
         <a href="/passport-photo-signature-kb/">Паспорт &amp; Гарын үсэг</a>
-        <a href="#kb-guide">Үүсэл</a>
+        <a href="#kb-guide">Яаж ажиллаж байгаа</a>
         <a href="/contact/">Холбогдох</a>
       </nav>
       <div class="header-controls">
@@ -197,10 +197,10 @@
                   <div class="control-block">
                     <label class="control-label" for="dpi-select">Хэвлэлийн DPI</label>
                     <select id="dpi-select" class="studio-select">
-                      <option value="72">72 DPI (Screen)</option>
+                      <option value="72">72 DPI (Дэлгэц)</option>
                       <option value="96">96 DPI (Windows)</option>
-                      <option value="150">150 DPI (Standard Print)</option>
-                      <option value="300" selected>300 DPI (Passport / Photo Lab)</option>
+                      <option value="150">150 DPI (Зэрэг хэвлэх)</option>
+                      <option value="300" selected>300 DPI (Паспорт / Зургийн лаб)</option>
                     </select>
                   </div>
                 </div>
@@ -219,10 +219,10 @@
                     <label class="control-label" for="output-max-width">Хамгийн их өргөн</label>
                     <select id="output-max-width" class="studio-select">
                       <option value="0" selected>Асар өргөн</option>
-                      <option value="1920">1920 px (Full HD)</option>
-                      <option value="1200">1200 px (Blog / Portal)</option>
-                      <option value="1080">1080 px (Instagram)</option>
-                      <option value="800">800 px (Web Light)</option>
+                      <option value="1920">1920 пиксель (Full HD)</option>
+                      <option value="1200">1200 px (Блог / Портал)</option>
+                      <option value="1080">1080 px (Инстаграм)</option>
+                      <option value="800">800 px (Веб лайт)</option>
                     </select>
                   </div>
                 </div>
@@ -230,11 +230,11 @@
                 <div class="controls-2col">
                   <div class="control-block">
                     <label class="control-label" for="dim-width">Өргөн</label>
-                    <input id="dim-width" class="studio-input" type="number" min="1" step="any" value="" placeholder="Auto">
+                    <input id="dim-width" class="studio-input" type="number" min="1" step="any" value="" placeholder="Автомат">
                   </div>
                   <div class="control-block">
                     <label class="control-label" for="dim-height">Өндөр</label>
-                    <input id="dim-height" class="studio-input" type="number" min="1" step="any" value="" placeholder="Auto">
+                    <input id="dim-height" class="studio-input" type="number" min="1" step="any" value="" placeholder="Автомат">
                   </div>
                 </div>
 
@@ -381,7 +381,7 @@
     </section>
 
     <nav class="toc-card" aria-label="Table of contents">
-      <h2 class="toc-title">Хурдан хайх заавар</h2>
+      <h2 class="toc-title">Эзэмшсэн тал</h2>
       <ul class="toc-list">
         <li><a href="#sec-compression">1. Зургийн хэмжээг KB-д хэмжээнд хүрч буйгүйгээр хэмжээнд хүрч буй (Binary Search vs. Undershoot)</a></li>
         <li><a href="#sec-mb-to-kb">2. MB-н KB-д хөрвүүлэх болон 20 KB, 50 KB, 100 KB, 200 KB зэрэг precise талбаруудыг хэрэгжүүлэх</a></li>
@@ -395,126 +395,126 @@
     </nav>
 
     <article id="kb-guide" class="editorial-article">
-      <h2>Зургийн KB Resizer-ийн бүтэн заавар: Тодорхой сжагдлах, нэгтгэл, Mobile болон шалгах specs</h2>
-      <p>Эрслэлт ашиглахын тулд зурагын байршлын байдлыг тохиромжтой хэмжээгээр орчуулах нь уул уурхайн цэснийг буулгаж чадахгүй тул, шалгуурын орчин үеийн зураг, 20 KB зураг орчуулахын тулд шалгуурын анкет, 50 KB эсвэл 100 KB JPG орчуулахгүйгээр хүндийг буулгахгүй, Windows эсвэл телефон дээр MB дотор KB орчуулах, 3.5 x 4.5 cm хэмжээний 300 DPI паспорт зураг ашиглагддаг. PhotoKB нь бүхнийг веб браузер руу ажилладаг. Every workflow here is designed to keep faces sharp, documents readable, and exact byte counts verified in real time inside your browser with zero sign up and no app install.</p>
+      <h2>Зургийг онлайн хэвтэн KB-д хэмжээст болгох (20 KB, 50 KB, 100 KB &amp; паспортын тайлбар)</h2>
+      <p>Эрслэлт ашиглахын тулд зурагын байршлын байдлыг тохиромжтой хэмжээгээр орчуулах нь уул уурхайн цэснийг буулгаж чадахгүй тул, шалгуурын орчин үеийн зураг, 20 KB зураг орчуулахын тулд шалгуурын анкет, 50 KB эсвэл 100 KB JPG орчуулахгүйгээр хүндийг буулгахгүй, Windows эсвэл телефон дээр MB дотор KB орчуулах, 3.5 x 4.5 cm хэмжээний 300 DPI паспорт зураг ашиглагддаг. PhotoKB нь бүхнийг веб браузер руу ажилладаг. Эндхээс бүх үйл явцыг дурсгалын хэсэгт дэлгэцэндээсээ тодорхой байдлаар шалгаж болно, нэвтрэхгүй, апп суулгахгүй.</p>
 
       <h2 id="sec-compression">1. Зургийн хэмжээг KB-д хэмжээнд хүрч буйгүйгээр хэмжээнд хүрч буй (Binary Search vs. Undershoot)</h2>
-      <p>Most free photo KB resize websites use naive one-shot compression. When you ask for a <strong>20 kb photo resize</strong>, legacy tools hardcode quality to 0.25 and silently shrink a 400 x 300 portrait down to 114 x 85 pixels, producing a blurry 6.8 KB file that wastes 65% of your allowed clarity budget. PhotoKB fixes both problems with an 11-step binary search across JPEG and WebP quality levels (`0.96` down to `0.08`) at your exact requested pixels first.</p>
-      <p>If a 413 x 531 passport image fits cleanly under 20 KB at quality `0.68`, our image size reducer in KB picks `0.68` (`~18.4 KB`), keeping skin texture, glasses, and dates crisp. Only when quality `0.08` still exceeds your cap (and Smart Scale is enabled) does PhotoKB gently scale dimensions down proportionally using square-root byte math until the output lands just inside your byte limit.</p>
+      <p>Эхлээд хамгийн өөр өнгөрсөн photo KB орчуулбал, нэвтрүүлэгчдийн нэг удаагийн компрессияг ашигладаг. 20 KB photo resize хүсэлт үүсгэвэл, өдөрт хүн ашигладаг үйлдлүүд нь хөдлөлтээс 0.25-тай хязгаарлагддаг, 400 x 300 portrait-ыг 114 x 85 пикселийн ихэвчлэн сүүлийн хувилбараар орчуулж, хэв маягаар 6.8 KB файлд хэвлэнэ. PhotoKB хоёр үеийн үйлдлүүдийг буулгаж, JPEG болон WebP quality levels (0.96 дотор 0.08 хүртэл) дотор 11-гийн бинархэсгийн хайлт ашиглан та өөрийнхөө хүсэлт пикселийн эхлээд орчуулбал хагасагчладаг.</p>
+      <p>413 x 531 passport image, 20 KB-ын дотор clean-fit ирээдэг бол, PhotoKB-ийн KB-ын орчуулбал 0.68 (~18.4 KB) хэрэглэнэ, хөдлөлт, нүгдлүүд, өдрийн мэдээлэл нь цэнхээр орчуулдаг. Хэв маягаар quality 0.08 дотор ч та байрлалын орчууллын дагуу хэтэрхийлдэг бол (Smart Scale орчуулбал), PhotoKB квадрат түлхүүний байрлалтын математик ашиглан хэмжээг пропорциональ хэвлэнэ, хэв маягаар байрлалтын хязгаар орчинд орчуулбал орчуулна.</p>
 
       <div class="table-wrap">
         <table>
           <thead>
             <tr>
-              <th>Capability / Metric</th>
-              <th>PhotoKB (Local Binary Search)</th>
+              <th>Үйлчилгээ / Хэмжээ</th>
+              <th>PhotoKB (Локал бинар хайлтын)</th>
               <th>Pi7 / SimpleImageResizer / 11zon</th>
-              <th>Generic Suites (iLoveIMG / ReduceImages)</th>
+              <th>ГENERAL Сүүтлэл (iLoveIMG / ReduceImages)</th>
             </tr>
           </thead>
           <tbody>
-            <tr><td><strong>Exact 20 KB Accuracy</strong></td><td>~18 to 19.8 KB (highest quality fit)</td><td>Often undershoots to 6.8 to 12.8 KB (blurry)</td><td>No direct target KB selector</td></tr>
-            <tr><td><strong>Silent Dimension Shrink</strong></td><td>Never unless Smart Scale fallback is required</td><td>Silent 400x300 to 114x85 shrink</td><td>Manual pixel box only, no byte cap</td></tr>
-            <tr><td><strong>Min to Max KB Range</strong></td><td>Built-in (10 to 20 KB, 20 to 50 KB + padding)</td><td>Missing minimum KB enforcement</td><td>Missing</td></tr>
-            <tr><td><strong>Server Upload &amp; Privacy</strong></td><td>0% upload (100% browser RAM Canvas)</td><td>Remote server upload + heavy ad overlays</td><td>Cloud queue + login walls for batch</td></tr>
-            <tr><td><strong>Batch ZIP &amp; PDF Export</strong></td><td>Up to 20 images in 1 pure-JS ZIP or PDF 1.4</td><td>Single-file only or CORS/hang errors on PNG</td><td>Paid tier for batch or PDF limits</td></tr>
+            <tr><td><strong>Дэлгэрэнгүй 20 KB дүгнэлт</strong></td><td>~18-19.8 KB (дээд дүнгээр)</td><td>Хэвийн 6.8-12.8 KB-д хүрнэ (бүрэн)</td><td>Хоосон талбаргүй KB сонгогч</td></tr>
+            <tr><td><strong>Үнэнхүү өгөгдөл химтгэх</strong></td><td>Эхлээс гадна Smart Scale буулгагдсандаа алдартай</td><td>Үнэнхүү 400x300-с 114x85 химтгэх</td><td>Эхлээс гадна pixel box, byte capгүй</td></tr>
+            <tr><td><strong>Min хүртэл Max KB Range</strong></td><td>Эрхийн үндсэн (10-20 KB, 20-50 KB + padding)</td><td>Минималтын KB хязгаар хязгаарлаагүй</td><td>Буцаагүй</td></tr>
+            <tr><td><strong>Серверд орчуулах &amp; Хуулийн аюул</strong></td><td>0% орчуулга (100% browser RAM Canvas)</td><td>Үндэслэн серверд орчуулга + чухал аюуллтай агуулга</td><td>Cloud queue + дамжуулан орчуулга хүсэлт</td></tr>
+            <tr><td><strong>ZIP &amp; PDF орчуулга</strong></td><td>1 pure-JS ZIP эсвэл PDF 1.4 доторх 20 зураг хүртэл</td><td>Эхлээс гадна файл нэгэн ёс CORS/hang errors PNG дээр</td><td>Batch орчуулга эсвэл PDF хязгаарлагдсан платт tier</td></tr>
           </tbody>
         </table>
       </div>
 
       <h2 id="sec-mb-to-kb">2. MB-н KB-д хөрвүүлэх болон 20 KB, 50 KB, 100 KB, 200 KB зэрэг precise талбаруудыг хэрэгжүүлэх</h2>
-      <p>Modern smartphone cameras shoot 12 MP to 48 MP photos weighing 3 MB to 8 MB (`3,072 KB` to `8,192 KB`), while scholarship forms, job portals, and visa applications routinely enforce strict limits such as <strong>20 KB</strong>, <strong>50 KB</strong>, <strong>100 KB</strong>, or <strong>200 KB</strong>. Converting MB to KB cleanly requires understanding binary kilobyte thresholds (`1 KB = 1,024 bytes`, `1 MB = 1,024 KB`) so portal validators never reject a 50.4 KB file that looked like 50 KB in Finder or Explorer.</p>
+      <p>Модерн смартфон камерын 12 MP до 48 MP зураг 3 MB до 8 MB (3,072 KB до 8,192 KB) хүртэл хэвлэнэ, эсвэл шоллогын оролдог, зээлийн сайтууд, виза хүсэлтүүд 20 KB, 50 KB, 100 KB, 200 KB гэх мэт ихэвчлэн хязгаарладаг. Монгол хэв маягаар байрлалтыг хөрвүүлэх нь бинархэсгийн килобайт хүрэлцээндээс гаднаа ойлгож (1 KB = 1024 байр, 1 MB = 1024 KB) хэрэгтэй бөгөөд 50.4 KB файлыг Finder эсвэл Explorer дээр 50 KB гэхээр үзэхэд портал валидаторын дагуу алгаачлалгүйгээр хүрэх нь хүчирхэг.</p>
 
       <div class="table-wrap">
         <table>
           <thead>
             <tr>
-              <th>Target Size Preset</th>
-              <th>Exact Byte Limit (1024 Basis)</th>
-              <th>Typical Pixel Sweet Spot</th>
-              <th>Common Real-World Use Case</th>
+              <th>Үнэнхүү Үнэний Өгөгч</th>
+              <th>Үнэнхүү Byte Limit (1024 Basis)</th>
+              <th>Түвшин Pixel Sweet Spot</th>
+              <th>Хэвийн ашиглалтын үндсэн үйлдэл</th>
             </tr>
           </thead>
           <tbody>
-            <tr><td><strong>10 KB to 20 KB</strong></td><td>10,240 to 20,480 bytes</td><td>140 x 60 px to 300 x 150 px (Sign) or 250 x 320 px</td><td>Exam signatures, thumb impressions, tight bank KYC icons</td></tr>
-            <tr><td><strong>20 KB to 50 KB</strong></td><td>20,480 to 51,200 bytes</td><td>3.5 x 4.5 cm (413 x 531 px) @ 300 DPI</td><td>SSC, UPSC, India Post GDS, university admit card passport photos</td></tr>
-            <tr><td><strong>100 KB Target</strong></td><td>102,400 bytes max</td><td>600 x 600 px to 1080 px wide JPG</td><td>PAN card documents, scholarship PDFs, government portal attachments</td></tr>
-            <tr><td><strong>200 KB to 500 KB</strong></td><td>204,800 to 512,000 bytes</td><td>1200 to 1920 px Full HD JPG / WebP</td><td>Resume portraits, property listings, fast WordPress blog images</td></tr>
+            <tr><td><strong>10 KB хүртэл 20 KB</strong></td><td>10,240 хүртэл 20,480 байт</td><td>140 x 60 px хүртэл 300 x 150 px (Тэмдэгт) эсвэл 250 x 320 px</td><td>Шатны гарын үсэг, дoroны талбай, банк KYC зураг</td></tr>
+            <tr><td><strong>20 KB хүртэл 50 KB</strong></td><td>20,480 хүртэл 51,200 байт</td><td>3.5 x 4.5 см (413 x 531 px) @ 300 DPI</td><td>SSC, UPSC, India Post GDS, их суурьны шатны зураг</td></tr>
+            <tr><td><strong>100 KB зорилго</strong></td><td>102,400 байт дээд хэтрэг</td><td>600 x 600 px хүртэл 1080 px өргөн JPG</td><td>PAN картын бичиг, боловсролын PDF, үйлдвэрийн порталын нэмэлт</td></tr>
+            <tr><td><strong>200 KB хүртэл 500 KB</strong></td><td>204,800 хүртэл 512,000 байт</td><td>1200 хүртэл 1920 px Full HD JPG / WebP</td><td>Үйл ажиллагааны зураг, байшин дэлгүүр, WordPress блогийн зураг</td></tr>
           </tbody>
         </table>
       </div>
 
       <div class="eave-grid">
         <div class="eave-box">
-          <h3>Compress JPG Without Losing Quality</h3>
-          <p>JPG uses discrete cosine transform (DCT) blocks tuned for natural photography. Keeping pixel dimensions intact while lowering JPEG quality from `0.95` to `0.78` often reduces a 2.4 MB photo down to ~180 KB with virtually zero visible banding to human eyes.</p>
+          <h3>JPG-ыг сайн чанаргүй сожмогдоогүй байгаа</h3>
+          <p>JPG дүрсний дүрслэлийн зургуудыг боловсруулахын төлөө discrete cosine transform (DCT) блокуудыг ашиглана. Хүний үзэх үнэнээс ялгаагүйгээр JPEG үнэнээс 0.95-ээс 0.78 хүртэл багажлал нь 2.4 МБгийн зураг 180 КБ-аас бага хүртэл багажлалтай боловсруулбал, хүний үзэх үнэнээс ялгаагүйгээр ярьдаг.</p>
         </div>
         <div class="eave-box">
-          <h3>When WebP Beats JPG</h3>
-          <p>Publishing blog heroes, e-commerce thumbnails, or portfolio galleries? Switching output format to <strong>WebP</strong> typically achieves 25% to 35% smaller KB sizes than JPG at matching visual sharpness while preserving alpha transparency.</p>
+          <h3>WebP JPG-аас илүү их ажиллаж байгаа үед</h3>
+          <p>Блогийн хэрэгч, э-commerce thumb-н эсвэл портфолио галерейн уу? WebP болгон хэлбэрлэлт солиход JPG-тэй ижил зурагч байдлаар 25%-35% хэтрэх KB хэмжээг хүртэлээ альфа transparency-г салгаж болно.</p>
         </div>
       </div>
 
       <h2 id="sec-units-dpi">3. Зурагыг 300 DPI-д Pixel, cm, мм, дюймээр хэмжээч өөрчлөх (Тодорхой тооцоололд)</h2>
-      <p>Official instructions rarely ask for pixels directly. Instead, passport offices and exam boards specify physical print units in centimeters (`cm`), millimeters (`mm`), or inches (`in`) paired with a Dots Per Inch (`DPI`) density such as `300 DPI`. Inside Step 3 More Options, switching `#dim-unit` between `px`, `cm`, `mm`, and `in` recalculates exact integer pixels automatically using `1 inch = 2.54 cm = 25.4 mm`.</p>
+      <p>Зарцын зааварчлалд хэвлэлдээ pixels-ийг хэлэж байгаагүй. Харин паспортын хэсэг, шалгах багц нь cm, mm, in-ээр хэмжээнээ заана. 300 DPI-ээр хэмжээнээ заана. Step 3 More Options дотор unit-ыг px, cm, mm, in-ээр солиход 1 inch = 2.54 cm = 25.4 mm-ээр тооцоолно.</p>
 
       <div class="formula-box">
-        <strong>Worked Unit-to-Pixel &amp; KB Math (Passport Size Photo 3.5 x 4.5 cm @ 300 DPI):</strong><br>
-        Formula: <code>Pixels = round((Centimeters / 2.54) * DPI)</code><br>
-        Width: <code>round((3.5 / 2.54) * 300) = round(413.38) = 413 px</code><br>
-        Height: <code>round((4.5 / 2.54) * 300) = round(531.49) = 531 px</code><br>
-        US Visa / OCI (2 x 2 in @ 300 DPI): <code>2 * 300 = 600 x 600 px</code><br>
-        Uncompressed RGB Bitmap = <code>413 * 531 * 3 bytes = 657,909 bytes (~642 KB)</code><br>
-        Binary-Search JPEG @ q=0.72 (~14:1 compression) = <code>~45 KB</code> (fits squarely inside a 20 to 50 KB portal window).
+        <strong>Нэгж болон пиксел KB тооцооллын дэлгэрэнгүй (Паспорт хэмжээний зураг 3.5 x 4.5 см @ 300 DPI):</strong><br>
+        <code>Формула: Пиксели = round((Центиметри / 2.54) * DPI)</code><br>
+        <code>Ширина: round((3.5 / 2.54) * 300) = 413 px</code><br>
+        <code>Высота: round((4.5 / 2.54) * 300) = 531 px</code><br>
+        <code>Америкийн виз / OCI (2 x 2 дюйм @ 300 DPI): 2 * 300 = 600 x 600 пиксель</code><br>
+        <code>Несжатый RGB-битмап = 413 * 531 * 3 байта = 657 909 байт (~642 КБ)</code><br>
+        <code>Binary-Search JPEG @ q=0.72 (~14:1 сжатие) = ~45 КБ (умещается прямоугольно внутри порталного окна 20–50 КБ).</code>
       </div>
 
       <h2 id="sec-passport-sign">4. Паспортын зураг 3.5 x 4.5 cm, гарын үсгийн хэмжээ KB-т, цэвэр цэцэрлэг фондтой зураг</h2>
-      <p>Rejected exam applications almost always fail on three details: wrong aspect ratio, shadows across white paper backgrounds, or falling just outside a strict Min-Max KB range (for example, an image compressed down to 14 KB when the portal demands 20 KB to 50 KB). Use our dedicated <a href="/passport-photo-signature-kb/">Passport Photo &amp; Signature KB Resizer</a> to lock dimensions, whiten gray studio or notebook backgrounds to pure `#ffffff`, and enforce both Minimum KB and Maximum KB in one click.</p>
+      <p>Хүлээгдэж буй шалгах өргөтгөлүүд хэдэндээ зөвхөн гурван дэлгэрэнгүй дээр алдаа гарч ирээдэг: буруу хэмжээний харилцаа, цэцэрлэг цагаан цагааны фонд дээрх хэлбэр, эсвэл хэт Min-Max KB хэмжээндээс гадна байх (жишээлбэл, портал 20 KB-50 KB шаардлага гаргаж байгаадаа зураг 14 KB-р сокроотой болох). Мөнөхөөр хэрэгтэй хэрэглээний заавар: <a href="/passport-photo-signature-kb/">Паспорт зураг болон гарын үсгийн KB</a> чтобы зафиксировать размеры, белее серого студийного или тетрадного фона в чистый #ffffff, и одновременно соблюдать Минимальное и Максимальное КБ одним кликом.</p>
 
       <div class="table-wrap">
         <table>
           <thead>
             <tr>
-              <th>Portal / Document Type</th>
-              <th>Physical / Pixel Dimensions</th>
-              <th>DPI / Aspect</th>
-              <th>Required KB Range</th>
+              <th>Портал / Тип документа</th>
+              <th>Физические / Пиксельные размеры</th>
+              <th>DPI / Аспект</th>
+              <th>Требуемый диапазон КБ</th>
             </tr>
           </thead>
           <tbody>
-            <tr><td><strong>Passport Size Photo (IN / EU)</strong></td><td>3.5 x 4.5 cm (413 x 531 px)</td><td>300 DPI (7:9)</td><td>20 KB to 50 KB JPG</td></tr>
-            <tr><td><strong>US Visa / OCI Square Photo</strong></td><td>2 x 2 in (600 x 600 px)</td><td>300 DPI (1:1)</td><td>50 KB to 240 KB JPG</td></tr>
-            <tr><td><strong>Exam Signature (Standard)</strong></td><td>140 x 60 px (or 3.5 x 1.5 cm)</td><td>Landscape</td><td>10 KB to 20 KB JPG</td></tr>
-            <tr><td><strong>SSC / UPSC / GDS / RTPS Photo</strong></td><td>3.5 x 4.5 cm (or 200 x 230 px)</td><td>300 DPI</td><td>20 KB to 50 KB JPG</td></tr>
-            <tr><td><strong>NSDL / UTIITSL PAN Card</strong></td><td>2.5 x 3.5 cm (213 x 213 px PAN)</td><td>200 to 300 DPI</td><td>Under 50 KB JPG</td></tr>
+            <tr><td><strong>Фото паспортного размера (США / ЕС)</strong></td><td>3.5 x 4.5 см (413 x 531 px)</td><td>300 DPI (7:9)</td><td>20 КБ до 50 КБ JPG</td></tr>
+            <tr><td><strong>US Visa / OCI Квадратное фото</strong></td><td>2 x 2 дюйма (600 x 600 px)</td><td>300 DPI (1:1)</td><td>50 КБ до 240 КБ JPG</td></tr>
+            <tr><td><strong>Экзаменационная подпись (Стандартная)</strong></td><td>140 x 60 px (эсвэл 3.5 x 1.5 см)</td><td>Хоризонтологи</td><td>10 KB до 20 KB JPG</td></tr>
+            <tr><td><strong>SSC / UPSC / GDS / RTPS зураг</strong></td><td>3.5 x 4.5 см (эсвэл 200 x 230 пиксель)</td><td>300 DPI</td><td>20 KB до 50 KB JPG</td></tr>
+            <tr><td><strong>NSDL / UTIITSL PAN карт</strong></td><td>2.5 x 3.5 см (213 x 213 пиксель PAN)</td><td>200 до 300 DPI</td><td>Эсвэл 50 KB-аас бага JPG</td></tr>
           </tbody>
         </table>
       </div>
 
       <h2 id="sec-increase-pdf">5. Зурагын хэмжээг KB-т нэмэх болон зурагыг PDF-д хэрэгжүүлэх</h2>
-      <p>Two common portal edge cases trip up standard compressors: undersized photos that fail a minimum KB check, and portals that require a single-page PDF under 100 KB or 200 KB.</p>
+      <p>Двух порталын асуулт нь стандарт compressor-ыг алдартайгүй боловсруулахыг хүслэд: хүрэлцэхгүй хэсгийн зураг, minimum KB check-ийг алдаргүй, болон 100 KB до 200 KB-аас бага эхлэлт PDF-ийг хүсэлт хүлээнэх порталын асуулт.</p>
       <ul>
-        <li><strong>Increase Image Size in KB Cleanly:</strong> When a sharp 12 KB scan gets rejected for being under 20 KB or 50 KB, open <a href="/increase-photo-size-in-kb/">Increase Image Size in KB</a> (or fill Optional Min KB on this page). PhotoKB raises quality to `1.0`, optionally applies crisp proportional upscaling, or injects a valid JPEG COM (`0xFF 0xFE`) or PNG `tEXt` chunk so the file opens everywhere at your exact minimum KB without pixelating faces.</li>
-        <li><strong>Resize Image in PDF Without Server Uploads:</strong> Select <strong>PDF</strong> in the output format pills under the preview card. PhotoKB first runs its binary-search JPEG encoder to hit your target KB and embeds the resulting image inside a zero-dependency PDF 1.4 `/DCTDecode` container locally in RAM.</li>
+        <li><strong>Зурагын KB-ийг хамгийн чиглэн эзлэх:</strong> Өнөөдөр 12 KB-р сокроотой шаргаж авсан зураг 20 KB эсвэл 50 KB-аас бага байж буулгаж болох бол, энэ хуудасны Optional Min KB-г бөглөнө үү эсвэл Increase KB хэрэглээнийг нээгээрэй. PhotoKB ангилалыг 1.0-р болгоно, сонголттойгээр дэлгэрэнгүй хэмжээний өргөтгөлөөр өргөн болгоно, эсвэл JPEG COM (0xFF 0xFE) эсвэл PNG tEXt chunk-ыг нэмж, зураг өөрийн хэмжээний KB-тэй адил байж, өмнөх хэмжээнийгээс гадна байж болохгүй. (<a href="/increase-photo-size-in-kb/">Зургийн хэмжээг KB-д нэмэх</a>)</li>
+        <li><strong>PDF-ын KB-ийг сервер uploads алдаргүйгээр эзлэх:</strong> Preview картын доострх output format талаарх талбаруудад PDF-г сонгоно уу. PhotoKB таарах KB-н зорилгоор бинар хайлтын JPEG энкодер ажиллуулж, үүсгэсэн зурагыг RAM-д хадгалагдсан zero-dependency PDF 1.4 контейнерт орно.</li>
       </ul>
 
       <h2 id="sec-devices">6. iPhone, Android, Samsung болон Windows дээр PhotoKB хэмжээч (Аппгүй, бүртгэлгүй)</h2>
-      <p>PhotoKB needs no app download, no Play Store permissions, and no account registration across phones or desktops:</p>
+      <p>PhotoKB нь нээлттэйгээр дамжуулах, Play Store ийг хүсэхгүй, иймэл ахуйгүйгээс гадна орчин үеийн ашиглалтыг ашиглахгүй:</p>
       <ul>
-        <li><strong>iPhone &amp; iPad (Safari):</strong> Tap the upload box and select <em>Photo Library</em> or <em>Choose File</em>. Safari decodes Apple HEIC photos locally into HTML5 Canvas pixels so you can convert a 4 MB iPhone shot down to 50 KB or 100 KB JPG instantly.</li>
-        <li><strong>Android &amp; Samsung Galaxy (Chrome):</strong> Select up to 20 pictures from Samsung Gallery or Google Photos, pick a preset such as 20 KB or 100 KB, and download individual JPGs or one batch ZIP straight into your Downloads folder.</li>
-        <li><strong>Windows 10 / 11 &amp; macOS:</strong> Take a screenshot with <code>Win + Shift + S</code> (Windows) or <code>Cmd + Ctrl + Shift + 4</code> (Mac), click anywhere on PhotoKB, and press <code>Ctrl + V</code> (or <code>Cmd + V</code>) to compress directly from your clipboard.</li>
+        <li><strong>iPhone &amp; iPad (Safari):</strong> Upload box-ыг таплав иймэлээс Photo Library-ыг сонгож эсвэл Choose File-ыг сонгож болох. Safari Apple HEIC зурагыг HTML5 Canvas pixels руу орчин үеийн дагуу алдартайгүйгээр алдарладаг, таны 4 MB-ийн iPhone зурагын дагуу 50 KB до 100 KB JPG руу хамгийн чиглэн эзлэхэд оролдог.</li>
+        <li><strong>Android үүсгэлийн Samsung Galaxy (Chrome):</strong> Samsung Gallery до Google Photos-аас доторх доторх 20 зурагийн сонгож, preset гэж 20 KB или 100 KB гэж сонгож, эсвэл individual JPGs эсвэл batch ZIP-ыг Downloads folder-ын доторх дагуу дамжуулах.</li>
+        <li><strong>Windows 10 / 11 &amp; macOS:</strong> Win + Shift + S (Windows) эсвэл Cmd + Ctrl + Shift + 4 (Mac) дээр скриншот аваарай, PhotoKB дээр ямар нэгэн газар дарж, Ctrl + V (Mac дээр Cmd + V) дарж clipboard-аас шууд сожно.</li>
       </ul>
 
       <h2 id="sec-mistakes">7. JPG зурагыг онлайн порталын санд сожмуулдаа гарчдаг 7 дурлал</h2>
       <ol>
-        <li><strong>Leaving PNG selected when aiming for 20 KB or 50 KB:</strong> PNG is lossless DEFLATE compression and rarely drops under 120 KB for real camera portraits. Always switch Output Format to <strong>JPG</strong> for small KB targets.</li>
-        <li><strong>Uploading gray, shadowy phone scans of signatures:</strong> Indoor bulbs turn white notebook paper dark gray, wasting bytes and failing automated white-background checks. Toggle <strong>White Background Photo Cleaner</strong> on before downloading.</li>
-        <li><strong>Using 72 DPI measurements for 300 DPI print specs:</strong> Resizing 3.5 x 4.5 cm at 72 DPI yields only 99 x 127 pixels, which looks blocky when printed. Keep Print DPI at <strong>300 DPI</strong> for passports and exam forms.</li>
-        <li><strong>Ignoring Minimum KB rules:</strong> Portals that specify "20 KB to 50 KB" reject 16 KB files just as strictly as 55 KB files. Enter `20` in Optional Min KB and `50` in Target Max KB so PhotoKB guarantees both bounds.</li>
-        <li><strong>Distorting aspect ratios on portrait headshots:</strong> Unchecking Lock Aspect Ratio stretches faces vertically or horizontally. Keep Lock Aspect Ratio checked unless an exact rectangular signature box requires trimming first.</li>
-        <li><strong>Sending Aadhaar, passports, or bank documents to random cloud compressors:</strong> Local Canvas compression matches or beats server quality while keeping private ID bytes strictly inside your browser memory.</li>
-        <li><strong>Uploading raw 4000 x 3000 px files without checking dimensions:</strong> Keeping a 12 MP pixel grid inside 20 KB forces extreme compression artifacts. Enable Smart Scale or cap Max Width to `800 px` or `1200 px` for crisp small files.</li>
+        <li><strong>PNG-г сонгосон үед 20 KB эсвэл 50 KB-ээр зориулахад:</strong> PNG нь зүйлсийг сэргээх DEFLATE сэжигч болон дэлгэцийн зургуудынхаа 120 KB-с хэтрэхгүй байдаг. Эхлэл нь JPG форматтай хэвлэнэ.</li>
+        <li><strong>Үсгийн хараатай, хайрцаг утасны сканиудыг татаж авах:</strong> Орны цэцэрлэгт хэвлэгчүүд цагаан нотэйн цагаан хэвлээний хэвлэлд хараа дунж байна, байрлал хэмжээ ашиглаж байна, цагаан дунж байна. Белэний цэнгэлтээсээс гарахын өмнө нь White Background Photo Cleaner-ыг оролдог.</li>
+        <li><strong>300 DPI хэвлэлийн талаар 72 DPI хэмжээн ашиглах:</strong> 3.5 x 4.5 см хэмжээний 72 DPI дээр хэмжээг өөрчлөхэд 99 x 127 пиксель гарч ирээд, хэвлэхэд цогцолбор харагддаг. 300 DPI-ын цэнгэлдэхээр паспорт болон шалгалтын орчин үеийн хэв маягт хадгалагдахыг хүслэн байна.</li>
+        <li><strong>Минимум KB-ийн tulbaruудыг урьдчилан унтраа:</strong> 20 KB-аас 50 KB хүртэлх хэмжээг зааж өгөх портууд 16 KB файлыг 55 KB файлаасаа зэрэг хэт их шалгаж байна. 20-ын орчин үеийн Minimum KB ба 50-ын Maximum KB-ыг PhotoKB гарантал боловсруулна.</li>
+        <li><strong>Портрет зургуудын хараацтай хэмжээнд өөрчлөлт хийх:</strong> Холбоог сэргээх хэсгийг цэвэрлэхэд дүүрэг өргөн эсвэл өндөр болж болно. Холбоотой хэмжээг шүүж байгааг боловсруулж байгаа үедээс гадна, тооцсон тэгш өнцөгт гарын үсгийн талбай хэтрэх шаардлагагүй бол, “Холбоотой хэмжээ” шүүгээ шүүж үлээгээрэй.</li>
+        <li><strong>Аадхар, паспорт эсвэл банк бичгүүдийг өргөнчлөлтгүй хадгаламжийн сжимачлал руу илгээх:</strong> Үндсэн Canvas сжалын чанар сервер чанартай тэнцүү эсвэл түүнээс илүү сайн байж, хэрэглэгчийн ID байгууламж нь вэб хөтөчйн ойн санах ойд зэргээллээ үлдлэнэ.</li>
+        <li><strong>Хэмжээ шалгахгүй 4000 x 3000 px хэмжээтэй өргөн зураг татах:</strong> 12 MP пикселийн grid-ийг 20 KB-д хадгалах нь их сэвтэй сжалын артефактуудыг үүсгэнэ. Эрхэм хэмжээг орчинжүүлнэ үү или 800 px эсвэл 1200 px хэв маяг дээр нь Maximum Width-ыг орчинжүүлнэ үү.</li>
       </ol>
     </article>
 

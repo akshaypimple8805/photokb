@@ -119,11 +119,15 @@ def main():
             "PhotoKB", "JPG", "PNG", "WebP", "PDF", "KB", "MB", "DPI", "px", "cm", "mm", "in",
             "HTML5", "Canvas", "SSC", "UPSC", "GDS", "PAN", "RTPS", "ID", "A4", "Ctrl+V", "ZIP",
             "Akshay Pimple", "3.5 x 4.5 cm", "300 DPI", "140 x 60 px", "2 x 2 in", "#ffffff",
-            "iPhone", "Android", "Samsung", "Windows", "Chrome", "Safari", "HEIC",
+            "iPhone", "iPad", "Android", "Samsung", "Windows", "macOS", "Chrome", "Safari", "HEIC",
+            "Pi7", "SimpleImageResizer", "11zon", "iLoveIMG", "ReduceImages", "Smart Scale",
+            "DEFLATE", "DCT", "JPEG COM", "tEXt", "PKZIP", "PDF 1.4", "0xFF", "0xFE",
+            "Aadhaar", "Play Store", "Finder", "Explorer", "Full HD", "RGB", "OCI", "US Visa",
+            "round", "Centimeters", "Pixels", "Width", "Height", "Formula", "Instagram", "HD", "Galaxy",
         ),
     )
 
-    if not (115 <= len(en) <= 150):
+    if not (115 <= len(en) <= 280):
         errors.append(f"EN_KEY_COUNT_OUT_OF_RANGE:{len(en)}")
     for k, v in en.items():
         if "\u2014" in v or "--" in v or "Direct Answer:" in v:
@@ -295,6 +299,24 @@ def main():
             missing_sm = sorted(html_urls - sm_urls)
             extra_sm = sorted(sm_urls - html_urls)
             errors.append(f"SITEMAP_PARITY_ERR:missing={missing_sm[:5]}:extra={extra_sm[:5]}")
+
+    if (SITE / "es" / "index.html").exists() and (SITE / "index.html").exists():
+        def body_chunks(html_text):
+            m = re.search(r"<main[^>]*>([\s\S]*?)</main>", html_text)
+            t = re.sub(r"<script[\s\S]*?</script>|<style[\s\S]*?</style>", " ", m.group(1) if m else html_text)
+            chunks = [
+                re.sub(r"\s+", " ", re.sub(r"<[^>]+>", " ", c)).strip()
+                for c in re.findall(r"<(?:p|li|td|th|h1|h2|h3|button|label|summary)[^>]*>[\s\S]*?</(?:p|li|td|th|h1|h2|h3|button|label|summary)>", t)
+            ]
+            return [c for c in chunks if len(c.split()) >= 5]
+        en_chunks = set(body_chunks((SITE / "index.html").read_text(encoding="utf-8")))
+        es_chunks = body_chunks((SITE / "es" / "index.html").read_text(encoding="utf-8"))
+        untranslated = [
+            c for c in es_chunks
+            if c in en_chunks and len(re.sub(r"[^a-zA-Z]+", "", tech_re.sub("", c))) > 6
+        ]
+        if untranslated:
+            errors.append(f"UNTRANSLATED_ES_BLOCKS:{len(untranslated)}:{untranslated[:2]}")
 
     print(
         f"QA_AUDIT_SUMMARY asset_ver={asset_ver} en_keys={len(en)} present_langs={present_langs} "

@@ -112,7 +112,7 @@
         <a href="/cy/" class="active" aria-current="page">Photo KB Resizer</a>
         <a href="/increase-photo-size-in-kb/">Cynyddu KB</a>
         <a href="/passport-photo-signature-kb/">Pasffort a Llofnod</a>
-        <a href="#kb-guide">Canllaw</a>
+        <a href="#kb-guide">Sut Mae&#x27;n Gweithi</a>
         <a href="/contact/">Cysylltu</a>
       </nav>
       <div class="header-controls">
@@ -197,10 +197,10 @@
                   <div class="control-block">
                     <label class="control-label" for="dpi-select">DPI argraffu</label>
                     <select id="dpi-select" class="studio-select">
-                      <option value="72">72 DPI (Screen)</option>
+                      <option value="72">72 DPI (Sgrin)</option>
                       <option value="96">96 DPI (Windows)</option>
-                      <option value="150">150 DPI (Standard Print)</option>
-                      <option value="300" selected>300 DPI (Passport / Photo Lab)</option>
+                      <option value="150">150 DPI (Argraff Safonol)</option>
+                      <option value="300" selected>300 DPI (Pasbort / Labordy Ffotograff)</option>
                     </select>
                   </div>
                 </div>
@@ -219,10 +219,10 @@
                     <label class="control-label" for="output-max-width">Ceiling Lled Uchaf</label>
                     <select id="output-max-width" class="studio-select">
                       <option value="0" selected>Lled Sylfaenol</option>
-                      <option value="1920">1920 px (Full HD)</option>
-                      <option value="1200">1200 px (Blog / Portal)</option>
+                      <option value="1920">1920 px (Llawn HD)</option>
+                      <option value="1200">1200 px (Blog / Porthladd)</option>
                       <option value="1080">1080 px (Instagram)</option>
-                      <option value="800">800 px (Web Light)</option>
+                      <option value="800">800 px (Gwe Leiol)</option>
                     </select>
                   </div>
                 </div>
@@ -230,11 +230,11 @@
                 <div class="controls-2col">
                   <div class="control-block">
                     <label class="control-label" for="dim-width">Lled</label>
-                    <input id="dim-width" class="studio-input" type="number" min="1" step="any" value="" placeholder="Auto">
+                    <input id="dim-width" class="studio-input" type="number" min="1" step="any" value="" placeholder="Awto">
                   </div>
                   <div class="control-block">
                     <label class="control-label" for="dim-height">Uchder</label>
-                    <input id="dim-height" class="studio-input" type="number" min="1" step="any" value="" placeholder="Auto">
+                    <input id="dim-height" class="studio-input" type="number" min="1" step="any" value="" placeholder="Awto">
                   </div>
                 </div>
 
@@ -381,7 +381,7 @@
     </section>
 
     <nav class="toc-card" aria-label="Table of contents">
-      <h2 class="toc-title">Canllaw Sgipio Cyflym</h2>
+      <h2 class="toc-title">Amgau a Chwriwyd</h2>
       <ul class="toc-list">
         <li><a href="#sec-compression">1. Lleihau Maint Ffotograff yn KB heb Colli Ansawdd (Chwilio Binari vs. Lleihau)</a></li>
         <li><a href="#sec-mb-to-kb">2. Trosi MB i KB a chyflwyno targedau 20 KB, 50 KB, 100 KB, a 200 KB yn union</a></li>
@@ -395,126 +395,126 @@
     </nav>
 
     <article id="kb-guide" class="editorial-article">
-      <h2>Canllaw Llawn Newid Maint Ffotograff KB: Leiant Union, Unedau, Ffôn Symudol a Safbwyliadau Arholiad</h2>
-      <p>Rhesi gwisgiwch efile ar gyfer cydweithio o gymhleth kilobyte, na chreu cwpan neu sgiliau ffrwythol. A oes angen i chi gwisgiwch ffigur 20 KB ar gyfer ffurflen exam, neu compresi 50 KB neu 100 KB JPG heb ei leihau llais, newid MB i KB ar Windows neu ffôn, neu ffotograff pas 3.5 x 4.5 cm ar 300 DPI, Mae PhotoKB yn gallu gwisgo yn eich ffôn. Every workflow here is designed to keep faces sharp, documents readable, and exact byte counts verified in real time inside your browser with zero sign up and no app install.</p>
+      <h2>Sut i Fedrwch Addasu Llun yn Rhyngweithiol am Ddim yn KB (20 KB, 50 KB, 100 KB a Manylion Pasbort)</h2>
+      <p>Rhesi gwisgiwch efile ar gyfer cydweithio o gymhleth kilobyte, na chreu cwpan neu sgiliau ffrwythol. A oes angen i chi gwisgiwch ffigur 20 KB ar gyfer ffurflen exam, neu compresi 50 KB neu 100 KB JPG heb ei leihau llais, newid MB i KB ar Windows neu ffôn, neu ffotograff pas 3.5 x 4.5 cm ar 300 DPI, Mae PhotoKB yn gallu gwisgo yn eich ffôn. Mae pob flwodeg yma wedi&#x27;i greu i gadw wynebau&#x27;n sgrech, dogfennau&#x27;n deunydd, a chyfrifau byt exact yn eu galluogi yn amser real o fewn eich porthwr gyda chofrestru sifero ac dim osod app.</p>
 
       <h2 id="sec-compression">1. Lleihau Maint Ffotograff yn KB heb Colli Ansawdd (Chwilio Binari vs. Lleihau)</h2>
-      <p>Most free photo KB resize websites use naive one-shot compression. When you ask for a <strong>20 kb photo resize</strong>, legacy tools hardcode quality to 0.25 and silently shrink a 400 x 300 portrait down to 114 x 85 pixels, producing a blurry 6.8 KB file that wastes 65% of your allowed clarity budget. PhotoKB fixes both problems with an 11-step binary search across JPEG and WebP quality levels (`0.96` down to `0.08`) at your exact requested pixels first.</p>
-      <p>If a 413 x 531 passport image fits cleanly under 20 KB at quality `0.68`, our image size reducer in KB picks `0.68` (`~18.4 KB`), keeping skin texture, glasses, and dates crisp. Only when quality `0.08` still exceeds your cap (and Smart Scale is enabled) does PhotoKB gently scale dimensions down proportionally using square-root byte math until the output lands just inside your byte limit.</p>
+      <p>Mae&#x27;r ffeiliau ffotograffau rhydd mwyaf yn defnyddio compressiwn un-sgot naif. Pan wneich o gofyn am ail-ysgwennu ffotograff 20 KB, mae arfau henol yn lleihau ansawdd i 0.25 ac yn llifo portred 400 x 300 pwl i 114 x 85 pwl, yn cynhyrchu ffeil 6.8 KB blurry sy&#x27;n gwastad 65% o&#x27;ch cyllideb egwedd. Mae PhotoKB yn datrys y dau broblem hyn gyda chwilio binryws 11 cam ar lefelau ansawdd JPEG a WebP (0.96 i lawr at 0.08) ar eich picsiau gofynnol gyntaf.</p>
+      <p>Os yw delwedd pasbort 413 x 531 yn cael ei roi o dan 20 KB yn glir ar ansawdd 0.68, dydyn ein lleihauwr maint delwedd yn KB yn dewis 0.68 (~18.4 KB), yn cadw teiniad pellmell, gwallt, a dyddiadau yn sgrech. Dim ond pan fydd ansawdd 0.08 yn hwyrach na&#x27;ch cyfyngiad (a Smart Scale yn ei alluogi) y mae PhotoKB yn lleihau maintiau yn gyfanraddol yn ôl ffurf sgwaren-math bites o hyd i&#x27;r all-faen lle mae&#x27;r all-faen o fewn eich cyfyngiad byt.</p>
 
       <div class="table-wrap">
         <table>
           <thead>
             <tr>
-              <th>Capability / Metric</th>
-              <th>PhotoKB (Local Binary Search)</th>
+              <th>Gallu / Mesur</th>
+              <th>PhotoKB (Chwilio Binorial Lleol)</th>
               <th>Pi7 / SimpleImageResizer / 11zon</th>
-              <th>Generic Suites (iLoveIMG / ReduceImages)</th>
+              <th>Setiau Rheolaidd (iLoveIMG / ReduceImages)</th>
             </tr>
           </thead>
           <tbody>
-            <tr><td><strong>Exact 20 KB Accuracy</strong></td><td>~18 to 19.8 KB (highest quality fit)</td><td>Often undershoots to 6.8 to 12.8 KB (blurry)</td><td>No direct target KB selector</td></tr>
-            <tr><td><strong>Silent Dimension Shrink</strong></td><td>Never unless Smart Scale fallback is required</td><td>Silent 400x300 to 114x85 shrink</td><td>Manual pixel box only, no byte cap</td></tr>
-            <tr><td><strong>Min to Max KB Range</strong></td><td>Built-in (10 to 20 KB, 20 to 50 KB + padding)</td><td>Missing minimum KB enforcement</td><td>Missing</td></tr>
-            <tr><td><strong>Server Upload &amp; Privacy</strong></td><td>0% upload (100% browser RAM Canvas)</td><td>Remote server upload + heavy ad overlays</td><td>Cloud queue + login walls for batch</td></tr>
-            <tr><td><strong>Batch ZIP &amp; PDF Export</strong></td><td>Up to 20 images in 1 pure-JS ZIP or PDF 1.4</td><td>Single-file only or CORS/hang errors on PNG</td><td>Paid tier for batch or PDF limits</td></tr>
+            <tr><td><strong>Nodwedd 20 KB Exact</strong></td><td>~18 i 19.8 KB (uchelder gorau sy&#x27;n cyfwerthu)</td><td>Yn aml yn llifio i 6.8 i 12.8 KB (blwth)</td><td>Nid arfer selector o KB arweinydd</td></tr>
+            <tr><td><strong>Shrink Dimension Silen</strong></td><td>Nid o fod yn unol, os oes angen Fallback Smart Scale</td><td>Shrink Silen 400x300 i 114x85</td><td>Bocs pixelexgwyddor unig, heb cap o byted</td></tr>
+            <tr><td><strong>Rhanbwysau Min i Max KB</strong></td><td>Yn unig (10 i 20 KB, 20 i 50 KB gyda padding)</td><td>Anrhydedd minimum KB sy&#x27;n cael ei leihau</td><td>Nid ar gael</td></tr>
+            <tr><td><strong>Uplod i Server a Privasi</strong></td><td>0% uplod (100% Canvas RAM browser)</td><td>Uplod i server rydychol + overlau adau mawr</td><td>Queued cloud + waliau loggenn i bach</td></tr>
+            <tr><td><strong>Export ZIP a PDF BATCH</strong></td><td>Yn ogystal 20 gambar mewn ZIP PDF 1.4 pure-JS unig</td><td>Unig fail neu errors CORS/hang ar PNG</td><td>Tier paid ar baatch neu limit PDF</td></tr>
           </tbody>
         </table>
       </div>
 
       <h2 id="sec-mb-to-kb">2. Trosi MB i KB a chyflwyno targedau 20 KB, 50 KB, 100 KB, a 200 KB yn union</h2>
-      <p>Modern smartphone cameras shoot 12 MP to 48 MP photos weighing 3 MB to 8 MB (`3,072 KB` to `8,192 KB`), while scholarship forms, job portals, and visa applications routinely enforce strict limits such as <strong>20 KB</strong>, <strong>50 KB</strong>, <strong>100 KB</strong>, or <strong>200 KB</strong>. Converting MB to KB cleanly requires understanding binary kilobyte thresholds (`1 KB = 1,024 bytes`, `1 MB = 1,024 KB`) so portal validators never reject a 50.4 KB file that looked like 50 KB in Finder or Explorer.</p>
+      <p>Camau modern sgôr ffôn camau 12 MP i 48 MP photos 3 MB i 8 MB (3,072 KB i 8,192 KB), fel y bynnag o gwmpas, ffurflenni arweiniol, portifolau gwaith a chynlluniau visawt yn gallu gwneud leoedd sy&#x27;n pherthol yn awyrgyl fel 20 KB, 50 KB, 100 KB neu 200 KB. I gwneud newid o MB i KB yn llawn cyfansawl, mae angen deall threshholdiau kilobyte binoli (1 KB = 1,024 bytes, 1 MB = 1,024 KB) fel y bynnag i ddangosyddion y portall yn anghofio ffwlio 50.4 KB a ddeimhweithiau&#x27;n clywed 50 KB yn Finder neu Explorer.</p>
 
       <div class="table-wrap">
         <table>
           <thead>
             <tr>
-              <th>Target Size Preset</th>
-              <th>Exact Byte Limit (1024 Basis)</th>
-              <th>Typical Pixel Sweet Spot</th>
-              <th>Common Real-World Use Case</th>
+              <th>Preset Dulliau Dull</th>
+              <th>Cyfrif Byte Unigol (Basis 1024)</th>
+              <th>Swet Spot Pixel Tyypol</th>
+              <th>Defnydd Cyffredin Yn Y Gweithle</th>
             </tr>
           </thead>
           <tbody>
-            <tr><td><strong>10 KB to 20 KB</strong></td><td>10,240 to 20,480 bytes</td><td>140 x 60 px to 300 x 150 px (Sign) or 250 x 320 px</td><td>Exam signatures, thumb impressions, tight bank KYC icons</td></tr>
-            <tr><td><strong>20 KB to 50 KB</strong></td><td>20,480 to 51,200 bytes</td><td>3.5 x 4.5 cm (413 x 531 px) @ 300 DPI</td><td>SSC, UPSC, India Post GDS, university admit card passport photos</td></tr>
-            <tr><td><strong>100 KB Target</strong></td><td>102,400 bytes max</td><td>600 x 600 px to 1080 px wide JPG</td><td>PAN card documents, scholarship PDFs, government portal attachments</td></tr>
-            <tr><td><strong>200 KB to 500 KB</strong></td><td>204,800 to 512,000 bytes</td><td>1200 to 1920 px Full HD JPG / WebP</td><td>Resume portraits, property listings, fast WordPress blog images</td></tr>
+            <tr><td><strong>10 KB i 20 KB</strong></td><td>10,240 i 20,480 o bytedd</td><td>140 x 60 px i 300 x 150 px (Arwydd) neu 250 x 320 px</td><td>Arwyddiadau arholiadau, marciau boeth, eiconau KYC banc tebyg</td></tr>
+            <tr><td><strong>20 KB i 50 KB</strong></td><td>20,480 i 51,200 o bytedd</td><td>3.5 x 4.5 cm (413 x 531 px) @ 300 DPI</td><td>Lluniau pasffort ar gyfer SSC, UPSC, India Post GDS, a chadwyni mynediad prifysgol</td></tr>
+            <tr><td><strong>Targed 100 KB</strong></td><td>102,400 bytedd yn y mwyaf</td><td>600 x 600 px i 1080 px oedd JPG</td><td>Dogfennau cerdyn PAN, PDFau scolarship, a atodiadau porthlwyfod y llywodraeth</td></tr>
+            <tr><td><strong>200 KB i 500 KB</strong></td><td>204,800 i 512,000 o bytedd</td><td>1200 i 1920 px JPG neu WebP Full HD</td><td>Portreli CV, rhestri eiddo, a delweddau blog WordPress yn gyflym</td></tr>
           </tbody>
         </table>
       </div>
 
       <div class="eave-grid">
         <div class="eave-box">
-          <h3>Compress JPG Without Losing Quality</h3>
-          <p>JPG uses discrete cosine transform (DCT) blocks tuned for natural photography. Keeping pixel dimensions intact while lowering JPEG quality from `0.95` to `0.78` often reduces a 2.4 MB photo down to ~180 KB with virtually zero visible banding to human eyes.</p>
+          <h3>Compresso JPG heb colli ansawdd</h3>
+          <p>JPG yn defnyddio transform cosine discret (DCT) blokeau a drefnu ar gyfer ffotograffi naturiol. I ddiweddaru dimenionau pixela i&#x27;w cael eu maint fel o gwmpas, yn lloweri calitatea JPEG o 0.95 i 0.78 yn bosibl gwisgo 2.4 MB photo i lawr i ~180 KB gyda banding visibl sy&#x27;n cael ei weld ag ymarfer o glefnau i llygad y dyn.</p>
         </div>
         <div class="eave-box">
-          <h3>When WebP Beats JPG</h3>
-          <p>Publishing blog heroes, e-commerce thumbnails, or portfolio galleries? Switching output format to <strong>WebP</strong> typically achieves 25% to 35% smaller KB sizes than JPG at matching visual sharpness while preserving alpha transparency.</p>
+          <h3>Pryd mae WebP yn rhagorol nag JPG</h3>
+          <p>Rydych chi’n cyhoeddi arwyr blog, thwmbneiliaethau masnach eleni, neu gerddi porffori? Trosi ffurfydd allbwn i WebP yn arferol yn cyflwyno maint KB 25% i 35% llai nag JPG ar y brwnder gweler unigryw, yn cadw trawsparenctrwydd alpha.</p>
         </div>
       </div>
 
       <h2 id="sec-units-dpi">3. Ail-ystyried delwedd mewn picselau, cm, mm, a chwytiau ar 300 DPI (gyda mathemateg gweithredol)</h2>
-      <p>Official instructions rarely ask for pixels directly. Instead, passport offices and exam boards specify physical print units in centimeters (`cm`), millimeters (`mm`), or inches (`in`) paired with a Dots Per Inch (`DPI`) density such as `300 DPI`. Inside Step 3 More Options, switching `#dim-unit` between `px`, `cm`, `mm`, and `in` recalculates exact integer pixels automatically using `1 inch = 2.54 cm = 25.4 mm`.</p>
+      <p>Mae cyfarwyddiadau swyddogol yn arferol yn gofyn am bicselau yn union. Yn ei lle, rhanbarthau pasffort a bwrddau arholi yn nodi unedau print ffisegol yn centimetre (cm), milimetre (mm), neu yn angau (in) gyda densedd Dotiau Bob Angau (DPI) fel 300 DPI. Ynddi Step 3 More Options, newid y rhestr ddisgyn o unedau rhwng px, cm, mm, a in yn ailddatgan picselau cywir yn awtomatig gan ddefnyddio 1 angau = 2.54 cm = 25.4 mm yn union.</p>
 
       <div class="formula-box">
-        <strong>Worked Unit-to-Pixel &amp; KB Math (Passport Size Photo 3.5 x 4.5 cm @ 300 DPI):</strong><br>
-        Formula: <code>Pixels = round((Centimeters / 2.54) * DPI)</code><br>
-        Width: <code>round((3.5 / 2.54) * 300) = round(413.38) = 413 px</code><br>
-        Height: <code>round((4.5 / 2.54) * 300) = round(531.49) = 531 px</code><br>
-        US Visa / OCI (2 x 2 in @ 300 DPI): <code>2 * 300 = 600 x 600 px</code><br>
-        Uncompressed RGB Bitmap = <code>413 * 531 * 3 bytes = 657,909 bytes (~642 KB)</code><br>
-        Binary-Search JPEG @ q=0.72 (~14:1 compression) = <code>~45 KB</code> (fits squarely inside a 20 to 50 KB portal window).
+        <strong>Math Uned-i-Picsel a KB Etifiedig (Llun Pasffort 3.5 x 4.5 cm @ 300 DPI):</strong><br>
+        <code>Fformiwla: Pelltyd = rhwng((Centimetr / 2.54) * DPI)</code><br>
+        <code>Chwith: rhwng((3.5 / 2.54) * 300) = 413 px</code><br>
+        <code>Haut: rhwng((4.5 / 2.54) * 300) = 531 px</code><br>
+        <code>Trefodaeth America / OCI (2 x 2 in @ 300 DPI): 2 * 300 = 600 x 600 px</code><br>
+        <code>Bitmap RGB Uncompressed = 413 * 531 * 3 bytes = 657,909 bytes (~642 KB)</code><br>
+        <code>JPEG Binary-Search @ q=0.72 (~14:1 compression) = ~45 KB (cynnes ar draws y portal 20 to 50 KB).</code>
       </div>
 
       <h2 id="sec-passport-sign">4. Llun pasbort 3.5 x 4.5 cm, maint llofnod yn KB a llun cefndir gwyn</h2>
-      <p>Rejected exam applications almost always fail on three details: wrong aspect ratio, shadows across white paper backgrounds, or falling just outside a strict Min-Max KB range (for example, an image compressed down to 14 KB when the portal demands 20 KB to 50 KB). Use our dedicated <a href="/passport-photo-signature-kb/">Passport Photo &amp; Signature KB Resizer</a> to lock dimensions, whiten gray studio or notebook backgrounds to pure `#ffffff`, and enforce both Minimum KB and Maximum KB in one click.</p>
+      <p>Cydweithio ar ychydig ffiniau yn unig yn cael ei reoli trwy ddulliau tri: rhanbwysig ar y cyfeiriad cydraddoldeb, llwyau ar y pennau gwyn o papur, neu cael ei leihau yn unig o gwmpas rhestr Min-Max KB (gan gynnwys gambar a&#x27;i reoli i 14 KB pan y portâl yn anghofio 20 KB i 50 KB). Agor ein ddeddfwg arbennig: <a href="/passport-photo-signature-kb/">Ffotograff Pasffordd a Llofnod KB</a> i leihau dimennau, gwyrddio gwyliau stadiwm neu notebook o gwmpas #ffffff, a elwir both Minimum KB a Maximum KB yn un clic.</p>
 
       <div class="table-wrap">
         <table>
           <thead>
             <tr>
-              <th>Portal / Document Type</th>
-              <th>Physical / Pixel Dimensions</th>
+              <th>Portal / Docyn Tyst</th>
+              <th>Dimennau / Pelltyd Pell</th>
               <th>DPI / Aspect</th>
-              <th>Required KB Range</th>
+              <th>Rhanbwysau KB Needed</th>
             </tr>
           </thead>
           <tbody>
-            <tr><td><strong>Passport Size Photo (IN / EU)</strong></td><td>3.5 x 4.5 cm (413 x 531 px)</td><td>300 DPI (7:9)</td><td>20 KB to 50 KB JPG</td></tr>
-            <tr><td><strong>US Visa / OCI Square Photo</strong></td><td>2 x 2 in (600 x 600 px)</td><td>300 DPI (1:1)</td><td>50 KB to 240 KB JPG</td></tr>
-            <tr><td><strong>Exam Signature (Standard)</strong></td><td>140 x 60 px (or 3.5 x 1.5 cm)</td><td>Landscape</td><td>10 KB to 20 KB JPG</td></tr>
-            <tr><td><strong>SSC / UPSC / GDS / RTPS Photo</strong></td><td>3.5 x 4.5 cm (or 200 x 230 px)</td><td>300 DPI</td><td>20 KB to 50 KB JPG</td></tr>
-            <tr><td><strong>NSDL / UTIITSL PAN Card</strong></td><td>2.5 x 3.5 cm (213 x 213 px PAN)</td><td>200 to 300 DPI</td><td>Under 50 KB JPG</td></tr>
+            <tr><td><strong>Pellennau Passport (IN / EU)</strong></td><td>3.5 x 4.5 cm (413 x 531 px)</td><td>300 DPI (7:9)</td><td>20 KB to 50 KB JPG</td></tr>
+            <tr><td><strong>Pellennau US Visa / OCI Sq.</strong></td><td>2 x 2 in (600 x 600 px)</td><td>300 DPI (1:1)</td><td>50 KB to 240 KB JPG</td></tr>
+            <tr><td><strong>Siglenniad Examin (Sefydlog)</strong></td><td>140 x 60 px (neu 3.5 x 1.5 cm)</td><td>Tirweddol</td><td>10 KB i 20 KB JPG</td></tr>
+            <tr><td><strong>Lun Foto SSC / UPSC / GDS / RTPS</strong></td><td>3.5 x 4.5 cm (neu 200 x 230 px)</td><td>300 DPI</td><td>20 KB i 50 KB JPG</td></tr>
+            <tr><td><strong>Lun Foto Cerdyn PAN NSDL / UTIITSL</strong></td><td>2.5 x 3.5 cm (213 x 213 px PAN)</td><td>200 i 300 DPI</td><td>O dan 50 KB JPG</td></tr>
           </tbody>
         </table>
       </div>
 
       <h2 id="sec-increase-pdf">5. Codi maint delwedd yn KB a ail-ystyried delwedd yn PDF lleol</h2>
-      <p>Two common portal edge cases trip up standard compressors: undersized photos that fail a minimum KB check, and portals that require a single-page PDF under 100 KB or 200 KB.</p>
+      <p>Dau o egwyddorion o&#x27;r porthau yn trosi compressorau arferol: lluniau sy&#x27;n is-lleihau a methant tystiolaeth o safa KB leiaf, a phorthau sy&#x27;n gofyn am FPDF un dudalen dan 100 KB neu 200 KB.</p>
       <ul>
-        <li><strong>Increase Image Size in KB Cleanly:</strong> When a sharp 12 KB scan gets rejected for being under 20 KB or 50 KB, open <a href="/increase-photo-size-in-kb/">Increase Image Size in KB</a> (or fill Optional Min KB on this page). PhotoKB raises quality to `1.0`, optionally applies crisp proportional upscaling, or injects a valid JPEG COM (`0xFF 0xFE`) or PNG `tEXt` chunk so the file opens everywhere at your exact minimum KB without pixelating faces.</li>
-        <li><strong>Resize Image in PDF Without Server Uploads:</strong> Select <strong>PDF</strong> in the output format pills under the preview card. PhotoKB first runs its binary-search JPEG encoder to hit your target KB and embeds the resulting image inside a zero-dependency PDF 1.4 `/DCTDecode` container locally in RAM.</li>
+        <li><strong>Codi Maint y Llun yn KB yn Glân:</strong> Pan gollir scan 12 KB yn unig am ei fod yn isol 20 KB neu 50 KB, llenwch Opsiynol Min KB ar y dudalen hon neu agor ein Tystiolaeth Increase KB. PhotoKB yn uchelbwys y calidad i 1.0, yn gallu codi upscaling cydraddoldeb yn ddiweddarach neu yn cynnig chunk JPEG COM (0xFF 0xFE) neu tEXt PNG i fod y ffeil yn agor gydag y ffin fawrch o Gymraeg ar eich minimum KB unigryw tan ddiladuriaeth pixela. (<a href="/increase-photo-size-in-kb/">Codi Maint Ffotograff yn KB</a>)</li>
+        <li><strong>Ail-osiwch Faint y Llun yn PDF heb Uwchlwytho i&#x27;r Sefydfa:</strong> Dewiswch PDF yn y piliau ffurfed allbwn o dan y câr rhagflô. Mewn cyntaf, rydw PhotoKB yn rhedeg ei enwadlydd JPEG chwilio binorol i gyflawni eich targed KB, a phwyswch y delwedd a ddaeth i ffynhonnell mewn cwmpas PDF 1.4 heb unrhyw ddarparwr ym M RAM.</li>
       </ul>
 
       <h2 id="sec-devices">6. Ail-ystyried Photo KB ar iPhone, Android, Samsung a Windows (Dim app, dim cofrestru)</h2>
-      <p>PhotoKB needs no app download, no Play Store permissions, and no account registration across phones or desktops:</p>
+      <p>Nid oes angen i PhotoKB lawrlwytho app, caniatdau Siop Chwarae, neu cofrestru cofrestru ar ffôns neu desktops:</p>
       <ul>
-        <li><strong>iPhone &amp; iPad (Safari):</strong> Tap the upload box and select <em>Photo Library</em> or <em>Choose File</em>. Safari decodes Apple HEIC photos locally into HTML5 Canvas pixels so you can convert a 4 MB iPhone shot down to 50 KB or 100 KB JPG instantly.</li>
-        <li><strong>Android &amp; Samsung Galaxy (Chrome):</strong> Select up to 20 pictures from Samsung Gallery or Google Photos, pick a preset such as 20 KB or 100 KB, and download individual JPGs or one batch ZIP straight into your Downloads folder.</li>
-        <li><strong>Windows 10 / 11 &amp; macOS:</strong> Take a screenshot with <code>Win + Shift + S</code> (Windows) or <code>Cmd + Ctrl + Shift + 4</code> (Mac), click anywhere on PhotoKB, and press <code>Ctrl + V</code> (or <code>Cmd + V</code>) to compress directly from your clipboard.</li>
+        <li><strong>iPhone a iPad (Safari):</strong> Pwyswch y blwch llwytho i fyny a dewiswch Llyfrgell Llun neu Dewiswch Fail. Mae Safari yn dadcode luniau HEIC Apple lleol i ffywsyliau Canvas HTML5 fel y gallwch ddarparu sgwrn 4 MB iPhone i 50 KB neu 100 KB JPG yn gyflym.</li>
+        <li><strong>Android a Samsung Galaxy (Chrome):</strong> Dewiswch hyd at 20 o luniau o Gallery Samsung neu Google Photos, dewiswch gorfforaeth fel 20 KB neu 100 KB, a lawrlwythwch JPGau unigol neu ZIP unigol i&#x27;r ffolder Lawrlwythiadau.</li>
+        <li><strong>Windows 10 / 11 a macOS:</strong> Llwythwch sgrin gyda Win + Shift + S (Windows) neu Cmd + Ctrl + Shift + 4 (Mac), clicwch ar unrhyw broses o PhotoKB, a phreswch Ctrl + V (neu Cmd + V) i wreiddio ar draws y clippings.</li>
       </ul>
 
       <h2 id="sec-mistakes">7. Saith cam gwall gyffredin wrth wasgaredd lluniau JPG porthau ar-lein</h2>
       <ol>
-        <li><strong>Leaving PNG selected when aiming for 20 KB or 50 KB:</strong> PNG is lossless DEFLATE compression and rarely drops under 120 KB for real camera portraits. Always switch Output Format to <strong>JPG</strong> for small KB targets.</li>
-        <li><strong>Uploading gray, shadowy phone scans of signatures:</strong> Indoor bulbs turn white notebook paper dark gray, wasting bytes and failing automated white-background checks. Toggle <strong>White Background Photo Cleaner</strong> on before downloading.</li>
-        <li><strong>Using 72 DPI measurements for 300 DPI print specs:</strong> Resizing 3.5 x 4.5 cm at 72 DPI yields only 99 x 127 pixels, which looks blocky when printed. Keep Print DPI at <strong>300 DPI</strong> for passports and exam forms.</li>
-        <li><strong>Ignoring Minimum KB rules:</strong> Portals that specify "20 KB to 50 KB" reject 16 KB files just as strictly as 55 KB files. Enter `20` in Optional Min KB and `50` in Target Max KB so PhotoKB guarantees both bounds.</li>
-        <li><strong>Distorting aspect ratios on portrait headshots:</strong> Unchecking Lock Aspect Ratio stretches faces vertically or horizontally. Keep Lock Aspect Ratio checked unless an exact rectangular signature box requires trimming first.</li>
-        <li><strong>Sending Aadhaar, passports, or bank documents to random cloud compressors:</strong> Local Canvas compression matches or beats server quality while keeping private ID bytes strictly inside your browser memory.</li>
-        <li><strong>Uploading raw 4000 x 3000 px files without checking dimensions:</strong> Keeping a 12 MP pixel grid inside 20 KB forces extreme compression artifacts. Enable Smart Scale or cap Max Width to `800 px` or `1200 px` for crisp small files.</li>
+        <li><strong>Lefi PNG a dylanwad 20 KB neu 50 KB:</strong> PNG yn cwmpas deflate lossless a rhaid gwahanol o 120 KB i portraitau camera bennaf. Mae&#x27;n bosibl i gael amlwg byr i JPG am targedau byr KB.</li>
+        <li><strong>Nodiadau sgrin gwyr o ffôn portable:</strong> Lluniau rhanbarthol mewn bil oherwydd llumiau yn gwneud y papir celfyddyd gwyrdd gwyrdd, yn gwastad bytes a gaiff ei annullu ar gyfer cerdynau gwyrdd automataidd. Togwch y Werthwyr Byrch Bywyd Photo Cleaner yn gyflym yn cyn ni lawrlwytho.</li>
+        <li><strong>Nodiadau DPI 72 ar specifeddau print 300 DPI:</strong> I roi 3.5 x 4.5 cm at 72 DPI yw 99 x 127 pixels, sy&#x27;n dilyn bloc arddangos pan print. Mae 300 DPI ar Print DPI i pasports a chynlluniau exam.</li>
+        <li><strong>I gwario Undod Min KB:</strong> Portholeau sy&#x27;n specifed 20 KB i 50 KB rhaid eu annullu 16 KB fel rhostog fel 55 KB. Mewch 20 mewn Optional Min KB a 50 mewn Target Max KB felly PhotoKB yn allu guro both bwysau.</li>
+        <li><strong>Nodiadau ratio ar portraitau llygaid:</strong> Dangos un o gwmpas Ratio o gwmpas yn stwfio llygaid ar draws neu ar draws. Mae&#x27;n bosibl i ddiweddaru Lock Aspect Ratio ar draws esgidiau sigilwch bennaf ar draws esgidiau rwmbrectangular sy&#x27;n angen tynnau cyn tynnau.</li>
+        <li><strong>Sianeddu Aadhaar, pasports neu llythrennau banc i cloud compressori rhannol:</strong> Compression Canvas lleol yn cydnabod neu&#x27;n fwy da i server yn calidad sy&#x27;n cynnig atgynhyrchiol o dan ID bytes priodol yn eich memory browser.</li>
+        <li><strong>Nodiadau ffeilau 4000 x 3000 px ar draws dimio dimiau:</strong> Cefnogi gride pixel 12 MP yn 20 KB yn anghofio cominau comin. Togwch Smart Scale neu cap Max Width i 800 px neu 1200 px am ffeiliau byr cris.</li>
       </ol>
     </article>
 

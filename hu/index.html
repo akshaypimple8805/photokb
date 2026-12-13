@@ -112,7 +112,7 @@
         <a href="/hu/" class="active" aria-current="page">Photo KB Megnyújtó</a>
         <a href="/increase-photo-size-in-kb/">KB növelés</a>
         <a href="/passport-photo-signature-kb/">Utazvány &amp; Aláírás</a>
-        <a href="#kb-guide">Útmutató</a>
+        <a href="#kb-guide">Hogyan működik</a>
         <a href="/contact/">Kapcsolat</a>
       </nav>
       <div class="header-controls">
@@ -197,10 +197,10 @@
                   <div class="control-block">
                     <label class="control-label" for="dpi-select">Nyomtatási DPI</label>
                     <select id="dpi-select" class="studio-select">
-                      <option value="72">72 DPI (Screen)</option>
+                      <option value="72">72 DPI (Képernyő)</option>
                       <option value="96">96 DPI (Windows)</option>
-                      <option value="150">150 DPI (Standard Print)</option>
-                      <option value="300" selected>300 DPI (Passport / Photo Lab)</option>
+                      <option value="150">150 DPI (Standard nyomtatás)</option>
+                      <option value="300" selected>300 DPI (Útvonal / Fotó labor)</option>
                     </select>
                   </div>
                 </div>
@@ -220,7 +220,7 @@
                     <select id="output-max-width" class="studio-select">
                       <option value="0" selected>Alapértelmezett szélesség</option>
                       <option value="1920">1920 px (Full HD)</option>
-                      <option value="1200">1200 px (Blog / Portal)</option>
+                      <option value="1200">1200 px (Blog / Portál)</option>
                       <option value="1080">1080 px (Instagram)</option>
                       <option value="800">800 px (Web Light)</option>
                     </select>
@@ -230,11 +230,11 @@
                 <div class="controls-2col">
                   <div class="control-block">
                     <label class="control-label" for="dim-width">Szélesség</label>
-                    <input id="dim-width" class="studio-input" type="number" min="1" step="any" value="" placeholder="Auto">
+                    <input id="dim-width" class="studio-input" type="number" min="1" step="any" value="" placeholder="Automatikus">
                   </div>
                   <div class="control-block">
                     <label class="control-label" for="dim-height">Magasság</label>
-                    <input id="dim-height" class="studio-input" type="number" min="1" step="any" value="" placeholder="Auto">
+                    <input id="dim-height" class="studio-input" type="number" min="1" step="any" value="" placeholder="Automatikus">
                   </div>
                 </div>
 
@@ -381,7 +381,7 @@
     </section>
 
     <nav class="toc-card" aria-label="Table of contents">
-      <h2 class="toc-title">Gyors Ugrás Útmutató</h2>
+      <h2 class="toc-title">Fedezett témák</h2>
       <ul class="toc-list">
         <li><a href="#sec-compression">1. Kép Méretének Csökkentése KB-ban Minőségvesztés nélkül (Bináris Keresés vs. Alacsonybecsülés)</a></li>
         <li><a href="#sec-mb-to-kb">2. MB átváltása KB-ba és pontos 20 KB, 50 KB, 100 KB és 200 KB célértékek elérése</a></li>
@@ -395,81 +395,81 @@
     </nav>
 
     <article id="kb-guide" class="editorial-article">
-      <h2>Teljes Photo KB Mértékegyszerkesztő útmutató: Pontos Tömörítés, Mértékegységek, Mobil és Vizsgakönyvi Specifikációk</h2>
-      <p>A képek megadott kilobájt méretre való átméretezése soha nem szabad, hogy elboríthasson arcokat vagy privát beolvasott dokumentumokat feltöltsen ismeretlen szerverre. Akár 20 KB-os fotó átméretezése szükséges egy vizsgakiállításhoz, akár 50 KB vagy 100 KB JPG tömörítés minőségvesztés nélkül, MB-ból KB-ba konvertálás Windowson vagy telefonon, vagy 3,5 x 4,5 cm-es, 300 DPI-s újszülői fotó, a PhotoKB teljesen a böngésződben fut. Every workflow here is designed to keep faces sharp, documents readable, and exact byte counts verified in real time inside your browser with zero sign up and no app install.</p>
+      <h2>Képméret átmétezése KB-ban online ingyen (20 KB, 50 KB, 100 KB és útvonal-specifikációk)</h2>
+      <p>A képek megadott kilobájt méretre való átméretezése soha nem szabad, hogy elboríthasson arcokat vagy privát beolvasott dokumentumokat feltöltsen ismeretlen szerverre. Akár 20 KB-os fotó átméretezése szükséges egy vizsgakiállításhoz, akár 50 KB vagy 100 KB JPG tömörítés minőségvesztés nélkül, MB-ból KB-ba konvertálás Windowson vagy telefonon, vagy 3,5 x 4,5 cm-es, 300 DPI-s újszülői fotó, a PhotoKB teljesen a böngésződben fut. Minden munkafolyamat itt úgy lett tervezve, hogy az arcok éles maradjanak, a dokumentumok olvashatók legyenek, és a pontos bájtszámok valós időben ellenőrizhetőek legyenek a böngésződön belül, anélkül, hogy regisztrálnod kellene vagy telepítenél alkalmazást.</p>
 
       <h2 id="sec-compression">1. Kép Méretének Csökkentése KB-ban Minőségvesztés nélkül (Bináris Keresés vs. Alacsonybecsülés)</h2>
-      <p>Most free photo KB resize websites use naive one-shot compression. When you ask for a <strong>20 kb photo resize</strong>, legacy tools hardcode quality to 0.25 and silently shrink a 400 x 300 portrait down to 114 x 85 pixels, producing a blurry 6.8 KB file that wastes 65% of your allowed clarity budget. PhotoKB fixes both problems with an 11-step binary search across JPEG and WebP quality levels (`0.96` down to `0.08`) at your exact requested pixels first.</p>
-      <p>If a 413 x 531 passport image fits cleanly under 20 KB at quality `0.68`, our image size reducer in KB picks `0.68` (`~18.4 KB`), keeping skin texture, glasses, and dates crisp. Only when quality `0.08` still exceeds your cap (and Smart Scale is enabled) does PhotoKB gently scale dimensions down proportionally using square-root byte math until the output lands just inside your byte limit.</p>
+      <p>A legtöbb ingyenes fotó KB méretcsökkentő oldal egyszerre megpróbálja tömörni. Ha 20 KB fotó méretet kér, a régi eszközök a minőséget 0.25-re zárolják, és egy 400 x 300 portré képet csendben 114 x 85 pixelre csökkentek, szürkénkező 6.8 KB fájlt produkálnak, ami 65%-ot tápol a megengedett világosság tápfogyasztójából. A PhotoKB mindkét problémát megoldja 11 lépéses bináris kereséssel JPEG és WebP minőségi szintjein (0.96-ról 0.08-ig), elsődlegesen a megadott pixelekhez.</p>
+      <p>Ha egy 413 x 531 utlevélkép rendesen alatta 20 KB, a PhotoKB KB-méretcsökkentő 0.68 minőséget választja (~18.4 KB), megőrizve a bőrtextúrát, a szemüveg és a dátumokat tisztaak. Csak akkor, ha a minőség 0.08 még is meghaladja a kapcsot (és be van kapcsolva a Smart Scale), hogy a PhotoKB arányosabban csökkentse a dimenziókat négyzetgyökű byte matematikával, amíg a kimenet nem kerül be a byte határértékbe.</p>
 
       <div class="table-wrap">
         <table>
           <thead>
             <tr>
-              <th>Capability / Metric</th>
-              <th>PhotoKB (Local Binary Search)</th>
+              <th>Képesség / Mutató</th>
+              <th>PhotoKB (Helyi bináris keresés)</th>
               <th>Pi7 / SimpleImageResizer / 11zon</th>
-              <th>Generic Suites (iLoveIMG / ReduceImages)</th>
+              <th>Általános csomagok (iLoveIMG / ReduceImages)</th>
             </tr>
           </thead>
           <tbody>
-            <tr><td><strong>Exact 20 KB Accuracy</strong></td><td>~18 to 19.8 KB (highest quality fit)</td><td>Often undershoots to 6.8 to 12.8 KB (blurry)</td><td>No direct target KB selector</td></tr>
-            <tr><td><strong>Silent Dimension Shrink</strong></td><td>Never unless Smart Scale fallback is required</td><td>Silent 400x300 to 114x85 shrink</td><td>Manual pixel box only, no byte cap</td></tr>
-            <tr><td><strong>Min to Max KB Range</strong></td><td>Built-in (10 to 20 KB, 20 to 50 KB + padding)</td><td>Missing minimum KB enforcement</td><td>Missing</td></tr>
-            <tr><td><strong>Server Upload &amp; Privacy</strong></td><td>0% upload (100% browser RAM Canvas)</td><td>Remote server upload + heavy ad overlays</td><td>Cloud queue + login walls for batch</td></tr>
-            <tr><td><strong>Batch ZIP &amp; PDF Export</strong></td><td>Up to 20 images in 1 pure-JS ZIP or PDF 1.4</td><td>Single-file only or CORS/hang errors on PNG</td><td>Paid tier for batch or PDF limits</td></tr>
+            <tr><td><strong>Pontos 20 KB pontosság</strong></td><td>~18 és 19,8 KB között (legjobb minőségű illeszkedés)</td><td>Gyakran alulcsúszik 6,8 és 12,8 KB között (borzas)</td><td>Nincs közvetlen cél KB választó</td></tr>
+            <tr><td><strong>Csendes dimenziócsökkenés</strong></td><td>Soha, kivéve ha a Smart Scale visszafesés szükséges</td><td>Csendes 400x300-ról 114x85-re történő csökkenés</td><td>Csak kézi pixel mező, nincs bájt limit</td></tr>
+            <tr><td><strong>Minimális és maximális KB tartomány</strong></td><td>Beépített (10–20 KB, 20–50 KB + kitöltés)</td><td>Hiányzó minimális KB érvényesítés</td><td>Nem elérhető</td></tr>
+            <tr><td><strong>Szerver feltöltés és adatvédelem</strong></td><td>0% feltöltés (100% böngésző RAM Canvas)</td><td>Távoli szerver feltöltés + agresszív reklám rétegek</td><td>Felhő sor + bejelentkezési falak tömeges feldolgozáshoz</td></tr>
+            <tr><td><strong>Tömeges ZIP és PDF exportálás</strong></td><td>Akár 20 kép egy tiszta-JS ZIP-be vagy PDF 1.4-be</td><td>Csak egyetlen fájl vagy CORS/függés hibák PNG-nél</td><td>Fizetős szintre tömeges vagy PDF limit</td></tr>
           </tbody>
         </table>
       </div>
 
       <h2 id="sec-mb-to-kb">2. MB átváltása KB-ba és pontos 20 KB, 50 KB, 100 KB és 200 KB célértékek elérése</h2>
-      <p>Modern smartphone cameras shoot 12 MP to 48 MP photos weighing 3 MB to 8 MB (`3,072 KB` to `8,192 KB`), while scholarship forms, job portals, and visa applications routinely enforce strict limits such as <strong>20 KB</strong>, <strong>50 KB</strong>, <strong>100 KB</strong>, or <strong>200 KB</strong>. Converting MB to KB cleanly requires understanding binary kilobyte thresholds (`1 KB = 1,024 bytes`, `1 MB = 1,024 KB`) so portal validators never reject a 50.4 KB file that looked like 50 KB in Finder or Explorer.</p>
+      <p>A modern okostelefonok kamerái 12 MP és 48 MP közötti képeket készítenek, amelyek 3 MB és 8 MB között (3 072 KB és 8 192 KB között) helyezkednek el, míg az ösztöndíjas kérelmek, állásportálok és vízumkérelmek gyakran szigorú limitet írnak elő, például 20 KB, 50 KB, 100 KB vagy 200 KB. Az MB-ból KB-ba való átalakításhoz meg kell érteni a bináris kilobajt határokat (1 KB = 1 024 bájt, 1 MB = 1 024 KB), hogy a portálok ellenőrzői soha ne utasítsák el a 50,4 KB-os fájlt, amely a Finderben vagy az Explorerben 50 KB-ként tűnik.</p>
 
       <div class="table-wrap">
         <table>
           <thead>
             <tr>
-              <th>Target Size Preset</th>
-              <th>Exact Byte Limit (1024 Basis)</th>
-              <th>Typical Pixel Sweet Spot</th>
-              <th>Common Real-World Use Case</th>
+              <th>Célméret előbeállítás</th>
+              <th>Pontos bájt limit (1024 alapú)</th>
+              <th>Tipikus pixel sweet spot</th>
+              <th>Gyakori valós használati eset</th>
             </tr>
           </thead>
           <tbody>
-            <tr><td><strong>10 KB to 20 KB</strong></td><td>10,240 to 20,480 bytes</td><td>140 x 60 px to 300 x 150 px (Sign) or 250 x 320 px</td><td>Exam signatures, thumb impressions, tight bank KYC icons</td></tr>
-            <tr><td><strong>20 KB to 50 KB</strong></td><td>20,480 to 51,200 bytes</td><td>3.5 x 4.5 cm (413 x 531 px) @ 300 DPI</td><td>SSC, UPSC, India Post GDS, university admit card passport photos</td></tr>
-            <tr><td><strong>100 KB Target</strong></td><td>102,400 bytes max</td><td>600 x 600 px to 1080 px wide JPG</td><td>PAN card documents, scholarship PDFs, government portal attachments</td></tr>
-            <tr><td><strong>200 KB to 500 KB</strong></td><td>204,800 to 512,000 bytes</td><td>1200 to 1920 px Full HD JPG / WebP</td><td>Resume portraits, property listings, fast WordPress blog images</td></tr>
+            <tr><td><strong>10 KB-tól 20 KB-ig</strong></td><td>10 240 ból 20 480 bájtig</td><td>140 x 60 px-től 300 x 150 px-ig (aláírás) vagy 250 x 320 px</td><td>Vizsgai aláírások, ujjlenyomatok, szűk banki KYC ikonok</td></tr>
+            <tr><td><strong>20 KB-tól 50 KB-ig</strong></td><td>20 480 ból 51 200 bájtig</td><td>3,5 x 4,5 cm (413 x 531 px) 300 DPI-n</td><td>SSC, UPSC, India Post GDS, egyéni bejövő kártyák és egyetemi belépői kártyák paszportfotókkal</td></tr>
+            <tr><td><strong>100 KB célérték</strong></td><td>legfeljebb 102 400 bájt</td><td>600 x 600 px-től 1080 px szélességű JPG-ig</td><td>PAN kártya dokumentumok, ösztöndíjas PDF-ek, államportál csatolmányok</td></tr>
+            <tr><td><strong>200 KB-tól 500 KB-ig</strong></td><td>204 800 ból 512 000 bájtig</td><td>1200-tól 1920 px-ig Full HD JPG / WebP</td><td>Önéletrajzi portrék, ingatlanlisták, gyors WordPress blogképek</td></tr>
           </tbody>
         </table>
       </div>
 
       <div class="eave-grid">
         <div class="eave-box">
-          <h3>Compress JPG Without Losing Quality</h3>
-          <p>JPG uses discrete cosine transform (DCT) blocks tuned for natural photography. Keeping pixel dimensions intact while lowering JPEG quality from `0.95` to `0.78` often reduces a 2.4 MB photo down to ~180 KB with virtually zero visible banding to human eyes.</p>
+          <h3>JPG tömörítése minőségvesztés nélkül</h3>
+          <p>A JPG a természetes fotóknak megfelelően hangolt diszkrét koszinusz átalakítás (DCT) blokkokat használ. A képméret megőrzése mellett a JPEG minőség csökkentése 0,95-ről 0,78-ra gyakran egy 2,4 MB-os képet körülbelül 180 KB-ra csökkenti, majdnem láthatatlan sávosággal az emberi szem számára.</p>
         </div>
         <div class="eave-box">
-          <h3>When WebP Beats JPG</h3>
-          <p>Publishing blog heroes, e-commerce thumbnails, or portfolio galleries? Switching output format to <strong>WebP</strong> typically achieves 25% to 35% smaller KB sizes than JPG at matching visual sharpness while preserving alpha transparency.</p>
+          <h3>Mikor ver WebP a JPG-et</h3>
+          <p>Blogger heroes, e-commerce miniatűrök vagy portfolio galériák? A WebP formátummá váltás általában 25%-os és 35%-os kisebb KB méretet eredményez JPG-hez képest egyaránti finom részletesség mellett, miközben megőrzi az alfa átlátszatottságot.</p>
         </div>
       </div>
 
       <h2 id="sec-units-dpi">3. Kép átméretezése pixelekben, cm-ben, mm-ben és hüvelyben 300 DPI-n (példasorral)</h2>
-      <p>Official instructions rarely ask for pixels directly. Instead, passport offices and exam boards specify physical print units in centimeters (`cm`), millimeters (`mm`), or inches (`in`) paired with a Dots Per Inch (`DPI`) density such as `300 DPI`. Inside Step 3 More Options, switching `#dim-unit` between `px`, `cm`, `mm`, and `in` recalculates exact integer pixels automatically using `1 inch = 2.54 cm = 25.4 mm`.</p>
+      <p>Az hivatalos utasítások ritkán kérnek képpontot (px) közvetlenül. Ehelyett a passzporti hivatalok és az vizsgabizottságok fizikai nyomtatati egységeket használnak centiméterben (cm), milliméterben (mm) vagy inches (in) DPI thicknesszel, például 300 DPI. A 3. lépés További beállítások között a mértékegység legördülő menüjének váltása között px, cm, mm és in váltja a pontos egész képpontot automatikusan, használva a pontos 1 inch = 2,54 cm = 25,4 mm kapcsolatot.</p>
 
       <div class="formula-box">
-        <strong>Worked Unit-to-Pixel &amp; KB Math (Passport Size Photo 3.5 x 4.5 cm @ 300 DPI):</strong><br>
-        Formula: <code>Pixels = round((Centimeters / 2.54) * DPI)</code><br>
-        Width: <code>round((3.5 / 2.54) * 300) = round(413.38) = 413 px</code><br>
-        Height: <code>round((4.5 / 2.54) * 300) = round(531.49) = 531 px</code><br>
-        US Visa / OCI (2 x 2 in @ 300 DPI): <code>2 * 300 = 600 x 600 px</code><br>
-        Uncompressed RGB Bitmap = <code>413 * 531 * 3 bytes = 657,909 bytes (~642 KB)</code><br>
-        Binary-Search JPEG @ q=0.72 (~14:1 compression) = <code>~45 KB</code> (fits squarely inside a 20 to 50 KB portal window).
+        <strong>Munkás egység- és képpont-számítás (Paszportméretű fotó 3,5 x 4,5 cm @ 300 DPI):</strong><br>
+        <code>Formula: Pixels = round((Centimeters / 2.54) * DPI)</code><br>
+        <code>Width: round((3.5 / 2.54) * 300) = 413 px</code><br>
+        <code>Height: round((4.5 / 2.54) * 300) = 531 px</code><br>
+        <code>US Viza / OCI (2 x 2 in @ 300 DPI): 2 * 300 = 600 x 600 px</code><br>
+        <code>Komprimálatlan RGB Bitmapsz = 413 * 531 * 3 bytes = 657 909 bytes (~642 KB)</code><br>
+        <code>Bináris-kereső JPEG q=0.72 (~14:1 tömörítés) = ~45 KB (beleegyes a 20-50 KB portál ablakba).</code>
       </div>
 
       <h2 id="sec-passport-sign">4. Útlevélméretű fotó 3,5 x 4,5 cm, aláírás mérete KB-ban és fehér háttérű fotó</h2>
-      <p>Rejected exam applications almost always fail on three details: wrong aspect ratio, shadows across white paper backgrounds, or falling just outside a strict Min-Max KB range (for example, an image compressed down to 14 KB when the portal demands 20 KB to 50 KB). Use our dedicated <a href="/passport-photo-signature-kb/">Passport Photo &amp; Signature KB Resizer</a> to lock dimensions, whiten gray studio or notebook backgrounds to pure `#ffffff`, and enforce both Minimum KB and Maximum KB in one click.</p>
+      <p>Elutasított vizsgaprojektumok majdnem mindig három részlet miatt buknak: hibás arány, árnyak a fehér papírháttéren, vagy egy strict Min-Max KB tartományon kívül esés (például 14 KB-ra tömörített kép, mikor a portál 20 KB és 50 KB között követeli). Nyissa meg az eszközünket: <a href="/passport-photo-signature-kb/">Utazvány- és aláírási KB</a> a dimenziók zárolása, a tisztán fehér szobak vagy jegyzetszöveg háttérek absolute #ffffff színre festése, és a Minimum KB és Maximum KB korlátok egyetlen kattintással való kikényszerítése.</p>
 
       <div class="table-wrap">
         <table>
@@ -484,37 +484,37 @@
           <tbody>
             <tr><td><strong>Passport Size Photo (IN / EU)</strong></td><td>3.5 x 4.5 cm (413 x 531 px)</td><td>300 DPI (7:9)</td><td>20 KB to 50 KB JPG</td></tr>
             <tr><td><strong>US Visa / OCI Square Photo</strong></td><td>2 x 2 in (600 x 600 px)</td><td>300 DPI (1:1)</td><td>50 KB to 240 KB JPG</td></tr>
-            <tr><td><strong>Exam Signature (Standard)</strong></td><td>140 x 60 px (or 3.5 x 1.5 cm)</td><td>Landscape</td><td>10 KB to 20 KB JPG</td></tr>
-            <tr><td><strong>SSC / UPSC / GDS / RTPS Photo</strong></td><td>3.5 x 4.5 cm (or 200 x 230 px)</td><td>300 DPI</td><td>20 KB to 50 KB JPG</td></tr>
-            <tr><td><strong>NSDL / UTIITSL PAN Card</strong></td><td>2.5 x 3.5 cm (213 x 213 px PAN)</td><td>200 to 300 DPI</td><td>Under 50 KB JPG</td></tr>
+            <tr><td><strong>Exam Signature (Standard)</strong></td><td>140 x 60 px (vagy 3.5 x 1,5 cm)</td><td>Földrajzi nézőpont</td><td>10 KB-ig 20 KB JPG</td></tr>
+            <tr><td><strong>SSC / UPSC / GDS / RTPS kép</strong></td><td>3,5 x 4,5 cm (vagy 200 x 230 px)</td><td>300 DPI</td><td>20 KB-ig 50 KB JPG</td></tr>
+            <tr><td><strong>NSDL / UTIITSL PAN-kártya</strong></td><td>2,5 x 3,5 cm (213 x 213 px PAN)</td><td>200-ig 300 DPI</td><td>50 KB alatt JPG</td></tr>
           </tbody>
         </table>
       </div>
 
       <h2 id="sec-increase-pdf">5. Kép méretének növelése KB-ban és kép átméretezése PDF-be helyileg</h2>
-      <p>Two common portal edge cases trip up standard compressors: undersized photos that fail a minimum KB check, and portals that require a single-page PDF under 100 KB or 200 KB.</p>
+      <p>Két gyakori portal eset okoz problémát a standard tömörítőknek: a túl kicsi képek, amelyek egy minimum KB-ellenőrzés miatt elvesznek, és a portálok, amelyek egyetlen oldali PDF-t kérinek 100 KB vagy 200 KB alatt.</p>
       <ul>
-        <li><strong>Increase Image Size in KB Cleanly:</strong> When a sharp 12 KB scan gets rejected for being under 20 KB or 50 KB, open <a href="/increase-photo-size-in-kb/">Increase Image Size in KB</a> (or fill Optional Min KB on this page). PhotoKB raises quality to `1.0`, optionally applies crisp proportional upscaling, or injects a valid JPEG COM (`0xFF 0xFE`) or PNG `tEXt` chunk so the file opens everywhere at your exact minimum KB without pixelating faces.</li>
-        <li><strong>Resize Image in PDF Without Server Uploads:</strong> Select <strong>PDF</strong> in the output format pills under the preview card. PhotoKB first runs its binary-search JPEG encoder to hit your target KB and embeds the resulting image inside a zero-dependency PDF 1.4 `/DCTDecode` container locally in RAM.</li>
+        <li><strong>Kép méretének növelése KB-ben tisztaen:</strong> Ha egy éles 12 KB-os skennelt kép elutasítatik, mert alacsonyabb, mint 20 KB vagy 50 KB, töltse ki az Optional Min KB mezőt ezen az oldalon, vagy nyissa meg az Increase KB eszközt. A PhotoKB minőséget 1,0-ra emeli, opcionálisan alkalmaz éles arányos felbontást, vagy beágyaz egy érvényes JPEG COM (0xFF 0xFE) vagy PNG tEXt chunkot, hogy a fájl pontosan a megadott minimális KB méretben nyitható meg mindenhol anélkül, hogy az arcok pixelelnék. (<a href="/increase-photo-size-in-kb/">Kép Méretének Növelése KB-ban</a>)</li>
+        <li><strong>PDF képméretének módosítása letöltés nélkül kiszolgálótól:</strong> Válassza ki a PDF formátumú kimeneti pillenyt a előnézet kártyán. A PhotoKB először bináris kereső JPEG-encoderrel elérheti a cél KB-t, és a kapott képet egy helyi RAM-ben lévő, függőség nélküli PDF 1.4 tárolóba ágyazza.</li>
       </ul>
 
       <h2 id="sec-devices">6. PhotoKB átméretezése iPhone-on, Androidon, Samsungon és Windowson (nincs alkalmazás, nincs regisztráció)</h2>
-      <p>PhotoKB needs no app download, no Play Store permissions, and no account registration across phones or desktops:</p>
+      <p>PhotoKB nem igényel alkalmazás letöltést, Play Store jogosultságokat vagy fiók regisztrációt sem telefonokon vagy asztali gépeken:</p>
       <ul>
-        <li><strong>iPhone &amp; iPad (Safari):</strong> Tap the upload box and select <em>Photo Library</em> or <em>Choose File</em>. Safari decodes Apple HEIC photos locally into HTML5 Canvas pixels so you can convert a 4 MB iPhone shot down to 50 KB or 100 KB JPG instantly.</li>
-        <li><strong>Android &amp; Samsung Galaxy (Chrome):</strong> Select up to 20 pictures from Samsung Gallery or Google Photos, pick a preset such as 20 KB or 100 KB, and download individual JPGs or one batch ZIP straight into your Downloads folder.</li>
-        <li><strong>Windows 10 / 11 &amp; macOS:</strong> Take a screenshot with <code>Win + Shift + S</code> (Windows) or <code>Cmd + Ctrl + Shift + 4</code> (Mac), click anywhere on PhotoKB, and press <code>Ctrl + V</code> (or <code>Cmd + V</code>) to compress directly from your clipboard.</li>
+        <li><strong>iPhone &amp; iPad (Safari):</strong> Nyomja meg feltöltési mezőt és válassza a Képkönyvtárat vagy a Fájl kiválasztását. A Safari helyileg dekódolja az Apple HEIC képeket HTML5 Canvas képpontokká, így azonnal le lehet csökkeni egy 4 MB-i iPhone-képet 50 KB-ra vagy 100 KB-ra JPG formátumba.</li>
+        <li><strong>Android &amp; Samsung Galaxy (Chrome):</strong> Válassza ki legfeljebb 20 képet a Samsung Galériából vagy a Google Photos-ból, válasszon előre beállítást, például 20 KB vagy 100 KB, és letöltöjön egyéni JPGs vagy egyetlen tömörített ZIP fájl közvetlenül a Letöltések mappába.</li>
+        <li><strong>Windows 10 / 11 &amp; macOS:</strong> Képernyőkép készítése Win + Shift + S (Windows) vagy Cmd + Ctrl + Shift + 4 (Mac) billentyűkombinációval, kattintson bármilyen helyre a PhotoKB-n, majd nyomja le a Ctrl + V (vagy Cmd + V) billentyűket a vágólapról való közvetlen tömörítéshez.</li>
       </ul>
 
       <h2 id="sec-mistakes">7. Hét gyakori hiba JPG fotók tömörítésekor online portálokra</h2>
       <ol>
-        <li><strong>Leaving PNG selected when aiming for 20 KB or 50 KB:</strong> PNG is lossless DEFLATE compression and rarely drops under 120 KB for real camera portraits. Always switch Output Format to <strong>JPG</strong> for small KB targets.</li>
-        <li><strong>Uploading gray, shadowy phone scans of signatures:</strong> Indoor bulbs turn white notebook paper dark gray, wasting bytes and failing automated white-background checks. Toggle <strong>White Background Photo Cleaner</strong> on before downloading.</li>
-        <li><strong>Using 72 DPI measurements for 300 DPI print specs:</strong> Resizing 3.5 x 4.5 cm at 72 DPI yields only 99 x 127 pixels, which looks blocky when printed. Keep Print DPI at <strong>300 DPI</strong> for passports and exam forms.</li>
-        <li><strong>Ignoring Minimum KB rules:</strong> Portals that specify "20 KB to 50 KB" reject 16 KB files just as strictly as 55 KB files. Enter `20` in Optional Min KB and `50` in Target Max KB so PhotoKB guarantees both bounds.</li>
-        <li><strong>Distorting aspect ratios on portrait headshots:</strong> Unchecking Lock Aspect Ratio stretches faces vertically or horizontally. Keep Lock Aspect Ratio checked unless an exact rectangular signature box requires trimming first.</li>
-        <li><strong>Sending Aadhaar, passports, or bank documents to random cloud compressors:</strong> Local Canvas compression matches or beats server quality while keeping private ID bytes strictly inside your browser memory.</li>
-        <li><strong>Uploading raw 4000 x 3000 px files without checking dimensions:</strong> Keeping a 12 MP pixel grid inside 20 KB forces extreme compression artifacts. Enable Smart Scale or cap Max Width to `800 px` or `1200 px` for crisp small files.</li>
+        <li><strong>PNG kijelölve hagyása 20 KB vagy 50 KB célért:</strong> A PNG veszteségtelen DEFLATE tömörítés, és ritkán csökken 120 KB alá valódi kameraportréknál. Mindig váltson JPG kimeneti formátumra kis KB célért.</li>
+        <li><strong>Sötét, árnyalt aláírások telefonos beolvasásának feltöltése:</strong> A belső világítás sötét szürkévé teszi a fehér jegyzettömb papírt, bájtokat pazarol és a fehér háttér ellenőrzéseket nem teljesíti. Kapcsolja be a Fehér Háttér Fotótisztítót a letöltés előtt.</li>
+        <li><strong>72 DPI használata 300 DPI nyomdai specifikációkhoz:</strong> A 3,5 x 4,5 cm 72 DPI-n való átmétezése csak 99 x 127 képpontot eredményez, amely nyomtatáskor blokkosnak látszik. Tartsa a Nyomdai DPI-t 300 DPI-n útvonal- és vizsgakerületekhez.</li>
+        <li><strong>Minimális KB szabályok figyelmen kívül hagyása:</strong> A 20 KB és 50 KB közötti méretet megadó portálok elutasítják a 16 KB-os fájlokat ugyanilyen szigorúan, mint a 55 KB-osakat. Írja be a 20-at a Kívánatos Min KB mezőbe és a 50-at a Cél Max KB mezőbe, hogy a PhotoKB biztosítsa mindkét határt.</li>
+        <li><strong>Arányok eltorzítása portréképeknél:</strong> Az Arány zárolása kikapcsolása függőlegesen vagy vízszintesen elnyeli az arcokat. Tartsa bejelölve az Arány zárolása opciót, kivéve, ha pontos téglalap alakú aláírásdobozhoz előbb vágást igényel.</li>
+        <li><strong>Aadhaar, útlevél vagy banki dokumentumok küldése véletlenszerű felhőalapú tömörítőkre:</strong> A helyi Canvas tömörítés megegyezik vagy jobban teljesít mint a szerver minősége, miközben a privát AZONOSÍTÓ bájtokat kizárólag a böngésző memóriájában tartja.</li>
+        <li><strong>Raw 4000 x 3000 px fájlok feltöltése méreteket ellenőrizve nélkül:</strong> A 12 MP-es képpontrács megőrzése 20 KB-on belül extrém tömörítési artefactumokat okoz. Engedélyezze az Intelligens Skálázást, vagy korlátozza a Maximális Szélességet 800 px-re vagy 1200 px-re tiszta kis fájlokért.</li>
       </ol>
     </article>
 

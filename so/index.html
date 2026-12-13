@@ -112,7 +112,7 @@
         <a href="/so/" class="active" aria-current="page">Photo KB Resizer</a>
         <a href="/increase-photo-size-in-kb/">Increase KB</a>
         <a href="/passport-photo-signature-kb/">Passport &amp; Sign</a>
-        <a href="#kb-guide">Guide</a>
+        <a href="#kb-guide">Waxaan ka socdaa</a>
         <a href="/contact/">Contact</a>
       </nav>
       <div class="header-controls">
@@ -381,7 +381,7 @@
     </section>
 
     <nav class="toc-card" aria-label="Table of contents">
-      <h2 class="toc-title">Quick Jump Guide</h2>
+      <h2 class="toc-title">Mawduulka loo helayaa</h2>
       <ul class="toc-list">
         <li><a href="#sec-compression">1. Hooska Soo Gelitaanka Sawirka KB Kaasho Qofka La Qabtay (Binary Search vs. Undershoot)</a></li>
         <li><a href="#sec-mb-to-kb">2. MB-ka KB-ga u noqdo &amp; Target-ka 20 KB, 50 KB, 100 KB, iyo 200 KB u hel</a></li>
@@ -395,12 +395,12 @@
     </nav>
 
     <article id="kb-guide" class="editorial-article">
-      <h2>Qaadaha Photo KB Resiger: Qaybanta Kacaanka, Unooyada, Mobile-ka iyo Specs-ka Imtixaanka</h2>
-      <p>Waxa laga helin karo sawirka laga qabo kilobyte-ka dhacdo, ma haatan qofka ka baxsan karo ama waxa ka saabsan server-ka ka jira. Haddii aad u baahan tahay sawir 20 KB ka form-ka imtixaanka, JPG 50 KB ama 100 KB ka qabo ma qaldan qeybta, MB-ka ka qabo KB Windows ama telefoonka, ama sawirka paspordi 3.5 x 4.5 cm 300 DPI, PhotoKB waxay ku jira browser-ka aad ugu socda. Every workflow here is designed to keep faces sharp, documents readable, and exact byte counts verified in real time inside your browser with zero sign up and no app install.</p>
+      <h2>Howlaha ka soo saaraya Image Online Free (20 KB, 50 KB, 100 KB &amp; Specs Passport)</h2>
+      <p>Waxa laga helin karo sawirka laga qabo kilobyte-ka dhacdo, ma haatan qofka ka baxsan karo ama waxa ka saabsan server-ka ka jira. Haddii aad u baahan tahay sawir 20 KB ka form-ka imtixaanka, JPG 50 KB ama 100 KB ka qabo ma qaldan qeybta, MB-ka ka qabo KB Windows ama telefoonka, ama sawirka paspordi 3.5 x 4.5 cm 300 DPI, PhotoKB waxay ku jira browser-ka aad ugu socda. Kila qaabkaasi oo hore ugu tagay waxay samaynaysaa in wajaha ka dhicin, dukumendada oga, iyo qaabka bytes-ka ka helayaa waqtiga real-time oo ka jirta browser-kaaga binaan sign up iyo app install.</p>
 
       <h2 id="sec-compression">1. Hooska Soo Gelitaanka Sawirka KB Kaasho Qofka La Qabtay (Binary Search vs. Undershoot)</h2>
-      <p>Most free photo KB resize websites use naive one-shot compression. When you ask for a <strong>20 kb photo resize</strong>, legacy tools hardcode quality to 0.25 and silently shrink a 400 x 300 portrait down to 114 x 85 pixels, producing a blurry 6.8 KB file that wastes 65% of your allowed clarity budget. PhotoKB fixes both problems with an 11-step binary search across JPEG and WebP quality levels (`0.96` down to `0.08`) at your exact requested pixels first.</p>
-      <p>If a 413 x 531 passport image fits cleanly under 20 KB at quality `0.68`, our image size reducer in KB picks `0.68` (`~18.4 KB`), keeping skin texture, glasses, and dates crisp. Only when quality `0.08` still exceeds your cap (and Smart Scale is enabled) does PhotoKB gently scale dimensions down proportionally using square-root byte math until the output lands just inside your byte limit.</p>
+      <p>Website-ka photo-ka KB-ka resizing-ka hore hore ay isticmaalaan compression-ka one-shot-ka naa’ive. Waxaad u su’aalayaan resizing-ka photo-ka 20 KB, aqoonsiya horey ay quality-ku lock garaan 0.25 oo isku dayn 400 x 300 portrait-ka 114 x 85 pixels, waxay u samaysaan file blurry 6.8 KB oo 65% ka budget-ka clarity-ka lagu tafsiiyay. PhotoKB waxay isbeddela shibbo badan oo 11 ka mid ah binary search ka mid ah JPEG iyo WebP quality levels (0.96 ila 0.08) at your exact requested pixels first.</p>
+      <p>Soo kastaa 413 x 531 imageyada passportka ka soo baxay 20 KB la caloosay quality 0.68, image size reducerka KB oo ka soo baxay 0.68 (~18.4 KB) ayaa ka soo baxay skin texture, glasses, iyo dates. Haddii quality 0.08 oo haddii aad u baahan yahay waxaadahaadaha iyo Smart Scale ka soo baxay, PhotoKB oo kala duwan ayaa dimensionska ugu horumari karo haddii aad u soo baxay waxaadahaadaha, waxayna soo baxay byte-math oo square-root ah haddii aad u soo baxay waxaadahaadaha.</p>
 
       <div class="table-wrap">
         <table>
@@ -413,17 +413,17 @@
             </tr>
           </thead>
           <tbody>
-            <tr><td><strong>Exact 20 KB Accuracy</strong></td><td>~18 to 19.8 KB (highest quality fit)</td><td>Often undershoots to 6.8 to 12.8 KB (blurry)</td><td>No direct target KB selector</td></tr>
-            <tr><td><strong>Silent Dimension Shrink</strong></td><td>Never unless Smart Scale fallback is required</td><td>Silent 400x300 to 114x85 shrink</td><td>Manual pixel box only, no byte cap</td></tr>
-            <tr><td><strong>Min to Max KB Range</strong></td><td>Built-in (10 to 20 KB, 20 to 50 KB + padding)</td><td>Missing minimum KB enforcement</td><td>Missing</td></tr>
-            <tr><td><strong>Server Upload &amp; Privacy</strong></td><td>0% upload (100% browser RAM Canvas)</td><td>Remote server upload + heavy ad overlays</td><td>Cloud queue + login walls for batch</td></tr>
-            <tr><td><strong>Batch ZIP &amp; PDF Export</strong></td><td>Up to 20 images in 1 pure-JS ZIP or PDF 1.4</td><td>Single-file only or CORS/hang errors on PNG</td><td>Paid tier for batch or PDF limits</td></tr>
+            <tr><td><strong>Exact 20 KB Accuracy</strong></td><td>~18 to 19.8 KB (highest quality fit)</td><td>Often undershoots to 6.8 to 12.8 KB (blurry)</td><td>Selektar ka tirsan target KB</td></tr>
+            <tr><td><strong>Kiciyaha Dhawaan</strong></td><td>Marka Smart Scale fallback loo baahan yahay</td><td>Kiciyaha 400x300 ila 114x85</td><td>Box-ka pikselka oo ka tirsan, ka tirsan byte</td></tr>
+            <tr><td><strong>Talo ila Ugu Dhaqayso KB</strong></td><td>Ka mid ah (10 ila 20 KB, 20 ila 50 KB + padding)</td><td>KB-ka hoosta loo helin karin</td><td>Ma jiro</td></tr>
+            <tr><td><strong>Upload-ka Serverka &amp; Nabad-gelyada</strong></td><td>0% upload (100% browser RAM Canvas)</td><td>Upload-ka serverka + ad overlays weyn</td><td>Queue-ka cloudka + login walls for batch</td></tr>
+            <tr><td><strong>Batch ZIP &amp; PDF Export</strong></td><td>Horey 20 sawirro in 1 pure-JS ZIP ama PDF 1.4</td><td>File-ka waahid ama CORS/hang errors on PNG</td><td>Tier-ka loo saldhay for batch ama PDF limits</td></tr>
           </tbody>
         </table>
       </div>
 
       <h2 id="sec-mb-to-kb">2. MB-ka KB-ga u noqdo &amp; Target-ka 20 KB, 50 KB, 100 KB, iyo 200 KB u hel</h2>
-      <p>Modern smartphone cameras shoot 12 MP to 48 MP photos weighing 3 MB to 8 MB (`3,072 KB` to `8,192 KB`), while scholarship forms, job portals, and visa applications routinely enforce strict limits such as <strong>20 KB</strong>, <strong>50 KB</strong>, <strong>100 KB</strong>, or <strong>200 KB</strong>. Converting MB to KB cleanly requires understanding binary kilobyte thresholds (`1 KB = 1,024 bytes`, `1 MB = 1,024 KB`) so portal validators never reject a 50.4 KB file that looked like 50 KB in Finder or Explorer.</p>
+      <p>Kamera-ka smartphone-ka hadda uu soo saxiyaa sawirro 12 MP ilaa 48 MP oo taalla 3 MB ilaa 8 MB (3,072 KB ilaa 8,192 KB), waxayna shaqsiya, portal-ka iskaashada, iyo arkiyoonka visa ka mid ah waxyaabaha uu sameynayo xadda ka mid ah xadda 20 KB, 50 KB, 100 KB, ama 200 KB. MB uu ka tersiinayo KB waa in aad fahmiddo xadda ka mid ah kilobyte-ka binary (1 KB = 1,024 bytes, 1 MB = 1,024 KB) si portal-ka validators ma jirin doonin file-ka 50.4 KB oo uu xusuusan yahay 50 KB ay Finder ama Explorer ka mid ah.</p>
 
       <div class="table-wrap">
         <table>
@@ -432,14 +432,14 @@
               <th>Target Size Preset</th>
               <th>Exact Byte Limit (1024 Basis)</th>
               <th>Typical Pixel Sweet Spot</th>
-              <th>Common Real-World Use Case</th>
+              <th>Isticmaal Dhaqan Ah oo Kala Duwan</th>
             </tr>
           </thead>
           <tbody>
-            <tr><td><strong>10 KB to 20 KB</strong></td><td>10,240 to 20,480 bytes</td><td>140 x 60 px to 300 x 150 px (Sign) or 250 x 320 px</td><td>Exam signatures, thumb impressions, tight bank KYC icons</td></tr>
-            <tr><td><strong>20 KB to 50 KB</strong></td><td>20,480 to 51,200 bytes</td><td>3.5 x 4.5 cm (413 x 531 px) @ 300 DPI</td><td>SSC, UPSC, India Post GDS, university admit card passport photos</td></tr>
-            <tr><td><strong>100 KB Target</strong></td><td>102,400 bytes max</td><td>600 x 600 px to 1080 px wide JPG</td><td>PAN card documents, scholarship PDFs, government portal attachments</td></tr>
-            <tr><td><strong>200 KB to 500 KB</strong></td><td>204,800 to 512,000 bytes</td><td>1200 to 1920 px Full HD JPG / WebP</td><td>Resume portraits, property listings, fast WordPress blog images</td></tr>
+            <tr><td><strong>10 KB haddii 20 KB</strong></td><td>10,240 haddii 20,480 byte</td><td>140 x 60 px haddii 300 x 150 px (Sign) haddii 250 x 320 px</td><td>Isigniga, imisada, banki ku xigeenka ku xumahaynta (KYC) uu qorrax ah</td></tr>
+            <tr><td><strong>20 KB haddii 50 KB</strong></td><td>20,480 haddii 51,200 byte</td><td>3.5 x 4.5 cm (413 x 531 px) @ 300 DPI</td><td>SSC, UPSC, India Post GDS, shirka ka dhacay university admit card passport photos</td></tr>
+            <tr><td><strong>100 KB haddii aad u baaqday</strong></td><td>102,400 byte max</td><td>600 x 600 px haddii 1080 px wide JPG</td><td>PAN card documents, scholarship PDFs, guri ah gubbaha portal attachments</td></tr>
+            <tr><td><strong>200 KB haddii 500 KB</strong></td><td>204,800 haddii 512,000 byte</td><td>1200 haddii 1920 px Full HD JPG / WebP</td><td>Sawiraha CV-ka, liisada aqoonsiga, sawiraha blog-ka WordPress oo fiican</td></tr>
           </tbody>
         </table>
       </div>
@@ -447,29 +447,29 @@
       <div class="eave-grid">
         <div class="eave-box">
           <h3>Compress JPG Without Losing Quality</h3>
-          <p>JPG uses discrete cosine transform (DCT) blocks tuned for natural photography. Keeping pixel dimensions intact while lowering JPEG quality from `0.95` to `0.78` often reduces a 2.4 MB photo down to ~180 KB with virtually zero visible banding to human eyes.</p>
+          <p>JPG waxay isticmaalayaa blocks-ka discrete cosine transform (DCT) oo doorbadeeyay sawirka tababar. Inaad ka qeyb-galiso pixel-ka dimensions, waxaad ka horeyso JPEG quality ka 0.95 ilaa 0.78, waxayna ka horeyso photo-ka 2.4 MB ilaa ~180 KB oo ma jirin banding aad u arkin doontaa aduunka.</p>
         </div>
         <div class="eave-box">
           <h3>When WebP Beats JPG</h3>
-          <p>Publishing blog heroes, e-commerce thumbnails, or portfolio galleries? Switching output format to <strong>WebP</strong> typically achieves 25% to 35% smaller KB sizes than JPG at matching visual sharpness while preserving alpha transparency.</p>
+          <p>Blog heroes-ka, thumbnails-ka e-commerce, ama galleries-ka portfolio miyaan sameynaysid? Output format-ka WebP-ku beddeli karo waa 25% ila 35% KB yar-ka oo ka horay JPG oo visual sharpness-ka kala sameeya, waxayna alpha transparency-ka ka qabtaan.</p>
         </div>
       </div>
 
       <h2 id="sec-units-dpi">3. Image-ka u noqdo Pixels, cm, mm, iyo Inches 300 DPI-ka (Math-ka Wax Qalka)</h2>
-      <p>Official instructions rarely ask for pixels directly. Instead, passport offices and exam boards specify physical print units in centimeters (`cm`), millimeters (`mm`), or inches (`in`) paired with a Dots Per Inch (`DPI`) density such as `300 DPI`. Inside Step 3 More Options, switching `#dim-unit` between `px`, `cm`, `mm`, and `in` recalculates exact integer pixels automatically using `1 inch = 2.54 cm = 25.4 mm`.</p>
+      <p>Aragga rasmiya oo ah waxay u baahan yihiin pixels oo laheyd. Badnaa, offisaha paspuurtada iyo boards-aha imtixaan waxay ku qorsheynayaan physical print units-ka cm, mm, iyo in oo la isbeddeliyaa Dots Per Inch (DPI) ka mid ah 300 DPI. Step 3 More Options, unit dropdown-ka waxaad beddeli kartaa px, cm, mm, iyo in, waxayna exact integer pixels-ka automatic-ku heshiba doonaa using exact 1 inch = 2.54 cm = 25.4 mm.</p>
 
       <div class="formula-box">
-        <strong>Worked Unit-to-Pixel &amp; KB Math (Passport Size Photo 3.5 x 4.5 cm @ 300 DPI):</strong><br>
-        Formula: <code>Pixels = round((Centimeters / 2.54) * DPI)</code><br>
-        Width: <code>round((3.5 / 2.54) * 300) = round(413.38) = 413 px</code><br>
-        Height: <code>round((4.5 / 2.54) * 300) = round(531.49) = 531 px</code><br>
-        US Visa / OCI (2 x 2 in @ 300 DPI): <code>2 * 300 = 600 x 600 px</code><br>
-        Uncompressed RGB Bitmap = <code>413 * 531 * 3 bytes = 657,909 bytes (~642 KB)</code><br>
-        Binary-Search JPEG @ q=0.72 (~14:1 compression) = <code>~45 KB</code> (fits squarely inside a 20 to 50 KB portal window).
+        <strong>Hisabka Unit-ka Pixel-ka &amp; KB-ka (Sawirka Paspoort 3.5 x 4.5 cm @ 300 DPI):</strong><br>
+        <code>Formula: Pixels = round((Centimeters / 2.54) * DPI)</code><br>
+        <code>Width: round((3.5 / 2.54) * 300) = 413 px</code><br>
+        <code>Height: round((4.5 / 2.54) * 300) = 531 px</code><br>
+        <code>US Visa / OCI (2 x 2 in @ 300 DPI) 2 * 300 = 600 x 600 px</code><br>
+        <code>Xarunta RGB bitmap oo loo qaaday = 413 * 531 * 3 bytes = 657,909 bytes (~642 KB)</code><br>
+        <code>Binary-Search JPEG @ q=0.72 (~14:1 compression) = ~45 KB (portalka 20 ilaa 50 KB-ka ugu fiican).</code>
       </div>
 
       <h2 id="sec-passport-sign">4. Foto pasburtu 3.5 x 4.5 cm, saxiixaad KB-ka iyo foto background casri ah</h2>
-      <p>Rejected exam applications almost always fail on three details: wrong aspect ratio, shadows across white paper backgrounds, or falling just outside a strict Min-Max KB range (for example, an image compressed down to 14 KB when the portal demands 20 KB to 50 KB). Use our dedicated <a href="/passport-photo-signature-kb/">Passport Photo &amp; Signature KB Resizer</a> to lock dimensions, whiten gray studio or notebook backgrounds to pure `#ffffff`, and enforce both Minimum KB and Maximum KB in one click.</p>
+      <p>Aqoonsiyada imtixaas la raday hore hore falka saddex xagaal: qeyb-aha xasilloontii dhow, xayraad ka dhacay warqabka abuuraad, ama ka dhici karin range-ka Min-Max KB (tusaale, imeej loo qabday 14 KB waa portal uu talagalay 20 KB ilaa 50 KB). Fadhiga tool-ka la xidhiidhay: <a href="/passport-photo-signature-kb/">Passport Photo &amp; Signature KB</a> ka dhigin xasuumo, ka baxa abysta studio ama notebook-ka iyo ka dhigo #ffffff, iyo ka qaada Minimum KB iyo Maximum KB marka hore.</p>
 
       <div class="table-wrap">
         <table>
@@ -484,37 +484,37 @@
           <tbody>
             <tr><td><strong>Passport Size Photo (IN / EU)</strong></td><td>3.5 x 4.5 cm (413 x 531 px)</td><td>300 DPI (7:9)</td><td>20 KB to 50 KB JPG</td></tr>
             <tr><td><strong>US Visa / OCI Square Photo</strong></td><td>2 x 2 in (600 x 600 px)</td><td>300 DPI (1:1)</td><td>50 KB to 240 KB JPG</td></tr>
-            <tr><td><strong>Exam Signature (Standard)</strong></td><td>140 x 60 px (or 3.5 x 1.5 cm)</td><td>Landscape</td><td>10 KB to 20 KB JPG</td></tr>
-            <tr><td><strong>SSC / UPSC / GDS / RTPS Photo</strong></td><td>3.5 x 4.5 cm (or 200 x 230 px)</td><td>300 DPI</td><td>20 KB to 50 KB JPG</td></tr>
-            <tr><td><strong>NSDL / UTIITSL PAN Card</strong></td><td>2.5 x 3.5 cm (213 x 213 px PAN)</td><td>200 to 300 DPI</td><td>Under 50 KB JPG</td></tr>
+            <tr><td><strong>Exam Signature (Standard)</strong></td><td>140 x 60 px (or 3.5 x 1.5 cm)</td><td>Horisontal</td><td>10 KB ilaa 20 KB JPG</td></tr>
+            <tr><td><strong>SSC / UPSC / GDS / RTPS Photo</strong></td><td>3.5 x 4.5 cm (or 200 x 230 px)</td><td>300 DPI</td><td>20 KB ilaa 50 KB JPG</td></tr>
+            <tr><td><strong>NSDL / UTIITSL PAN Card</strong></td><td>2.5 x 3.5 cm (213 x 213 px PAN)</td><td>200 ilaa 300 DPI</td><td>JPG ka hoos 50 KB</td></tr>
           </tbody>
         </table>
       </div>
 
       <h2 id="sec-increase-pdf">5. Zooda foto KB-ka iyo zooda image PDF-ka meelaha loo sameeyo</h2>
-      <p>Two common portal edge cases trip up standard compressors: undersized photos that fail a minimum KB check, and portals that require a single-page PDF under 100 KB or 200 KB.</p>
+      <p>Kasaylaha portal-ka hore hore ugu dambeysay kompresaraha standard: sawiraha yar oo ka dhicin doonin check-ka minimum KB, iyo portal-ka oo PDF-ka midka kooban u baahan yahay ka hoos 100 KB ama 200 KB.</p>
       <ul>
-        <li><strong>Increase Image Size in KB Cleanly:</strong> When a sharp 12 KB scan gets rejected for being under 20 KB or 50 KB, open <a href="/increase-photo-size-in-kb/">Increase Image Size in KB</a> (or fill Optional Min KB on this page). PhotoKB raises quality to `1.0`, optionally applies crisp proportional upscaling, or injects a valid JPEG COM (`0xFF 0xFE`) or PNG `tEXt` chunk so the file opens everywhere at your exact minimum KB without pixelating faces.</li>
-        <li><strong>Resize Image in PDF Without Server Uploads:</strong> Select <strong>PDF</strong> in the output format pills under the preview card. PhotoKB first runs its binary-search JPEG encoder to hit your target KB and embeds the resulting image inside a zero-dependency PDF 1.4 `/DCTDecode` container locally in RAM.</li>
+        <li><strong>Waxa ka Qeyb-gal Image Size in KB:</strong> Waxa la radinayaa scan 12 KB waa la mid ah ka dhici karin 20 KB ama 50 KB, geli Optional Min KB ergooyinka ama fadhiga Increase KB tool. PhotoKB waxay sameeya quality 1.0, wuxuuna yahay inay ka qeyb galaa upscaling crisp proportional, ama inay sameeya JPEG COM (0xFF 0xFE) ama PNG tEXt chunk sida imeejka la furan karo oo ku jira KB-ka aad u dirayd, waxayna ka helayaa wajaha ka qaldan. (<a href="/increase-photo-size-in-kb/">Increase Image Size in KB</a>)</li>
+        <li><strong>Resize Image in PDF Without Server Uploads:</strong> Kushe PDF-ka oo loo qoray pillan oo ka mid ah qofka qorrax ah. PhotoKB waxa uu ka soo baxay encoder JPEG binariyada ah oo loo qaaday ka mid ah KB-ka oo sheegay, waxayna uu soo bandhigay PDF-ka 1.4 oo loo qaaday RAM-ka oo loo bilaasho.</li>
       </ul>
 
       <h2 id="sec-devices">6. Photo KB Resize iPhone, Android, Samsung &amp; Windows (App-mid ahayn, Sign-up-mid ahayn)</h2>
-      <p>PhotoKB needs no app download, no Play Store permissions, and no account registration across phones or desktops:</p>
+      <p>PhotoKB ma aqbalo download-ka app, ruxsadaha Play Store, iyo noqonaynta kauntiyada waxayna ka socdaan phones ama desktops:</p>
       <ul>
-        <li><strong>iPhone &amp; iPad (Safari):</strong> Tap the upload box and select <em>Photo Library</em> or <em>Choose File</em>. Safari decodes Apple HEIC photos locally into HTML5 Canvas pixels so you can convert a 4 MB iPhone shot down to 50 KB or 100 KB JPG instantly.</li>
-        <li><strong>Android &amp; Samsung Galaxy (Chrome):</strong> Select up to 20 pictures from Samsung Gallery or Google Photos, pick a preset such as 20 KB or 100 KB, and download individual JPGs or one batch ZIP straight into your Downloads folder.</li>
-        <li><strong>Windows 10 / 11 &amp; macOS:</strong> Take a screenshot with <code>Win + Shift + S</code> (Windows) or <code>Cmd + Ctrl + Shift + 4</code> (Mac), click anywhere on PhotoKB, and press <code>Ctrl + V</code> (or <code>Cmd + V</code>) to compress directly from your clipboard.</li>
+        <li><strong>iPhone &amp; iPad (Safari):</strong> Deg deg upload box-ka uu select gareeyo Photo Library ama Choose File. Safari waxay Apple HEIC photos ka deg-degayso HTML5 Canvas pixels inta aad u convert kartaa 4 MB iPhone shot ka hoos 50 KB ama 100 KB JPG oo ku noqon.</li>
+        <li><strong>Android &amp; Samsung Galaxy (Chrome):</strong> Select ka qaada toban sawir oo ka mid ah Samsung Gallery ama Google Photos, ku dooro preset ka mid ah 20 KB ama 100 KB, iyo download JPG-ka ah ama ZIP-ka batch-ka straight ka hoos Downloads folder-ka.</li>
+        <li><strong>Windows 10 / 11 &amp; macOS:</strong> Win + Shift + S (Windows) ama Cmd + Ctrl + Shift + 4 (Mac) ka soo saabsan screenshot, PhotoKB-ku xir xiga ah, uu Ctrl + V (ama Cmd + V) ka soo qabto inuu clipboard-ka kuu compresso.</li>
       </ul>
 
       <h2 id="sec-mistakes">7. Saacadaha shan aad ugu habboonaysa inaad JPG foto lagu qabto portal-ka online-ka</h2>
       <ol>
-        <li><strong>Leaving PNG selected when aiming for 20 KB or 50 KB:</strong> PNG is lossless DEFLATE compression and rarely drops under 120 KB for real camera portraits. Always switch Output Format to <strong>JPG</strong> for small KB targets.</li>
-        <li><strong>Uploading gray, shadowy phone scans of signatures:</strong> Indoor bulbs turn white notebook paper dark gray, wasting bytes and failing automated white-background checks. Toggle <strong>White Background Photo Cleaner</strong> on before downloading.</li>
-        <li><strong>Using 72 DPI measurements for 300 DPI print specs:</strong> Resizing 3.5 x 4.5 cm at 72 DPI yields only 99 x 127 pixels, which looks blocky when printed. Keep Print DPI at <strong>300 DPI</strong> for passports and exam forms.</li>
-        <li><strong>Ignoring Minimum KB rules:</strong> Portals that specify "20 KB to 50 KB" reject 16 KB files just as strictly as 55 KB files. Enter `20` in Optional Min KB and `50` in Target Max KB so PhotoKB guarantees both bounds.</li>
-        <li><strong>Distorting aspect ratios on portrait headshots:</strong> Unchecking Lock Aspect Ratio stretches faces vertically or horizontally. Keep Lock Aspect Ratio checked unless an exact rectangular signature box requires trimming first.</li>
-        <li><strong>Sending Aadhaar, passports, or bank documents to random cloud compressors:</strong> Local Canvas compression matches or beats server quality while keeping private ID bytes strictly inside your browser memory.</li>
-        <li><strong>Uploading raw 4000 x 3000 px files without checking dimensions:</strong> Keeping a 12 MP pixel grid inside 20 KB forces extreme compression artifacts. Enable Smart Scale or cap Max Width to `800 px` or `1200 px` for crisp small files.</li>
+        <li><strong>PNG-ku ka mid ahayn 20 KB ama 50 KB:</strong> PNG waa lossless DEFLATE compression oo aad ugu badnaa 120 KB ka hore noqdo portretka kamera asli ah. Hadaallu Output Format-ku JPG ka beddel in KB yar uu noqoto.</li>
+        <li><strong>Gray, shadowy phone scans of signatures:</strong> Bulbaha dhakarka ku jira oo ka qeyb galaya waraqad kagaga casri ah oo ka mid ah kaarka dark gray, isagoo bytes ka tafarayaa iyo ka qeyb galaya check-kaarka automatic-kaarka arkaha cagta cagta. Photo Cleaner-ga Background-ga Cagalka ah ee White-ga ka noqdo ka qaadi, tan iyo download-ka ka qaadi.</li>
+        <li><strong>Using 72 DPI measurements for 300 DPI print specs:</strong> Qayb-galinta 3.5 x 4.5 cm ee 72 DPI waxay u bixisaa 99 x 127 pixels, waxayna ku jiraan xun oo ku dhicin doonin si print-ka u qabato. Print DPI-ka 300 DPI-ga ka samayso paspuurtida iyo form-ka imtixaanada.</li>
+        <li><strong>Ignoring Minimum KB rules:</strong> Portals weyn uu soo xigeen 20 KB haddii 50 KB uu soo xigeen, 16 KB files uu soo xigeen haddii 55 KB files. Gal 20 ka Optional Min KB iyo 50 ka Target Max KB si PhotoKB ugu kaamay qaabaha badan.</li>
+        <li><strong>Distorting aspect ratios on portrait headshots:</strong> Lock Aspect Ratio-ka ka xidhnaa wuxuu wajaha ku dar darka sare ama garsooyin ka sameynayaa. Lock Aspect Ratio-ka ka qaada, haddii xubin weyn ah oo ay u baahan tahay xubin weyn ah ka mid ah ay ka qaadaan.</li>
+        <li><strong>Soomaali: &quot;Dhacdo Aadhaar, passportada, ama bankada documents oo ka dhacay cloud uu soo dhaweynayo:</strong> Canvas compression oo kala soo qaadayo ama uu qaadidka serverka uu soo qaado, waxaana ID bytes-ka private ah uu soo celin browserka.</li>
+        <li><strong>Uu qaad ugu soo xiriira 4000 x 3000 px files oo la soo xiriira dimensions:</strong> 12 MP pixel grid-ka 20 KB-ka ka mid ah oo loo qabtoo qofka qaab ah. Smart Scale-ka iska qaada ama Max Width-ka ka qaada 800 px ama 1200 px si aad ugu fiican u sameeyo faylaha yar.</li>
       </ol>
     </article>
 

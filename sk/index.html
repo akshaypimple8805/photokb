@@ -112,7 +112,7 @@
         <a href="/sk/" class="active" aria-current="page">Photo KB Rezizovač</a>
         <a href="/increase-photo-size-in-kb/">Zväčšiť KB</a>
         <a href="/passport-photo-signature-kb/">Pas a Podpis</a>
-        <a href="#kb-guide">Príručka</a>
+        <a href="#kb-guide">Ak to funguje</a>
         <a href="/contact/">Kontakt</a>
       </nav>
       <div class="header-controls">
@@ -197,10 +197,10 @@
                   <div class="control-block">
                     <label class="control-label" for="dpi-select">Vytlačovacia DPI</label>
                     <select id="dpi-select" class="studio-select">
-                      <option value="72">72 DPI (Screen)</option>
+                      <option value="72">72 DPI (Obrazovka)</option>
                       <option value="96">96 DPI (Windows)</option>
-                      <option value="150">150 DPI (Standard Print)</option>
-                      <option value="300" selected>300 DPI (Passport / Photo Lab)</option>
+                      <option value="150">150 DPI (Standardný tlač)</option>
+                      <option value="300" selected>300 DPI (Pasový / Fotošopa)</option>
                     </select>
                   </div>
                 </div>
@@ -220,9 +220,9 @@
                     <select id="output-max-width" class="studio-select">
                       <option value="0" selected>Pôvodná šírka</option>
                       <option value="1920">1920 px (Full HD)</option>
-                      <option value="1200">1200 px (Blog / Portal)</option>
+                      <option value="1200">1200 px (Blog / Portál)</option>
                       <option value="1080">1080 px (Instagram)</option>
-                      <option value="800">800 px (Web Light)</option>
+                      <option value="800">800 px (Lehký web)</option>
                     </select>
                   </div>
                 </div>
@@ -381,7 +381,7 @@
     </section>
 
     <nav class="toc-card" aria-label="Table of contents">
-      <h2 class="toc-title">Rýchly prehliad</h2>
+      <h2 class="toc-title">Zoznam tém</h2>
       <ul class="toc-list">
         <li><a href="#sec-compression">1. Zmenšite veľkosť fotky v KB bez ztráty kvality (Binárne vyhľadávanie vs. Podhodnotenie)</a></li>
         <li><a href="#sec-mb-to-kb">2. Konvertujte MB na KB a presne trefte cieľové hodnoty 20 KB, 50 KB, 100 KB a 200 KB</a></li>
@@ -395,126 +395,126 @@
     </nav>
 
     <article id="kb-guide" class="editorial-article">
-      <h2>Úplný guía na zmenšenie KB fotiek: Presné comprimovanie, jednotky, mobil a špecifikácie skúšok</h2>
-      <p>Zmena veľkosti obrázka na presný cieľ v kilobajtoch by nikdy nemala rozmazať tváre ani nahrať súkromné skenovanie na neznáme servery. A či potrebujete zmenu veľkosti fotografie na 20 KB pre prihlášku na skúšku, kompresiu JPG na 50 KB alebo 100 KB bez straty kvality, konverziu MB na KB v systéme Windows alebo v telefóne, alebo fotografiu do pasu 3,5 x 4,5 cm pri 300 DPI, PhotoKB beží úplne vo vašom prehliadači. Every workflow here is designed to keep faces sharp, documents readable, and exact byte counts verified in real time inside your browser with zero sign up and no app install.</p>
+      <h2>Ak zmenšiť obrázok na KB online zadarmo (20 KB, 50 KB, 100 KB &amp; Pasové fotky)</h2>
+      <p>Zmena veľkosti obrázka na presný cieľ v kilobajtoch by nikdy nemala rozmazať tváre ani nahrať súkromné skenovanie na neznáme servery. A či potrebujete zmenu veľkosti fotografie na 20 KB pre prihlášku na skúšku, kompresiu JPG na 50 KB alebo 100 KB bez straty kvality, konverziu MB na KB v systéme Windows alebo v telefóne, alebo fotografiu do pasu 3,5 x 4,5 cm pri 300 DPI, PhotoKB beží úplne vo vašom prehliadači. Každý toky v tomto priradení je navrhnutý tak, aby boli tváre ostré, dokumenty čitateľné a presné počty bajtov overené v reálnom čase vo vašom prehliadači bez registrácie a bez inštalácie aplikácie.</p>
 
       <h2 id="sec-compression">1. Zmenšite veľkosť fotky v KB bez ztráty kvality (Binárne vyhľadávanie vs. Podhodnotenie)</h2>
-      <p>Most free photo KB resize websites use naive one-shot compression. When you ask for a <strong>20 kb photo resize</strong>, legacy tools hardcode quality to 0.25 and silently shrink a 400 x 300 portrait down to 114 x 85 pixels, producing a blurry 6.8 KB file that wastes 65% of your allowed clarity budget. PhotoKB fixes both problems with an 11-step binary search across JPEG and WebP quality levels (`0.96` down to `0.08`) at your exact requested pixels first.</p>
-      <p>If a 413 x 531 passport image fits cleanly under 20 KB at quality `0.68`, our image size reducer in KB picks `0.68` (`~18.4 KB`), keeping skin texture, glasses, and dates crisp. Only when quality `0.08` still exceeds your cap (and Smart Scale is enabled) does PhotoKB gently scale dimensions down proportionally using square-root byte math until the output lands just inside your byte limit.</p>
+      <p>Najväčšina zdarma webových stránok na rezie fotiek KB používa hrubú kompresciu na prvý pokus. Keď požiadate o rezie fotky na 20 KB, staré nástroje pevne nastavia kvalitu na 0,25 a tichom odstránením zmenšia portrét o rozlíšení 400 x 300 na 114 x 85 pixelov, čím vznikne rozmazaný súbor o veľkosti 6,8 KB, ktorý vyhazuje 65% vášho rozpočtu na jasnosť. PhotoKB obidva problémy vyrieši 11-krokovým binárnym vyhľadávaním úrovní kvality JPEG a WebP (0,96 až po 0,08) najprv na presne požiadaných pixeloch.</p>
+      <p>Ak 413 x 531 pasová fotka čisto zapadne pod 20 KB pri kvalite 0,68, náš nástroj na zmenšenie veľkosti fotky v KB vyberie 0,68 (cca 18,4 KB), pričom si zachová textúru kože, okuliare a dátumy. Len v prípade, že kvalita 0,08 ešte prebiehne vašu limit (a je zapnuté Smart Scale), PhotoKB jemne zmenší rozlíšenie pomerným zmenšením pomocou odmocniny z počtu bytov, až kým výsledok nespadne práve do vášho limitu bytov.</p>
 
       <div class="table-wrap">
         <table>
           <thead>
             <tr>
-              <th>Capability / Metric</th>
-              <th>PhotoKB (Local Binary Search)</th>
+              <th>Schopnosť / Metrika</th>
+              <th>PhotoKB (Lokálny binárny vyhľadávanie)</th>
               <th>Pi7 / SimpleImageResizer / 11zon</th>
-              <th>Generic Suites (iLoveIMG / ReduceImages)</th>
+              <th>Štandardné balíky (iLoveIMG / ReduceImages)</th>
             </tr>
           </thead>
           <tbody>
-            <tr><td><strong>Exact 20 KB Accuracy</strong></td><td>~18 to 19.8 KB (highest quality fit)</td><td>Often undershoots to 6.8 to 12.8 KB (blurry)</td><td>No direct target KB selector</td></tr>
-            <tr><td><strong>Silent Dimension Shrink</strong></td><td>Never unless Smart Scale fallback is required</td><td>Silent 400x300 to 114x85 shrink</td><td>Manual pixel box only, no byte cap</td></tr>
-            <tr><td><strong>Min to Max KB Range</strong></td><td>Built-in (10 to 20 KB, 20 to 50 KB + padding)</td><td>Missing minimum KB enforcement</td><td>Missing</td></tr>
-            <tr><td><strong>Server Upload &amp; Privacy</strong></td><td>0% upload (100% browser RAM Canvas)</td><td>Remote server upload + heavy ad overlays</td><td>Cloud queue + login walls for batch</td></tr>
-            <tr><td><strong>Batch ZIP &amp; PDF Export</strong></td><td>Up to 20 images in 1 pure-JS ZIP or PDF 1.4</td><td>Single-file only or CORS/hang errors on PNG</td><td>Paid tier for batch or PDF limits</td></tr>
+            <tr><td><strong>Presná 20 KB</strong></td><td>~18 až 19,8 KB (najvyššia kvalita)</td><td>Často podhodí na 6,8 až 12,8 KB (rozmazané)</td><td>Žiadny priamy selektor cieľového KB</td></tr>
+            <tr><td><strong>Tiché zmenšenie rozmerov</strong></td><td>Nikdy, pokiaľ nie je potrebná záložná funkcia Smart Scale</td><td>Tiché zmenšenie 400x300 na 114x85</td><td>Len manuálny pixelový rámec, bez limitu bajtov</td></tr>
+            <tr><td><strong>Rozsah min. až max. KB</strong></td><td>Vestavané (10 až 20 KB, 20 až 50 KB + vyplnenie)</td><td>Chýbajúce vynútenie minimálneho KB</td><td>Nedostupné</td></tr>
+            <tr><td><strong>Nahranie na server a súkromie</strong></td><td>0% nahranie (100% pamäť RAM Canvas v prehliadači)</td><td>Nahranie na vzdialený server + ťažké reklamné prekrytia</td><td>Front v cloude + bariéry prihlásenia pre dávkové spracovanie</td></tr>
+            <tr><td><strong>Dávkový export ZIP a PDF</strong></td><td>Až 20 obrázkov v jednom čisto-JS ZIP alebo PDF 1.4</td><td>Len jeden súbor alebo chyby CORS/zaseknutia pri PNG</td><td>Platná úroveň pre dávkové spracovanie alebo limity PDF</td></tr>
           </tbody>
         </table>
       </div>
 
       <h2 id="sec-mb-to-kb">2. Konvertujte MB na KB a presne trefte cieľové hodnoty 20 KB, 50 KB, 100 KB a 200 KB</h2>
-      <p>Modern smartphone cameras shoot 12 MP to 48 MP photos weighing 3 MB to 8 MB (`3,072 KB` to `8,192 KB`), while scholarship forms, job portals, and visa applications routinely enforce strict limits such as <strong>20 KB</strong>, <strong>50 KB</strong>, <strong>100 KB</strong>, or <strong>200 KB</strong>. Converting MB to KB cleanly requires understanding binary kilobyte thresholds (`1 KB = 1,024 bytes`, `1 MB = 1,024 KB`) so portal validators never reject a 50.4 KB file that looked like 50 KB in Finder or Explorer.</p>
+      <p>Moderné smartfónové fotoaparáty fotografujú s rozlíšením 12 MP až 48 MP a fotografie vážia 3 MB až 8 MB (3 072 KB až 8 192 KB), zatiaľ čo stipendijné formuláre, pracovné portály a vízové žiadosti pravidelne vyžadujú prísne limity, ako sú 20 KB, 50 KB, 100 KB alebo 200 KB. Prevod MB na KB vyžaduje pochopenie binárnych prahov kilobajtov (1 KB = 1 024 bajtov, 1 MB = 1 024 KB), aby overovače portálu nikdy neodmietli súbor o veľkosti 50,4 KB, ktorý v Finderi alebo Exploreri vyzeral ako 50 KB.</p>
 
       <div class="table-wrap">
         <table>
           <thead>
             <tr>
-              <th>Target Size Preset</th>
-              <th>Exact Byte Limit (1024 Basis)</th>
-              <th>Typical Pixel Sweet Spot</th>
-              <th>Common Real-World Use Case</th>
+              <th>Predvolená cieľová veľkosť</th>
+              <th>Presný limit bajtov (základ 1024)</th>
+              <th>Typický optimálny pixelový bod</th>
+              <th>Bežný reálny použitý prípad</th>
             </tr>
           </thead>
           <tbody>
-            <tr><td><strong>10 KB to 20 KB</strong></td><td>10,240 to 20,480 bytes</td><td>140 x 60 px to 300 x 150 px (Sign) or 250 x 320 px</td><td>Exam signatures, thumb impressions, tight bank KYC icons</td></tr>
-            <tr><td><strong>20 KB to 50 KB</strong></td><td>20,480 to 51,200 bytes</td><td>3.5 x 4.5 cm (413 x 531 px) @ 300 DPI</td><td>SSC, UPSC, India Post GDS, university admit card passport photos</td></tr>
-            <tr><td><strong>100 KB Target</strong></td><td>102,400 bytes max</td><td>600 x 600 px to 1080 px wide JPG</td><td>PAN card documents, scholarship PDFs, government portal attachments</td></tr>
-            <tr><td><strong>200 KB to 500 KB</strong></td><td>204,800 to 512,000 bytes</td><td>1200 to 1920 px Full HD JPG / WebP</td><td>Resume portraits, property listings, fast WordPress blog images</td></tr>
+            <tr><td><strong>10 KB až 20 KB</strong></td><td>10 240 až 20 480 bytov</td><td>140 x 60 px až 300 x 150 px (Znamienko) alebo 250 x 320 px</td><td>Známe podpisy, palcové otisky, úzke bankové KYC ikony</td></tr>
+            <tr><td><strong>20 KB až 50 KB</strong></td><td>20 480 až 51 200 bytov</td><td>3,5 x 4,5 cm (413 x 531 px) @ 300 DPI</td><td>SSC, UPSC, India Post GDS, univerzitné prihlášky na pasové fotky</td></tr>
+            <tr><td><strong>Cieľ 100 KB</strong></td><td>Maximálne 102 400 bytov</td><td>600 x 600 px až 1080 px široký JPG</td><td>PAN kartové dokumenty, štipendijné PDF, priložené súbory na portály vlády</td></tr>
+            <tr><td><strong>200 KB až 500 KB</strong></td><td>204 800 až 512 000 bytov</td><td>Full HD JPG / WebP 1200 až 1920 px</td><td>Portréty životopisov, inzeráty nehnuteľností, rýchle obrázky WordPress blogu</td></tr>
           </tbody>
         </table>
       </div>
 
       <div class="eave-grid">
         <div class="eave-box">
-          <h3>Compress JPG Without Losing Quality</h3>
-          <p>JPG uses discrete cosine transform (DCT) blocks tuned for natural photography. Keeping pixel dimensions intact while lowering JPEG quality from `0.95` to `0.78` often reduces a 2.4 MB photo down to ~180 KB with virtually zero visible banding to human eyes.</p>
+          <h3>Komprimujte JPG bez straty kvality</h3>
+          <p>JPG používa bloky diskrétnej kosínej transformácie (DCT) optimalizované pre prirodzenú fotografiu. Zachovanie rozmerov pixelov pri znížení kvality JPEG z 0,95 na 0,78 často zníži 2,4 MB fotografiu na približne 180 KB s prakticky neviditeľným pásmením pre ľudské oko.</p>
         </div>
         <div class="eave-box">
-          <h3>When WebP Beats JPG</h3>
-          <p>Publishing blog heroes, e-commerce thumbnails, or portfolio galleries? Switching output format to <strong>WebP</strong> typically achieves 25% to 35% smaller KB sizes than JPG at matching visual sharpness while preserving alpha transparency.</p>
+          <h3>Keď WebP prehne JPG</h3>
+          <p>Publishing blog heroes, e-commerce thumbnails, or portfolio galleries? Prepôjdenie výstupného formátu na WebP typicky dosiahne o 25 % až 35 % menšie KB veľkosť pri zachovanom rovnakom vizuálnom štvorcnosti a zachovávaní alfa transparentnosti.</p>
         </div>
       </div>
 
       <h2 id="sec-units-dpi">3. Zmeňte veľkosť obrázka v pixeloch, cm, mm a palcoch pri 300 DPI (s vypracovanou matematikou)</h2>
-      <p>Official instructions rarely ask for pixels directly. Instead, passport offices and exam boards specify physical print units in centimeters (`cm`), millimeters (`mm`), or inches (`in`) paired with a Dots Per Inch (`DPI`) density such as `300 DPI`. Inside Step 3 More Options, switching `#dim-unit` between `px`, `cm`, `mm`, and `in` recalculates exact integer pixels automatically using `1 inch = 2.54 cm = 25.4 mm`.</p>
+      <p>Oficiálne inštrukcie zriedka vyžadujú priame pixely. Mestské úrady a skúšobné dosky namiesto toho určujú fyzické tlačové jednotky v centimetroch (cm), milimetroch (mm) alebo palcoch (in) v kombinácii s hustotou bodov na pal (DPI), ako napríklad 300 DPI. V kroku 3 Možnosti premenovania premenovateľom jednotky medzi px, cm, mm a in automaticky prepočítava presné celočíselné pixely pomocou presnej vzťahu 1 palec = 2,54 cm = 25,4 mm.</p>
 
       <div class="formula-box">
-        <strong>Worked Unit-to-Pixel &amp; KB Math (Passport Size Photo 3.5 x 4.5 cm @ 300 DPI):</strong><br>
-        Formula: <code>Pixels = round((Centimeters / 2.54) * DPI)</code><br>
-        Width: <code>round((3.5 / 2.54) * 300) = round(413.38) = 413 px</code><br>
-        Height: <code>round((4.5 / 2.54) * 300) = round(531.49) = 531 px</code><br>
-        US Visa / OCI (2 x 2 in @ 300 DPI): <code>2 * 300 = 600 x 600 px</code><br>
-        Uncompressed RGB Bitmap = <code>413 * 531 * 3 bytes = 657,909 bytes (~642 KB)</code><br>
-        Binary-Search JPEG @ q=0.72 (~14:1 compression) = <code>~45 KB</code> (fits squarely inside a 20 to 50 KB portal window).
+        <strong>Vypočítané jednotky a pixely (Fotka pasu 3,5 x 4,5 cm @ 300 DPI):</strong><br>
+        <code>Formule: Pikselov = round((Centimetrov / 2.54) * DPI)</code><br>
+        <code>Šírka: round((3.5 / 2.54) * 300) = 413 px</code><br>
+        <code>Výška: round((4.5 / 2.54) * 300) = 531 px</code><br>
+        <code>Americká víza / OCI (2 x 2 palca @ 300 DPI): 2 * 300 = 600 x 600 px</code><br>
+        <code>Nekomprimovaný RGB bitmap = 413 * 531 * 3 bajtov = 657 909 bajtov (~642 KB)</code><br>
+        <code>Binárne vyhľadávanie JPEG @ q=0,72 (~14:1 kompresia) = ~45 KB (zmestí sa do okna portálu 20 až 50 KB).</code>
       </div>
 
       <h2 id="sec-passport-sign">4. Fotografia do pasu 3,5 x 4,5 cm, veľkosť podpisu v KB a fotografie na bielom pozadí</h2>
-      <p>Rejected exam applications almost always fail on three details: wrong aspect ratio, shadows across white paper backgrounds, or falling just outside a strict Min-Max KB range (for example, an image compressed down to 14 KB when the portal demands 20 KB to 50 KB). Use our dedicated <a href="/passport-photo-signature-kb/">Passport Photo &amp; Signature KB Resizer</a> to lock dimensions, whiten gray studio or notebook backgrounds to pure `#ffffff`, and enforce both Minimum KB and Maximum KB in one click.</p>
+      <p>Zamietnuté prihlášky na skúšky zvyčajne zlyhajú na troch podrobnostiach: nesprávny pomer strán, tieňové pruhy na bielom papieri alebo presahovanie prísneho rozsahu Min-Max KB (napríklad obrázok stlačený na 14 KB, keď portál vyžaduje 20 KB až 50 KB). Otvorte náš špecializovaný nástroj: <a href="/passport-photo-signature-kb/">Fotka a podpis do pasu KB</a> na uzamknutie rozmerov, vybielenie sivých pozadí ateliéru alebo notesu na čisté #ffffff a v jednom kliknutí vynútiť minimálny aj maximálny limit KB.</p>
 
       <div class="table-wrap">
         <table>
           <thead>
             <tr>
-              <th>Portal / Document Type</th>
-              <th>Physical / Pixel Dimensions</th>
-              <th>DPI / Aspect</th>
-              <th>Required KB Range</th>
+              <th>Typ portálu / dokumentu</th>
+              <th>Fyzické / pixelové rozmery</th>
+              <th>DPI / pomer strán</th>
+              <th>Požadovaný rozsah KB</th>
             </tr>
           </thead>
           <tbody>
-            <tr><td><strong>Passport Size Photo (IN / EU)</strong></td><td>3.5 x 4.5 cm (413 x 531 px)</td><td>300 DPI (7:9)</td><td>20 KB to 50 KB JPG</td></tr>
-            <tr><td><strong>US Visa / OCI Square Photo</strong></td><td>2 x 2 in (600 x 600 px)</td><td>300 DPI (1:1)</td><td>50 KB to 240 KB JPG</td></tr>
-            <tr><td><strong>Exam Signature (Standard)</strong></td><td>140 x 60 px (or 3.5 x 1.5 cm)</td><td>Landscape</td><td>10 KB to 20 KB JPG</td></tr>
-            <tr><td><strong>SSC / UPSC / GDS / RTPS Photo</strong></td><td>3.5 x 4.5 cm (or 200 x 230 px)</td><td>300 DPI</td><td>20 KB to 50 KB JPG</td></tr>
-            <tr><td><strong>NSDL / UTIITSL PAN Card</strong></td><td>2.5 x 3.5 cm (213 x 213 px PAN)</td><td>200 to 300 DPI</td><td>Under 50 KB JPG</td></tr>
+            <tr><td><strong>Fotografia na cestovný pas (IN / EÚ)</strong></td><td>3,5 x 4,5 cm (413 x 531 px)</td><td>300 DPI (7:9)</td><td>20 KB až 50 KB JPG</td></tr>
+            <tr><td><strong>Americká víza / OCI štvorcová fotografia</strong></td><td>2 x 2 palce (600 x 600 px)</td><td>300 DPI (1:1)</td><td>50 KB až 240 KB JPG</td></tr>
+            <tr><td><strong>Podpis na skúšku (štandard)</strong></td><td>140 x 60 px (alebo 3,5 x 1,5 cm)</td><td>Horizontálny</td><td>10 KB až 20 KB JPG</td></tr>
+            <tr><td><strong>SSC / UPSC / GDS / RTPS Fotka</strong></td><td>3,5 x 4,5 cm (alebo 200 x 230 px)</td><td>300 DPI</td><td>20 KB až 50 KB JPG</td></tr>
+            <tr><td><strong>NSDL / UTIITSL PAN Karta</strong></td><td>2,5 x 3,5 cm (213 x 213 px PAN)</td><td>200 až 300 DPI</td><td>Menej ako 50 KB JPG</td></tr>
           </tbody>
         </table>
       </div>
 
       <h2 id="sec-increase-pdf">5. Zväčšenie veľkosti obrázka v KB a zmena veľkosti obrázka v PDF lokálne</h2>
-      <p>Two common portal edge cases trip up standard compressors: undersized photos that fail a minimum KB check, and portals that require a single-page PDF under 100 KB or 200 KB.</p>
+      <p>Dva bežné prípady na portálech spôsobujú problémy štandardným kompresorom: fotky, ktoré sú príliš malé a zlyhajú pri minimálnej kontrole KB, a portály, ktoré vyžadujú jednovláčkový PDF pod 100 KB alebo 200 KB.</p>
       <ul>
-        <li><strong>Increase Image Size in KB Cleanly:</strong> When a sharp 12 KB scan gets rejected for being under 20 KB or 50 KB, open <a href="/increase-photo-size-in-kb/">Increase Image Size in KB</a> (or fill Optional Min KB on this page). PhotoKB raises quality to `1.0`, optionally applies crisp proportional upscaling, or injects a valid JPEG COM (`0xFF 0xFE`) or PNG `tEXt` chunk so the file opens everywhere at your exact minimum KB without pixelating faces.</li>
-        <li><strong>Resize Image in PDF Without Server Uploads:</strong> Select <strong>PDF</strong> in the output format pills under the preview card. PhotoKB first runs its binary-search JPEG encoder to hit your target KB and embeds the resulting image inside a zero-dependency PDF 1.4 `/DCTDecode` container locally in RAM.</li>
+        <li><strong>Zväčšiť veľkosť obrázka v KB čisto:</strong> Keď ostrý 12 KB sken zamietnu, pretože je pod 20 KB alebo 50 KB, vyplňte na tejto stránke voliteľné Min KB alebo otvorte nástroj Increase KB. PhotoKB zvýši kvalitu na 1.0, voliteľne použije ostré proporcionálne vergrößenie alebo vloží platný JPEG COM (0xFF 0xFE) alebo PNG tEXt chunk, aby súbor otvoríte kdekoľvek na presné minimálne KB bez pixelizácie tváre. (<a href="/increase-photo-size-in-kb/">Zväčšiť veľkosť obrázka v KB</a>)</li>
+        <li><strong>Zmenšiť veľkosť obrázka v PDF bez nahrávania na server:</strong> Vyberte PDF vo formáte pills pod náhľadovou kartu. PhotoKB najprv spustí svoj binárny vyhľadávač JPEG encoder na dosiahnutie cieľového KB a vloží výsledný obrázok do PDF 1.4 kontajnera bez závislostí priamo do RAM.</li>
       </ul>
 
       <h2 id="sec-devices">6. Zmena veľkosti fotografie PhotoKB na iPhone, Android, Samsung a Windows (bez aplikácie, bez registrácie)</h2>
-      <p>PhotoKB needs no app download, no Play Store permissions, and no account registration across phones or desktops:</p>
+      <p>PhotoKB nevyžaduje stiahnutie aplikácie, žiadne oprávnenia z Play Store a žiadnu registráciu účtu na telefónoch alebo počítačoch:</p>
       <ul>
-        <li><strong>iPhone &amp; iPad (Safari):</strong> Tap the upload box and select <em>Photo Library</em> or <em>Choose File</em>. Safari decodes Apple HEIC photos locally into HTML5 Canvas pixels so you can convert a 4 MB iPhone shot down to 50 KB or 100 KB JPG instantly.</li>
-        <li><strong>Android &amp; Samsung Galaxy (Chrome):</strong> Select up to 20 pictures from Samsung Gallery or Google Photos, pick a preset such as 20 KB or 100 KB, and download individual JPGs or one batch ZIP straight into your Downloads folder.</li>
-        <li><strong>Windows 10 / 11 &amp; macOS:</strong> Take a screenshot with <code>Win + Shift + S</code> (Windows) or <code>Cmd + Ctrl + Shift + 4</code> (Mac), click anywhere on PhotoKB, and press <code>Ctrl + V</code> (or <code>Cmd + V</code>) to compress directly from your clipboard.</li>
+        <li><strong>iPhone &amp; iPad (Safari):</strong> Kliknite na záložku uploadu a vyberte Fotoknihu alebo Vyberte súbor. Safari lokalne dekóduje apple HEIC fotky na HTML5 Canvas pixely, takže môžete okamžite premeniť 4 MB fotku z iPhone na JPG o veľkosť 50 KB alebo 100 KB.</li>
+        <li><strong>Android &amp; Samsung Galaxy (Chrome):</strong> Vyberte až 20 fotiek z galérie Samsung alebo Google Photos, vyberte preset ako 20 KB alebo 100 KB a stiahnite jednotlivé JPG alebo jeden balík ZIP priamo do priečinka Stiahnuté.</li>
+        <li><strong>Windows 10 / 11 &amp; macOS:</strong> Vytvorte snímku obrazovky pomocou Win + Shift + S (Windows) alebo Cmd + Ctrl + Shift + 4 (Mac), kliknite kdekoľvek na PhotoKB a stlačte Ctrl + V (alebo Cmd + V) na priamu kompresiu zo schránky.</li>
       </ul>
 
       <h2 id="sec-mistakes">7. Sedem najčastejších chýb pri kompresii fotografií JPG pre online portály</h2>
       <ol>
-        <li><strong>Leaving PNG selected when aiming for 20 KB or 50 KB:</strong> PNG is lossless DEFLATE compression and rarely drops under 120 KB for real camera portraits. Always switch Output Format to <strong>JPG</strong> for small KB targets.</li>
-        <li><strong>Uploading gray, shadowy phone scans of signatures:</strong> Indoor bulbs turn white notebook paper dark gray, wasting bytes and failing automated white-background checks. Toggle <strong>White Background Photo Cleaner</strong> on before downloading.</li>
-        <li><strong>Using 72 DPI measurements for 300 DPI print specs:</strong> Resizing 3.5 x 4.5 cm at 72 DPI yields only 99 x 127 pixels, which looks blocky when printed. Keep Print DPI at <strong>300 DPI</strong> for passports and exam forms.</li>
-        <li><strong>Ignoring Minimum KB rules:</strong> Portals that specify "20 KB to 50 KB" reject 16 KB files just as strictly as 55 KB files. Enter `20` in Optional Min KB and `50` in Target Max KB so PhotoKB guarantees both bounds.</li>
-        <li><strong>Distorting aspect ratios on portrait headshots:</strong> Unchecking Lock Aspect Ratio stretches faces vertically or horizontally. Keep Lock Aspect Ratio checked unless an exact rectangular signature box requires trimming first.</li>
-        <li><strong>Sending Aadhaar, passports, or bank documents to random cloud compressors:</strong> Local Canvas compression matches or beats server quality while keeping private ID bytes strictly inside your browser memory.</li>
-        <li><strong>Uploading raw 4000 x 3000 px files without checking dimensions:</strong> Keeping a 12 MP pixel grid inside 20 KB forces extreme compression artifacts. Enable Smart Scale or cap Max Width to `800 px` or `1200 px` for crisp small files.</li>
+        <li><strong>Ponechanie formátu PNG pri cieľovej veľkosti 20 KB alebo 50 KB:</strong> PNG používa bezztrátovú kompresiu DEFLATE a zriedka klesne pod 120 KB pri skutočných portretových fotografiách. Pre malé cieľové veľkosti v KB vždy prepnite Výstupný formát na JPG.</li>
+        <li><strong>Nahrávanie sivých, tieňových telefónových skenov podpisov:</strong> Vnútorné žiarovky prefarbia biely papier do sivého, čo plýtva bajtmi a neprejde automatickými kontrolami bieleho pozadia. Pred sťahovaním zapnite White Background Photo Cleaner.</li>
+        <li><strong>Používanie 72 DPI pre tlačové špecifikácie 300 DPI:</strong> Zmena veľkosti 3,5 x 4,5 cm pri 72 DPI dáva len 99 x 127 pixelov, čo pri tlači vyzerá hrubé. Pre pasy a prihlášky na examy ponechajte Tlačové DPI na 300 DPI.</li>
+        <li><strong>Ignorovanie pravidiel minimálnej veľkosti v KB:</strong> Portály, ktoré určujú 20 KB až 50 KB, zamietnu súbory 16 KB rovnako prísne ako súbory 55 KB. Zadajte 20 do Nepovinného minimálneho KB a 50 do Cieľového maximálneho KB, aby PhotoKB zaručilo obe hranice.</li>
+        <li><strong>Deformovanie pomeru strán pri portretových fotografiách:</strong> Odškrtnutím Uzamknúť pomer strán sa tváre rozťahujú zvisle alebo vodorovne. Ponechajte Uzamknúť pomer strán zaškrtnuté, pokiaľ presný obdĺžnikový podpisový box nevyžaduje najprv orezanie.</li>
+        <li><strong>Posielanie Aadhaar, pasov alebo bankových dokumentov na náhodné cloudové kompresory:</strong> Lokálna kompresia Canvas dosahuje alebo prevyšuje kvalitu servera a súkromné bajty ID ponechá striktne v pamäti prehliadača.</li>
+        <li><strong>Nahrávanie surových súborov 4000 x 3000 px bez kontroly rozmerov:</strong> Udržanie mriežky 12 MP pixelov v 20 KB vynúti extrémne kompresné artefakty. Zapnite Inteligentné škálovanie alebo limit Maximálna šírka na 800 px alebo 1200 px pre ostré malé súbory.</li>
       </ol>
     </article>
 

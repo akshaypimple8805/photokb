@@ -112,7 +112,7 @@
         <a href="/uz/" class="active" aria-current="page">Photo KB Resizer</a>
         <a href="/increase-photo-size-in-kb/">KB ni oshirish</a>
         <a href="/passport-photo-signature-kb/">Pasport va imzo</a>
-        <a href="#kb-guide">Qo‘llanma</a>
+        <a href="#kb-guide">Qanday ishlaydi</a>
         <a href="/contact/">Aloqa</a>
       </nav>
       <div class="header-controls">
@@ -197,10 +197,10 @@
                   <div class="control-block">
                     <label class="control-label" for="dpi-select">Chop DPI</label>
                     <select id="dpi-select" class="studio-select">
-                      <option value="72">72 DPI (Screen)</option>
+                      <option value="72">72 DPI (Ekran)</option>
                       <option value="96">96 DPI (Windows)</option>
-                      <option value="150">150 DPI (Standard Print)</option>
-                      <option value="300" selected>300 DPI (Passport / Photo Lab)</option>
+                      <option value="150">150 DPI (Standart chap)</option>
+                      <option value="300" selected>300 DPI (Pasport / Foto laboratoriya)</option>
                     </select>
                   </div>
                 </div>
@@ -219,10 +219,10 @@
                     <label class="control-label" for="output-max-width">Maksimal kenglik cheklovi</label>
                     <select id="output-max-width" class="studio-select">
                       <option value="0" selected>Asl kenglik</option>
-                      <option value="1920">1920 px (Full HD)</option>
-                      <option value="1200">1200 px (Blog / Portal)</option>
+                      <option value="1920">1920 px (To‘liq HD)</option>
+                      <option value="1200">1200 px (Blog / Portallar)</option>
                       <option value="1080">1080 px (Instagram)</option>
-                      <option value="800">800 px (Web Light)</option>
+                      <option value="800">800 px (Veb yengil)</option>
                     </select>
                   </div>
                 </div>
@@ -230,11 +230,11 @@
                 <div class="controls-2col">
                   <div class="control-block">
                     <label class="control-label" for="dim-width">Kenglik</label>
-                    <input id="dim-width" class="studio-input" type="number" min="1" step="any" value="" placeholder="Auto">
+                    <input id="dim-width" class="studio-input" type="number" min="1" step="any" value="" placeholder="Avto">
                   </div>
                   <div class="control-block">
                     <label class="control-label" for="dim-height">Balandlik</label>
-                    <input id="dim-height" class="studio-input" type="number" min="1" step="any" value="" placeholder="Auto">
+                    <input id="dim-height" class="studio-input" type="number" min="1" step="any" value="" placeholder="Avto">
                   </div>
                 </div>
 
@@ -381,7 +381,7 @@
     </section>
 
     <nav class="toc-card" aria-label="Table of contents">
-      <h2 class="toc-title">Tez O‘tish Yo‘riqnomasi</h2>
+      <h2 class="toc-title">Qaraladigan mavzular</h2>
       <ul class="toc-list">
         <li><a href="#sec-compression">1. Rasm hajmini sifatini yo‘qotmasdan KB da kamaytirish (Ikki-qismli qidiruv vs. Pastlab yuborish)</a></li>
         <li><a href="#sec-mb-to-kb">2. MB ga KB ga aylantirib 20 KB, 50 KB, 100 KB va 200 KB maqsadlariga tenglash</a></li>
@@ -395,126 +395,126 @@
     </nav>
 
     <article id="kb-guide" class="editorial-article">
-      <h2>To‘liq Rasm KB O‘lchamtaruvchi Yo‘riqnoma: Aniq Siqish, Birliklar, Mobil va Imtihon Specifikatsiyalari</h2>
-      <p>Rasmni to‘g‘ri kilobayt o‘lchamiga tayanish yuzga solingan yuzlar yoki maxfuul skanerlarni noma’lum serverlarga yuklashdan oldin to‘xtab qolmaslik. Siz sinf formasi uchun 20 KB rasm o‘lchatasiz, JPG ni sifatini yo‘qotmasdan 50 KB yoki 100 KB ga kompress qilishingiz, Windows yoki telefonida MB ga KB aylantirish yoki pasport o‘lchami 3.5 x 4.5 cm 300 DPI bo‘lgan rasmlar kerak bo‘lsa, PhotoKB butun tarzda brauzer ichida ishlaydi. Every workflow here is designed to keep faces sharp, documents readable, and exact byte counts verified in real time inside your browser with zero sign up and no app install.</p>
+      <h2>Rasmdan hajmini onlayn bepul qanday qaytarish (20 KB, 50 KB, 100 KB va pasport standartlari)</h2>
+      <p>Rasmni to‘g‘ri kilobayt o‘lchamiga tayanish yuzga solingan yuzlar yoki maxfuul skanerlarni noma’lum serverlarga yuklashdan oldin to‘xtab qolmaslik. Siz sinf formasi uchun 20 KB rasm o‘lchatasiz, JPG ni sifatini yo‘qotmasdan 50 KB yoki 100 KB ga kompress qilishingiz, Windows yoki telefonida MB ga KB aylantirish yoki pasport o‘lchami 3.5 x 4.5 cm 300 DPI bo‘lgan rasmlar kerak bo‘lsa, PhotoKB butun tarzda brauzer ichida ishlaydi. Barcha jarayonlar yuzlarni aniq, hujjatlarni o‘qishga qulay va bayt miqdorini brauzer ichida real vaqtda tekshirib turish uchun mo‘ljallangan, ro‘yxatdan o‘tish kerak emas, hech qanday ilova o‘rnatmasdan.</p>
 
       <h2 id="sec-compression">1. Rasm hajmini sifatini yo‘qotmasdan KB da kamaytirish (Ikki-qismli qidiruv vs. Pastlab yuborish)</h2>
-      <p>Most free photo KB resize websites use naive one-shot compression. When you ask for a <strong>20 kb photo resize</strong>, legacy tools hardcode quality to 0.25 and silently shrink a 400 x 300 portrait down to 114 x 85 pixels, producing a blurry 6.8 KB file that wastes 65% of your allowed clarity budget. PhotoKB fixes both problems with an 11-step binary search across JPEG and WebP quality levels (`0.96` down to `0.08`) at your exact requested pixels first.</p>
-      <p>If a 413 x 531 passport image fits cleanly under 20 KB at quality `0.68`, our image size reducer in KB picks `0.68` (`~18.4 KB`), keeping skin texture, glasses, and dates crisp. Only when quality `0.08` still exceeds your cap (and Smart Scale is enabled) does PhotoKB gently scale dimensions down proportionally using square-root byte math until the output lands just inside your byte limit.</p>
+      <p>Ko&#x27;p bepul rasm KB o&#x27;lcham saytlari oddiy bir marta siqish usulidan foydalanadi. Siz 20 KB rasm o&#x27;lchamini so&#x27;rganda, eski vositalar sifatni 0.25 ga qo&#x27;ydi va 400 x 300 portretni 114 x 85 pikselga sirrli qisqiradi, bu esa 6,8 KB kabi bulgan faylga olib keliydi va aniqlik budgetingizning 65 foizini sarflaydi. PhotoKB ikkala muammoni ham hal qiladi: sizning so&#x27;ragan pikselingizda avval JPEG va WebP sifat darajalari (0,96 dan 0,08 gacha) bo&#x27;yicha 11-bosqichli ikkilik qidiruv amalga oshiriladi.</p>
+      <p>Agar 413 x 531 pasport rasmi sifat 0,68 da to&#x27;g&#x27;ridan-to&#x27;g&#x27;ri 20 KB dan kichik bo&#x27;lsa, bizning rasm o&#x27;lchamini KB ga kamaytiruvchi vosita 0,68 (taqribiy 18,4 KB) ni tanlaydi, shuning uchun cild textrurasi, ko&#x27;zoynaklar va sanalar aniq qaladi. Faqat 0,08 sifat ham sizning cheklovingizdan oshsa (va Smart Scale yoqilgan bo&#x27;lsa), PhotoKB o&#x27;lchamlarni kvadrat-ildiz bayt hisobi asosida proporsional qisqiradi va chiqish fayl bayt chekloviga to&#x27;g&#x27;ri kirishini ta&#x27;minlaydi.</p>
 
       <div class="table-wrap">
         <table>
           <thead>
             <tr>
-              <th>Capability / Metric</th>
-              <th>PhotoKB (Local Binary Search)</th>
+              <th>Imkoniyat / Ko‘rsatkich</th>
+              <th>PhotoKB (Mahalliy ikkilik qidiruv)</th>
               <th>Pi7 / SimpleImageResizer / 11zon</th>
-              <th>Generic Suites (iLoveIMG / ReduceImages)</th>
+              <th>Umumiy majmualar (iLoveIMG / ReduceImages)</th>
             </tr>
           </thead>
           <tbody>
-            <tr><td><strong>Exact 20 KB Accuracy</strong></td><td>~18 to 19.8 KB (highest quality fit)</td><td>Often undershoots to 6.8 to 12.8 KB (blurry)</td><td>No direct target KB selector</td></tr>
-            <tr><td><strong>Silent Dimension Shrink</strong></td><td>Never unless Smart Scale fallback is required</td><td>Silent 400x300 to 114x85 shrink</td><td>Manual pixel box only, no byte cap</td></tr>
-            <tr><td><strong>Min to Max KB Range</strong></td><td>Built-in (10 to 20 KB, 20 to 50 KB + padding)</td><td>Missing minimum KB enforcement</td><td>Missing</td></tr>
-            <tr><td><strong>Server Upload &amp; Privacy</strong></td><td>0% upload (100% browser RAM Canvas)</td><td>Remote server upload + heavy ad overlays</td><td>Cloud queue + login walls for batch</td></tr>
-            <tr><td><strong>Batch ZIP &amp; PDF Export</strong></td><td>Up to 20 images in 1 pure-JS ZIP or PDF 1.4</td><td>Single-file only or CORS/hang errors on PNG</td><td>Paid tier for batch or PDF limits</td></tr>
+            <tr><td><strong>Aniq 20 KB aniqligi</strong></td><td>~18 dan 19,8 KB gacha (eng yuqori sifatli moslik)</td><td>Ko‘pincha 6,8 dan 12,8 KB gacha pastlasadi (bulgan)</td><td>To&#x27;liq yuklab olish yo&#x27;q</td></tr>
+            <tr><td><strong>Sarlavatchasiz kenglik kamaytirish</strong></td><td>Faqat Smart Scale avtomatik kamaytirish kerak bo&#x27;lsa</td><td>Sarlavatchasiz 400x300 dan 114x85 ga kamaytirish</td><td>Faqat manual pixel kuti, byte cheklovi yo&#x27;q</td></tr>
+            <tr><td><strong>Min va Max KB oralig&#x27;i</strong></td><td>Bulutdan o&#x27;chirilgan (10-20 KB, 20-50 KB + to&#x27;ldirish)</td><td>Minimum KB cheklovi yo&#x27;q</td><td>Mavjud emas</td></tr>
+            <tr><td><strong>Server yuklash va maxfiyylik</strong></td><td>0% yuklash (100% brauzer RAM Canvas)</td><td>Uzaktan server yuklash + og&#x27;irlikli reklama sovunmalari</td><td>Cloud qabuli + guruh yuklamasi uchun login chiziqlar</td></tr>
+            <tr><td><strong>Topshiriq ZIP va PDF eksporti</strong></td><td>1 ta pure-JS ZIP yoki PDF 1.4 ga g&#x27;acha 20 ta rasm</td><td>Faqat bitta fayl yoki CORS/xatolar PNG bo&#x27;lsa</td><td>Topshiriq va PDF cheklovi uchun to&#x27;liq balans</td></tr>
           </tbody>
         </table>
       </div>
 
       <h2 id="sec-mb-to-kb">2. MB ga KB ga aylantirib 20 KB, 50 KB, 100 KB va 200 KB maqsadlariga tenglash</h2>
-      <p>Modern smartphone cameras shoot 12 MP to 48 MP photos weighing 3 MB to 8 MB (`3,072 KB` to `8,192 KB`), while scholarship forms, job portals, and visa applications routinely enforce strict limits such as <strong>20 KB</strong>, <strong>50 KB</strong>, <strong>100 KB</strong>, or <strong>200 KB</strong>. Converting MB to KB cleanly requires understanding binary kilobyte thresholds (`1 KB = 1,024 bytes`, `1 MB = 1,024 KB`) so portal validators never reject a 50.4 KB file that looked like 50 KB in Finder or Explorer.</p>
+      <p>Moderni smartphone kamera-lari 12 MP dan 48 MP gacha rasmlar chiqaradi, ular 3 MB dan 8 MB (3,072 KB dan 8,192 KB) o&#x27;lchami bilan keladi, scholarship forms, job portals va visa applications oddiy ravishda 20 KB, 50 KB, 100 KB yoki 200 KB kabi cheklovlarni qo&#x27;llaydi. MB ni KB ga to&#x27;g&#x27;ri aylantirish binary kilobyte cheklovlarini bilish talab qiladi (1 KB = 1,024 bayt, 1 MB = 1,024 KB), shuning uchun portal validatorlari hech-kaday 50.4 KB faylni 50 KB kabi rad etmaydi.</p>
 
       <div class="table-wrap">
         <table>
           <thead>
             <tr>
-              <th>Target Size Preset</th>
-              <th>Exact Byte Limit (1024 Basis)</th>
-              <th>Typical Pixel Sweet Spot</th>
-              <th>Common Real-World Use Case</th>
+              <th>Hujjat o&#x27;lchami belgilandi</th>
+              <th>To&#x27;liq bayt cheklovi (1024 asosida)</th>
+              <th>Oddiy Pixel soddalashtirish joyi</th>
+              <th>Oddiy amaliy ishchi misol</th>
             </tr>
           </thead>
           <tbody>
-            <tr><td><strong>10 KB to 20 KB</strong></td><td>10,240 to 20,480 bytes</td><td>140 x 60 px to 300 x 150 px (Sign) or 250 x 320 px</td><td>Exam signatures, thumb impressions, tight bank KYC icons</td></tr>
-            <tr><td><strong>20 KB to 50 KB</strong></td><td>20,480 to 51,200 bytes</td><td>3.5 x 4.5 cm (413 x 531 px) @ 300 DPI</td><td>SSC, UPSC, India Post GDS, university admit card passport photos</td></tr>
-            <tr><td><strong>100 KB Target</strong></td><td>102,400 bytes max</td><td>600 x 600 px to 1080 px wide JPG</td><td>PAN card documents, scholarship PDFs, government portal attachments</td></tr>
-            <tr><td><strong>200 KB to 500 KB</strong></td><td>204,800 to 512,000 bytes</td><td>1200 to 1920 px Full HD JPG / WebP</td><td>Resume portraits, property listings, fast WordPress blog images</td></tr>
+            <tr><td><strong>10 KB dan 20 KB gacha</strong></td><td>10 240 dan 20 480 bayt gacha</td><td>140 x 60 px dan 300 x 150 px (Belgi) yoki 250 x 320 px</td><td>Imtihon belgisi, bo&#x27;sh qoplangan parmak tashvishi, bank KYC maydonchalari</td></tr>
+            <tr><td><strong>20 KB dan 50 KB gacha</strong></td><td>20 480 dan 51 200 bayt gacha</td><td>3.5 x 4.5 sm (413 x 531 px) @ 300 DPI</td><td>SSC, UPSC, Bharat Post GDS, universitet kirish hujjatlarining pasport rasmlari</td></tr>
+            <tr><td><strong>100 KB maqsad</strong></td><td>102 400 baytdan oshmasin</td><td>600 x 600 px dan 1080 px kenglikdagi JPG</td><td>PAN karta hujjatlari, stipendiya PDF fayllari, davlat portallariga yuklanadigan fayllar</td></tr>
+            <tr><td><strong>200 KB dan 500 KB gacha</strong></td><td>204 800 dan 512 000 bayt gacha</td><td>1200 dan 1920 px Full HD JPG / WebP</td><td>Rezyume portretlari, mulk e&#x27;lonlari, tez WordPress blog rasmlari</td></tr>
           </tbody>
         </table>
       </div>
 
       <div class="eave-grid">
         <div class="eave-box">
-          <h3>Compress JPG Without Losing Quality</h3>
-          <p>JPG uses discrete cosine transform (DCT) blocks tuned for natural photography. Keeping pixel dimensions intact while lowering JPEG quality from `0.95` to `0.78` often reduces a 2.4 MB photo down to ~180 KB with virtually zero visible banding to human eyes.</p>
+          <h3>JPG ni sifatini saqlab siqish</h3>
+          <p>JPG discrete cosine transform (DCT) bloklari tabiiy rasmlar uchun o&#x27;rnatilgan. Piksel o&#x27;lchamlarini o&#x27;zgartirmasdan JPEG sifatini 0.95 dan 0.78 ga pastga keltirib, 2.4 MB rasmlarni ko&#x27;pcha 180 KB ga yetkazish mumkin ko&#x27;ra ko&#x27;rinish bo&#x27;yicha cheklovsiz bo&#x27;ladi.</p>
         </div>
         <div class="eave-box">
-          <h3>When WebP Beats JPG</h3>
-          <p>Publishing blog heroes, e-commerce thumbnails, or portfolio galleries? Switching output format to <strong>WebP</strong> typically achieves 25% to 35% smaller KB sizes than JPG at matching visual sharpness while preserving alpha transparency.</p>
+          <h3>WebP qachon JPG dan yaxshiroq</h3>
+          <p>Blog kahramonlarini, e-commerce miniaturasini yoki portfel rasmlarini nashr qilmoqchimisiz? Chiquvchi formatni WebP ga o‘tkazish, bir xil vizual aniqlikda JPG ga nisbatan 25% dan 35% gacha kichikroq KB hajmini beradi va alohida shaffoflikni saqlaydi.</p>
         </div>
       </div>
 
       <h2 id="sec-units-dpi">3. Piksel, cm, mm va inch da tasdiqlikda (300 DPI) tashrif buyurib o&#x27;lchating (Amal qilish matematika bilan)</h2>
-      <p>Official instructions rarely ask for pixels directly. Instead, passport offices and exam boards specify physical print units in centimeters (`cm`), millimeters (`mm`), or inches (`in`) paired with a Dots Per Inch (`DPI`) density such as `300 DPI`. Inside Step 3 More Options, switching `#dim-unit` between `px`, `cm`, `mm`, and `in` recalculates exact integer pixels automatically using `1 inch = 2.54 cm = 25.4 mm`.</p>
+      <p>Rasmiylik buyurtmalari oddiy px ni to&#x27;g&#x27;ridan-to&#x27;g&#x27;ri so&#x27;ray olmaydi. Biroq, pasport kafedralari va sinflar bo&#x27;limi sentimetr (cm), millim (mm) yoki inch (in) bo&#x27;yicha bo&#x27;lish va Dotlar Birinchada (DPI) yo&#x27;nalishi kabi 300 DPI kabi yo&#x27;nalishlarni talab qiladi. 3-chi qadam: Qo&#x27;shimcha sozlamalarda, birinchalik birimlar tugunini px, cm, mm va orasida o&#x27;zgartirganda, avtomatik butun px raqamlari to&#x27;g&#x27;ri hisoblanadi. 1 inch = 2.54 cm = 25.4 mm tenglikka asoslanib hisoblanadi.</p>
 
       <div class="formula-box">
-        <strong>Worked Unit-to-Pixel &amp; KB Math (Passport Size Photo 3.5 x 4.5 cm @ 300 DPI):</strong><br>
-        Formula: <code>Pixels = round((Centimeters / 2.54) * DPI)</code><br>
-        Width: <code>round((3.5 / 2.54) * 300) = round(413.38) = 413 px</code><br>
-        Height: <code>round((4.5 / 2.54) * 300) = round(531.49) = 531 px</code><br>
-        US Visa / OCI (2 x 2 in @ 300 DPI): <code>2 * 300 = 600 x 600 px</code><br>
-        Uncompressed RGB Bitmap = <code>413 * 531 * 3 bytes = 657,909 bytes (~642 KB)</code><br>
-        Binary-Search JPEG @ q=0.72 (~14:1 compression) = <code>~45 KB</code> (fits squarely inside a 20 to 50 KB portal window).
+        <strong>Bir o&#x27;lchovdan piksel va KB hisoblash misoli (Pasport rasm o&#x27;lchami 3.5 x 4.5 sm @ 300 DPI):</strong><br>
+        <code>Formula: Pixels = round((Centimeters / 2.54) * DPI)</code><br>
+        <code>Chirov: round((3.5 / 2.54) * 300) = 413 px</code><br>
+        <code>Bo&#x27;yi: round((4.5 / 2.54) * 300) = 531 px</code><br>
+        <code>Viza / OCI (2 x 2 in @ 300 DPI): 2 * 300 = 600 x 600 px</code><br>
+        <code>Saralmasiz RGB Bitmapi = 413 * 531 * 3 bytes = 657,909 bytes (~642 KB)</code><br>
+        <code>Binary-Search JPEG @ q=0.72 (~14:1 kompressiya) = ~45 KB (20 dan 50 KB gacha bo&#x27;lgan portaldagi to&#x27;g&#x27;ri joylashtirilib qoladi).</code>
       </div>
 
       <h2 id="sec-passport-sign">4. Pasport o&#x27;lchamli rasim 3.5 x 4.5 cm, imzo KB va Oq fonli rasim</h2>
-      <p>Rejected exam applications almost always fail on three details: wrong aspect ratio, shadows across white paper backgrounds, or falling just outside a strict Min-Max KB range (for example, an image compressed down to 14 KB when the portal demands 20 KB to 50 KB). Use our dedicated <a href="/passport-photo-signature-kb/">Passport Photo &amp; Signature KB Resizer</a> to lock dimensions, whiten gray studio or notebook backgrounds to pure `#ffffff`, and enforce both Minimum KB and Maximum KB in one click.</p>
+      <p>Qabul qilinmaydigan sinfnomalar oddiylikka 3 ta elementga bog&#x27;liq: noto&#x27;g&#x27;ri asoslash koeffitsiyenti, oq qog&#x27;oz bilan rasmi, yoki 20 KB dan 50 KB gacha bo&#x27;lgan cheklangan KB oralig&#x27;ida cheklanish (masalan, portaldan 20 KB ga 50 KB gacha talab qilinayotgan holda, rasm 14 KB ga tushib qolganda). Maxsus vositangizni oching: <a href="/passport-photo-signature-kb/">Pasport Rasm va Imzo KB</a> o&#x27;lchamlarni to&#x27;g&#x27;irlash, oq-rofgar studio yoki notbuk fonlarini toliq #ffffff ga oqibatmoq, va bir bosqichda Minimum KB va Maximum KB belgiligini amalga oshirmoq.</p>
 
       <div class="table-wrap">
         <table>
           <thead>
             <tr>
-              <th>Portal / Document Type</th>
-              <th>Physical / Pixel Dimensions</th>
-              <th>DPI / Aspect</th>
-              <th>Required KB Range</th>
+              <th>Portal / hujjat turi</th>
+              <th>Fizikik / Pikseldimenzionlar</th>
+              <th>DPI / Aspekt</th>
+              <th>Kerakli KB diapazoni</th>
             </tr>
           </thead>
           <tbody>
             <tr><td><strong>Passport Size Photo (IN / EU)</strong></td><td>3.5 x 4.5 cm (413 x 531 px)</td><td>300 DPI (7:9)</td><td>20 KB to 50 KB JPG</td></tr>
-            <tr><td><strong>US Visa / OCI Square Photo</strong></td><td>2 x 2 in (600 x 600 px)</td><td>300 DPI (1:1)</td><td>50 KB to 240 KB JPG</td></tr>
-            <tr><td><strong>Exam Signature (Standard)</strong></td><td>140 x 60 px (or 3.5 x 1.5 cm)</td><td>Landscape</td><td>10 KB to 20 KB JPG</td></tr>
-            <tr><td><strong>SSC / UPSC / GDS / RTPS Photo</strong></td><td>3.5 x 4.5 cm (or 200 x 230 px)</td><td>300 DPI</td><td>20 KB to 50 KB JPG</td></tr>
-            <tr><td><strong>NSDL / UTIITSL PAN Card</strong></td><td>2.5 x 3.5 cm (213 x 213 px PAN)</td><td>200 to 300 DPI</td><td>Under 50 KB JPG</td></tr>
+            <tr><td><strong>US Visa / OCI To&#x27;g&#x27;ri rasmini</strong></td><td>2 x 2 in (600 x 600 px)</td><td>300 DPI (1:1)</td><td>50 KB to 240 KB JPG</td></tr>
+            <tr><td><strong>Siga (Standart)</strong></td><td>140 x 60 px (yoki 3.5 x 1.5 sm)</td><td>Afsuska</td><td>10 KB dan 20 KB gacha JPG</td></tr>
+            <tr><td><strong>SSC / UPSC / GDS / RTPS rasm</strong></td><td>3.5 x 4.5 sm (yoki 200 x 230 px)</td><td>300 DPI</td><td>20 KB dan 50 KB gacha JPG</td></tr>
+            <tr><td><strong>NSDL / UTIITSL PAN karta</strong></td><td>2.5 x 3.5 sm (213 x 213 px PAN)</td><td>200 dan 300 DPI gacha</td><td>50 KB dan kam JPG</td></tr>
           </tbody>
         </table>
       </div>
 
       <h2 id="sec-increase-pdf">5. Rasim KB ni oshiring va PDF da yerlocik ravishda tashrif buyurib o&#x27;lchating</h2>
-      <p>Two common portal edge cases trip up standard compressors: undersized photos that fail a minimum KB check, and portals that require a single-page PDF under 100 KB or 200 KB.</p>
+      <p>Ikki xil portaldagi oddiy siqish vositalarini xato qiladigan holat mavjud: minimal KB tekshiruvdan o‘tmaydigan kichik rasmlar va bitta sahifalik PDF faylni 100 KB yoki 200 KB dan kam talab qiladigan portallar.</p>
       <ul>
-        <li><strong>Increase Image Size in KB Cleanly:</strong> When a sharp 12 KB scan gets rejected for being under 20 KB or 50 KB, open <a href="/increase-photo-size-in-kb/">Increase Image Size in KB</a> (or fill Optional Min KB on this page). PhotoKB raises quality to `1.0`, optionally applies crisp proportional upscaling, or injects a valid JPEG COM (`0xFF 0xFE`) or PNG `tEXt` chunk so the file opens everywhere at your exact minimum KB without pixelating faces.</li>
-        <li><strong>Resize Image in PDF Without Server Uploads:</strong> Select <strong>PDF</strong> in the output format pills under the preview card. PhotoKB first runs its binary-search JPEG encoder to hit your target KB and embeds the resulting image inside a zero-dependency PDF 1.4 `/DCTDecode` container locally in RAM.</li>
+        <li><strong>Rasm hajmini KB bo‘yicha tozala orqali oshirish:</strong> 12 KB ga tushgan to&#x27;g&#x27;ri skaner rasmi 20 KB yoki 50 KB cheklig&#x27;ida rad etilganda, Bu sahifada Oson Min KB ni to&#x27;ldiring yoki KB oshirish vositangizni oching. PhotoKB sifatini 1.0 ga oshiradi, ixtiyoriy ravishda to&#x27;g&#x27;ri o&#x27;lchovli kengaytma yoki to&#x27;g&#x27;ri JPEG COM (0xFF 0xFE) yoki PNG tEXt qismini qo&#x27;shadi, shuning uchun rasm har joyda yuklanadi sizning aniq minimal KB hajmingizga, chiroyli ko&#x27;rinish bilan yuzlar tozalanmaydi. (<a href="/increase-photo-size-in-kb/">Rasm Hajmini KB da Ko‘tarish</a>)</li>
+        <li><strong>Serverga yuklamasdan PDF ichida rasm o‘lchamini o‘zgartirish:</strong> Oldingi karta ostidagi format qutularidan PDF ni tanlang. PhotoKB avval maqsadli KB ga erishish uchun ikkilik qidiruvli JPEG kodlashtiruvchini ishga tushiradi va natija rasmini yerda RAM ichida nol-bog&#x27;liqlik PDF 1.4 konteyneriga joylashtiradi.</li>
       </ul>
 
       <h2 id="sec-devices">6. iPhone, Android, Samsung va Windows da Photo KB o&#x27;lchab (Dastur yo&#x27;q, Ro&#x27;yxatdan o&#x27;tish yo&#x27;q)</h2>
-      <p>PhotoKB needs no app download, no Play Store permissions, and no account registration across phones or desktops:</p>
+      <p>PhotoKB hech qanday ilova yuklash, Play Store ruxsatlari yoki telefon va kompyuterlarda ro‘yxatdan o‘tishni talab qilmaydi:</p>
       <ul>
-        <li><strong>iPhone &amp; iPad (Safari):</strong> Tap the upload box and select <em>Photo Library</em> or <em>Choose File</em>. Safari decodes Apple HEIC photos locally into HTML5 Canvas pixels so you can convert a 4 MB iPhone shot down to 50 KB or 100 KB JPG instantly.</li>
-        <li><strong>Android &amp; Samsung Galaxy (Chrome):</strong> Select up to 20 pictures from Samsung Gallery or Google Photos, pick a preset such as 20 KB or 100 KB, and download individual JPGs or one batch ZIP straight into your Downloads folder.</li>
-        <li><strong>Windows 10 / 11 &amp; macOS:</strong> Take a screenshot with <code>Win + Shift + S</code> (Windows) or <code>Cmd + Ctrl + Shift + 4</code> (Mac), click anywhere on PhotoKB, and press <code>Ctrl + V</code> (or <code>Cmd + V</code>) to compress directly from your clipboard.</li>
+        <li><strong>iPhone va iPad (Safari):</strong> Yuklash maydonini bosing va Photo Library yoki Choose File ni tanlang. Safari Apple HEIC rasmlarni HTML5 Canvas piksellariga yerda dekodlayadi, shuning uchun 4 MB iPhone suratini 50 KB yoki 100 KB JPG ga turli xil vaqtda o‘tkazib yuborishingiz mumkin.</li>
+        <li><strong>Android va Samsung Galaxy (Chrome):</strong> Samsung Gallery yoki Google Photos dan 20 gacha rasmni tanlang, 20 KB yoki 100 KB kabi oldindan sozlangan variantni tanlang va alohida JPG larni yoki bir xil ZIP faylni yuklab oling.</li>
+        <li><strong>Windows 10 / 11 va macOS:</strong> Win + Shift + S (Windows) yoki Cmd + Ctrl + Shift + 4 (Mac) yordamida ekran ekranga chiqaring, PhotoKB ga hech qanday joyni bosing, va Ctrl + V (ya da Cmd + V) bosib, klipboarddan to&#x27;g&#x27;ridan-to&#x27;g&#x27;ri kompress qilng.</li>
       </ul>
 
       <h2 id="sec-mistakes">7. Online portallar uchun JPG rasimlarni bosqichli oshirishda 7 ta oddiy xatolik</h2>
       <ol>
-        <li><strong>Leaving PNG selected when aiming for 20 KB or 50 KB:</strong> PNG is lossless DEFLATE compression and rarely drops under 120 KB for real camera portraits. Always switch Output Format to <strong>JPG</strong> for small KB targets.</li>
-        <li><strong>Uploading gray, shadowy phone scans of signatures:</strong> Indoor bulbs turn white notebook paper dark gray, wasting bytes and failing automated white-background checks. Toggle <strong>White Background Photo Cleaner</strong> on before downloading.</li>
-        <li><strong>Using 72 DPI measurements for 300 DPI print specs:</strong> Resizing 3.5 x 4.5 cm at 72 DPI yields only 99 x 127 pixels, which looks blocky when printed. Keep Print DPI at <strong>300 DPI</strong> for passports and exam forms.</li>
-        <li><strong>Ignoring Minimum KB rules:</strong> Portals that specify "20 KB to 50 KB" reject 16 KB files just as strictly as 55 KB files. Enter `20` in Optional Min KB and `50` in Target Max KB so PhotoKB guarantees both bounds.</li>
-        <li><strong>Distorting aspect ratios on portrait headshots:</strong> Unchecking Lock Aspect Ratio stretches faces vertically or horizontally. Keep Lock Aspect Ratio checked unless an exact rectangular signature box requires trimming first.</li>
-        <li><strong>Sending Aadhaar, passports, or bank documents to random cloud compressors:</strong> Local Canvas compression matches or beats server quality while keeping private ID bytes strictly inside your browser memory.</li>
-        <li><strong>Uploading raw 4000 x 3000 px files without checking dimensions:</strong> Keeping a 12 MP pixel grid inside 20 KB forces extreme compression artifacts. Enable Smart Scale or cap Max Width to `800 px` or `1200 px` for crisp small files.</li>
+        <li><strong>PNG ni 20 KB yoki 50 KB maqsadida belgilanganda tanlanganda soling:</strong> PNG ha lossless DEFLATE kompressiya bo&#x27;ladi va haqiqiy kamera portretlari uchun oddiycha 120 KB dan pastga tushmaydi. Kichik KB maqsadlari uchun Chiqish Formati ni JPG ga o&#x27;zgartiring.</li>
+        <li><strong>Telefon imzo imzolari bo&#x27;yuncha gri, gölgeli skaner yuklab berish:</strong> Ichki lampalar oddiy qog&#x27;oz qog&#x27;ozini qora qiladi, bytelari bo&#x27;yi bo&#x27;lib ketadi va avtomatik oq-oq fon tekshiruvlari o&#x27;tkazib yuboradi. Yuklab berishdan oldin White Background Photo Cleaner ni yoqing.</li>
+        <li><strong>300 DPI belgilari uchun 72 DPI miyolovlari:</strong> 3.5 x 4.5 cm ni 72 DPI ga teskari ayirib berish 99 x 127 pixel natijasiga olib keladi, bu chiroyli chiroyli chiqarilganda blokli ko&#x27;rinadi. Passport va sinfnomalar uchun Print DPI ni 300 DPI saqlang.</li>
+        <li><strong>Minimum KB qoidalari haqida imtihon bermaslik:</strong> Portallar 20 KB dan 50 KB oralig&#x27;ini belgilab, 16 KB fayllarni 55 KB fayllar kabi samarali rad etadi. PhotoKB ga 20 ni Optional Min KB va 50 ni Target Max KB sifatida kiriting, bu esa ikkala chegarani ta&#x27;minlanadi.</li>
+        <li><strong>Portrait portretlar bo&#x27;yuncha keskinliklarni torttirish:</strong> Lock Aspect Ratio (O&#x27;qinchilikni saqlash) chekboxi o&#x27;chirilganda yuz yoki kenglik to&#x27;g&#x27;ridan-to&#x27;g&#x27;ri uzatiladi. Lock Aspect Ratio ni belgilang, chunki imzo belgilangan to&#x27;rtburchak imzolash uchun keskinlikni kesish oldin kerak bo&#x27;lsa bo&#x27;lmaslik.</li>
+        <li><strong>Aadhaar, pasport yoki bank hujjalarini xavfsiz emas bulut kompressorlariga yuborish:</strong> Lokal Canvas kompressori server sifatiga teng yoki undan yuqori sifatda bo&#x27;ladi, chunki shifrlanmagan ID bytelari o&#x27;zingizning brauzer hafizasiz ichida aniq saqlanadi.</li>
+        <li><strong>O&#x27;lchamlarni tekshirib 4000 x 3000 px bo&#x27;lgan asl fayllarni yuklab berish:</strong> 20 KB ichida 12 MP pixel grid saqlash arz etishni kuchli kompressiya artefaktlariga olib keladi. Smart Scale ni yoqing yoki Max Width ni 800 px yoki 1200 px ga cheklang, chunki kichik fayllarda to&#x27;liq tushuncha yuzaga keladi.</li>
       </ol>
     </article>
 

@@ -112,7 +112,7 @@
         <a href="/ja/" class="active" aria-current="page">Photo KB リサイザー</a>
         <a href="/increase-photo-size-in-kb/">KBを増やす</a>
         <a href="/passport-photo-signature-kb/">パスポート＆署名</a>
-        <a href="#kb-guide">ガイド</a>
+        <a href="#kb-guide">仕組み</a>
         <a href="/contact/">お問い合わせ</a>
       </nav>
       <div class="header-controls">
@@ -197,10 +197,10 @@
                   <div class="control-block">
                     <label class="control-label" for="dpi-select">印刷 DPI</label>
                     <select id="dpi-select" class="studio-select">
-                      <option value="72">72 DPI (Screen)</option>
-                      <option value="96">96 DPI (Windows)</option>
-                      <option value="150">150 DPI (Standard Print)</option>
-                      <option value="300" selected>300 DPI (Passport / Photo Lab)</option>
+                      <option value="72">72 DPI（画面）</option>
+                      <option value="96">96 DPI（Windows）</option>
+                      <option value="150">150 DPI（標準印刷）</option>
+                      <option value="300" selected>300 DPI（パスポート／フォトラボ）</option>
                     </select>
                   </div>
                 </div>
@@ -219,10 +219,10 @@
                     <label class="control-label" for="output-max-width">最大幅制限</label>
                     <select id="output-max-width" class="studio-select">
                       <option value="0" selected>元の幅</option>
-                      <option value="1920">1920 px (Full HD)</option>
-                      <option value="1200">1200 px (Blog / Portal)</option>
-                      <option value="1080">1080 px (Instagram)</option>
-                      <option value="800">800 px (Web Light)</option>
+                      <option value="1920">1920 px（フルHD）</option>
+                      <option value="1200">1200 px（ブログ／ポータル）</option>
+                      <option value="1080">1080px（Instagram）</option>
+                      <option value="800">800 px（Web軽量）</option>
                     </select>
                   </div>
                 </div>
@@ -230,11 +230,11 @@
                 <div class="controls-2col">
                   <div class="control-block">
                     <label class="control-label" for="dim-width">幅</label>
-                    <input id="dim-width" class="studio-input" type="number" min="1" step="any" value="" placeholder="Auto">
+                    <input id="dim-width" class="studio-input" type="number" min="1" step="any" value="" placeholder="自動">
                   </div>
                   <div class="control-block">
                     <label class="control-label" for="dim-height">高さ</label>
-                    <input id="dim-height" class="studio-input" type="number" min="1" step="any" value="" placeholder="Auto">
+                    <input id="dim-height" class="studio-input" type="number" min="1" step="any" value="" placeholder="自動">
                   </div>
                 </div>
 
@@ -381,7 +381,7 @@
     </section>
 
     <nav class="toc-card" aria-label="Table of contents">
-      <h2 class="toc-title">クイックジャンプガイド</h2>
+      <h2 class="toc-title">トピック一覧</h2>
       <ul class="toc-list">
         <li><a href="#sec-compression">1. 品質を損なわずに写真サイズを KB で縮小（二分探索 vs 不足）</a></li>
         <li><a href="#sec-mb-to-kb">2. MBからKBへ変換し、正確に20KB、50KB、100KB、200KBの目標値に合わせる</a></li>
@@ -395,126 +395,126 @@
     </nav>
 
     <article id="kb-guide" class="editorial-article">
-      <h2>完全な写真 KB リサイザーガイド：正確な圧縮、単位、モバイルおよび試験仕様</h2>
-      <p>正確なキロバイト目標に合わせて画像をリサイズしても、顔がぼやけたり、プライベートなスキャンを未知のサーバーにアップロードしたりすることはありません。試験用フォーム用の20 KB写真リサイズ、品質を損なわない50 KBまたは100 KB JPG圧縮、Windowsや携帯電話でのMBからKBへの変換、3.5 x 4.5 cmのパスポートサイズ写真300 DPIなど、PhotoKBは完全にブラウザ内で動作します。 Every workflow here is designed to keep faces sharp, documents readable, and exact byte counts verified in real time inside your browser with zero sign up and no app install.</p>
+      <h2>オンライン無料で画像をKB単位でリサイズする方法（20 KB、50 KB、100 KB、パスポート規格）</h2>
+      <p>正確なキロバイト目標に合わせて画像をリサイズしても、顔がぼやけたり、プライベートなスキャンを未知のサーバーにアップロードしたりすることはありません。試験用フォーム用の20 KB写真リサイズ、品質を損なわない50 KBまたは100 KB JPG圧縮、Windowsや携帯電話でのMBからKBへの変換、3.5 x 4.5 cmのパスポートサイズ写真300 DPIなど、PhotoKBは完全にブラウザ内で動作します。 すべてのワークフローは、顔の鮮明さ、文書の読みやすさ、正確なバイト数をブラウザ内でリアルタイムに検証し、サインアップ不要、アプリインストール不要で実現するよう設計されています。</p>
 
       <h2 id="sec-compression">1. 品質を損なわずに写真サイズを KB で縮小（二分探索 vs 不足）</h2>
-      <p>Most free photo KB resize websites use naive one-shot compression. When you ask for a <strong>20 kb photo resize</strong>, legacy tools hardcode quality to 0.25 and silently shrink a 400 x 300 portrait down to 114 x 85 pixels, producing a blurry 6.8 KB file that wastes 65% of your allowed clarity budget. PhotoKB fixes both problems with an 11-step binary search across JPEG and WebP quality levels (`0.96` down to `0.08`) at your exact requested pixels first.</p>
-      <p>If a 413 x 531 passport image fits cleanly under 20 KB at quality `0.68`, our image size reducer in KB picks `0.68` (`~18.4 KB`), keeping skin texture, glasses, and dates crisp. Only when quality `0.08` still exceeds your cap (and Smart Scale is enabled) does PhotoKB gently scale dimensions down proportionally using square-root byte math until the output lands just inside your byte limit.</p>
+      <p>ほとんどの無料の写真KBリサイズサイトは、単純な一回の圧縮を使用しています。20KBの写真リサイズを依頼すると、従来のツールは品質を0.25に固定し、400 x 300ピクセルのポートレートを114 x 85ピクセルに静かに縮小し、6.8KBのぼやけたファイルを作成し、許容される鮮明度予算の65%を無駄にします。PhotoKBは、正確なリクエストピクセルでJPEGおよびWebPの品質レベル（0.96から0.08まで）にわたる11ステップの二分探索で両方の問題を修正します。</p>
+      <p>413 x 531ピクセルのパスポート画像が品質0.68で20KB以下にきれいに収まる場合、KB単位の画像サイズ縮小ツールは0.68（約18.4KB）を選択し、肌の質感、眼鏡、日付を鮮明に保ちます。品質0.08でも上限を超える場合（Smart Scaleが有効な場合）にのみ、PhotoKBは平方根バイト数学を使用して寸法を比例的に優しく縮小し、出力をバイト制限のすぐ内側に収めます。</p>
 
       <div class="table-wrap">
         <table>
           <thead>
             <tr>
-              <th>Capability / Metric</th>
-              <th>PhotoKB (Local Binary Search)</th>
+              <th>機能／指標</th>
+              <th>PhotoKB（ローカル二分探索）</th>
               <th>Pi7 / SimpleImageResizer / 11zon</th>
-              <th>Generic Suites (iLoveIMG / ReduceImages)</th>
+              <th>汎用スイート（iLoveIMG / ReduceImages）</th>
             </tr>
           </thead>
           <tbody>
-            <tr><td><strong>Exact 20 KB Accuracy</strong></td><td>~18 to 19.8 KB (highest quality fit)</td><td>Often undershoots to 6.8 to 12.8 KB (blurry)</td><td>No direct target KB selector</td></tr>
-            <tr><td><strong>Silent Dimension Shrink</strong></td><td>Never unless Smart Scale fallback is required</td><td>Silent 400x300 to 114x85 shrink</td><td>Manual pixel box only, no byte cap</td></tr>
-            <tr><td><strong>Min to Max KB Range</strong></td><td>Built-in (10 to 20 KB, 20 to 50 KB + padding)</td><td>Missing minimum KB enforcement</td><td>Missing</td></tr>
-            <tr><td><strong>Server Upload &amp; Privacy</strong></td><td>0% upload (100% browser RAM Canvas)</td><td>Remote server upload + heavy ad overlays</td><td>Cloud queue + login walls for batch</td></tr>
-            <tr><td><strong>Batch ZIP &amp; PDF Export</strong></td><td>Up to 20 images in 1 pure-JS ZIP or PDF 1.4</td><td>Single-file only or CORS/hang errors on PNG</td><td>Paid tier for batch or PDF limits</td></tr>
+            <tr><td><strong>正確な20 KB精度</strong></td><td>約18～19.8 KB（最高品質フィット）</td><td>6.8～12.8 KBに不足しがち（ぼやける）</td><td>直接ターゲットKBセレクタなし</td></tr>
+            <tr><td><strong>サイレント ディメンション縮小</strong></td><td>Smart Scale フォールバックが必要な場合のみ</td><td>サイレント 400x300 から 114x85 への縮小</td><td>手動ピクセルボックスのみ、バイト上限なし</td></tr>
+            <tr><td><strong>KB範囲 最小〜最大</strong></td><td>組み込み (10〜20KB、20〜50KB + パディング)</td><td>最小KB強制 enforcement 不足</td><td>利用不可</td></tr>
+            <tr><td><strong>サーバーアップロードとプライバシー</strong></td><td>0% アップロード (100% ブラウザ RAM Canvas)</td><td>リモートサーバーアップロード + 重い広告オーバーレイ</td><td>クラウドキュー + バッチ用ログイン壁</td></tr>
+            <tr><td><strong>バッチ ZIP &amp; PDF エクスポート</strong></td><td>純 JS ZIP または PDF 1.4 1ファイルにつき最大20枚</td><td>単体ファイルのみ、PNG で CORS/hang エラー</td><td>バッチやPDF制限用の有料 tier</td></tr>
           </tbody>
         </table>
       </div>
 
       <h2 id="sec-mb-to-kb">2. MBからKBへ変換し、正確に20KB、50KB、100KB、200KBの目標値に合わせる</h2>
-      <p>Modern smartphone cameras shoot 12 MP to 48 MP photos weighing 3 MB to 8 MB (`3,072 KB` to `8,192 KB`), while scholarship forms, job portals, and visa applications routinely enforce strict limits such as <strong>20 KB</strong>, <strong>50 KB</strong>, <strong>100 KB</strong>, or <strong>200 KB</strong>. Converting MB to KB cleanly requires understanding binary kilobyte thresholds (`1 KB = 1,024 bytes`, `1 MB = 1,024 KB`) so portal validators never reject a 50.4 KB file that looked like 50 KB in Finder or Explorer.</p>
+      <p>最新のスマートフォンのカメラは、12 MPから48 MPの写真を撮影し、ファイルサイズは3 MBから8 MB（3,072 KBから8,192 KB）となります。奨学金申請フォーム、求人ポータル、ビザ申請では、厳格な制限として20 KB、50 KB、100 KB、または200 KBが頻繁に要求されます。MBをKBに正確に変換するには、バイナリキロバイトの閾値を理解する必要があります（1 KB = 1,024 bytes、1 MB = 1,024 KB）。これにより、FinderやExplorerで50 KBに見えたファイルが、実際には50.4 KBでポータルの検証に拒否されるのを防げます。</p>
 
       <div class="table-wrap">
         <table>
           <thead>
             <tr>
-              <th>Target Size Preset</th>
-              <th>Exact Byte Limit (1024 Basis)</th>
-              <th>Typical Pixel Sweet Spot</th>
-              <th>Common Real-World Use Case</th>
+              <th>ターゲットサイズプリセット</th>
+              <th>正確なバイト上限 (1024 基準)</th>
+              <th>典型的なピクセル スウィートスポット</th>
+              <th>一般的な実世界での使用例</th>
             </tr>
           </thead>
           <tbody>
-            <tr><td><strong>10 KB to 20 KB</strong></td><td>10,240 to 20,480 bytes</td><td>140 x 60 px to 300 x 150 px (Sign) or 250 x 320 px</td><td>Exam signatures, thumb impressions, tight bank KYC icons</td></tr>
-            <tr><td><strong>20 KB to 50 KB</strong></td><td>20,480 to 51,200 bytes</td><td>3.5 x 4.5 cm (413 x 531 px) @ 300 DPI</td><td>SSC, UPSC, India Post GDS, university admit card passport photos</td></tr>
-            <tr><td><strong>100 KB Target</strong></td><td>102,400 bytes max</td><td>600 x 600 px to 1080 px wide JPG</td><td>PAN card documents, scholarship PDFs, government portal attachments</td></tr>
-            <tr><td><strong>200 KB to 500 KB</strong></td><td>204,800 to 512,000 bytes</td><td>1200 to 1920 px Full HD JPG / WebP</td><td>Resume portraits, property listings, fast WordPress blog images</td></tr>
+            <tr><td><strong>10 KB から 20 KB</strong></td><td>10,240 から 20,480 バイト</td><td>140 x 60 px から 300 x 150 px（看板）または 250 x 320 px</td><td>試験の署名、親指の印影、銀行 KYC 用の小さなアイコン</td></tr>
+            <tr><td><strong>20 KB から 50 KB</strong></td><td>20,480 から 51,200 バイト</td><td>3.5 x 4.5 cm (413 x 531 px) @ 300 DPI</td><td>SSC、UPSC、インド郵便 GDS、大学入場券のパスポート写真</td></tr>
+            <tr><td><strong>100 KB 目標</strong></td><td>102,400 バイト以下</td><td>600 x 600 px から 1080 px 幅の JPG</td><td>PAN カード書類、奨学金 PDF、政府ポータルへの添付ファイル</td></tr>
+            <tr><td><strong>200 KB から 500 KB</strong></td><td>204,800 から 512,000 バイト</td><td>1200 から 1920 px の Full HD JPG / WebP</td><td>履歴書の肖像写真、物件掲載写真、高速な WordPress ブログ画像</td></tr>
           </tbody>
         </table>
       </div>
 
       <div class="eave-grid">
         <div class="eave-box">
-          <h3>Compress JPG Without Losing Quality</h3>
-          <p>JPG uses discrete cosine transform (DCT) blocks tuned for natural photography. Keeping pixel dimensions intact while lowering JPEG quality from `0.95` to `0.78` often reduces a 2.4 MB photo down to ~180 KB with virtually zero visible banding to human eyes.</p>
+          <h3>JPG を画質を落とさずに圧縮する</h3>
+          <p>JPGは自然写真に調整された離散コサイン変換（DCT）ブロックを使用します。ピクセル寸法を維持したままJPEGの品質を0.95から0.78に下げると、目立つ階調の粗さなく2.4 MBの写真を約180 KBまで圧縮できます。</p>
         </div>
         <div class="eave-box">
-          <h3>When WebP Beats JPG</h3>
-          <p>Publishing blog heroes, e-commerce thumbnails, or portfolio galleries? Switching output format to <strong>WebP</strong> typically achieves 25% to 35% smaller KB sizes than JPG at matching visual sharpness while preserving alpha transparency.</p>
+          <h3>WebP が JPG より優れる場合</h3>
+          <p>ブログのヒーロー画像、ECサイトのサムネイル、ポートフォリオギャラリーを公開していますか？出力形式をWebPに切り替えると、同等の視覚的鮮明さを保ちつつJPGより通常25%〜35%小さいKBサイズになり、アルファ透過も維持されます。</p>
         </div>
       </div>
 
       <h2 id="sec-units-dpi">3. ピクセル、cm、mm、インチで300DPIで画像をリサイズ（計算付き）</h2>
-      <p>Official instructions rarely ask for pixels directly. Instead, passport offices and exam boards specify physical print units in centimeters (`cm`), millimeters (`mm`), or inches (`in`) paired with a Dots Per Inch (`DPI`) density such as `300 DPI`. Inside Step 3 More Options, switching `#dim-unit` between `px`, `cm`, `mm`, and `in` recalculates exact integer pixels automatically using `1 inch = 2.54 cm = 25.4 mm`.</p>
+      <p>公式の手順でピクセルを直接指定することはほとんどありません。代わりに、パスポート事務局や試験当局はセンチメートル（cm）、ミリメートル（mm）、インチ（in）などの物理的な印刷単位に、300 DPIなどのドット毎インチ（DPI）密度を組み合わせて指定します。ステップ3の「その他のオプション」内で単位ドロップダウンをpx、cm、mm、inの間で切り替えると、正確な1インチ＝2.54cm＝25.4mmに基づいて正確な整数ピクセルが自動的に再計算されます。</p>
 
       <div class="formula-box">
-        <strong>Worked Unit-to-Pixel &amp; KB Math (Passport Size Photo 3.5 x 4.5 cm @ 300 DPI):</strong><br>
-        Formula: <code>Pixels = round((Centimeters / 2.54) * DPI)</code><br>
-        Width: <code>round((3.5 / 2.54) * 300) = round(413.38) = 413 px</code><br>
-        Height: <code>round((4.5 / 2.54) * 300) = round(531.49) = 531 px</code><br>
-        US Visa / OCI (2 x 2 in @ 300 DPI): <code>2 * 300 = 600 x 600 px</code><br>
-        Uncompressed RGB Bitmap = <code>413 * 531 * 3 bytes = 657,909 bytes (~642 KB)</code><br>
-        Binary-Search JPEG @ q=0.72 (~14:1 compression) = <code>~45 KB</code> (fits squarely inside a 20 to 50 KB portal window).
+        <strong>単位からピクセルおよび KB への換算例（パスポートサイズ写真 3.5 x 4.5 cm @ 300 DPI）:</strong><br>
+        <code>公式: ピクセル = 丸め((センチメートル / 2.54) * DPI)</code><br>
+        <code>幅: 丸め((3.5 / 2.54) * 300) = 413 px</code><br>
+        <code>高さ: 丸め((4.5 / 2.54) * 300) = 531 px</code><br>
+        <code>米国ビザ / OCI (2 x 2 in @ 300 DPI): 2 * 300 = 600 x 600 px</code><br>
+        <code>圧縮されていない RGB ビットマップ = 413 * 531 * 3 bytes = 657,909 bytes (~642 KB)</code><br>
+        <code>バイナリサーチ JPEG @ q=0.72 (~14:1 圧縮) = 約45 KB (20 から 50 KB のポータルウィンドウの中に完璧に収まります)</code>
       </div>
 
       <h2 id="sec-passport-sign">4. パスポートサイズ写真 3.5 x 4.5 cm、署名サイズのKB、白背景写真</h2>
-      <p>Rejected exam applications almost always fail on three details: wrong aspect ratio, shadows across white paper backgrounds, or falling just outside a strict Min-Max KB range (for example, an image compressed down to 14 KB when the portal demands 20 KB to 50 KB). Use our dedicated <a href="/passport-photo-signature-kb/">Passport Photo &amp; Signature KB Resizer</a> to lock dimensions, whiten gray studio or notebook backgrounds to pure `#ffffff`, and enforce both Minimum KB and Maximum KB in one click.</p>
+      <p>合格不合格の合格証申請は、ほぼ常に以下の3点で失敗します：アスペクト比が間違っている、白紙背景に影がかかっている、または厳格な最小KB〜最大KB範囲をわずかに超えている（例：ポータルが要求する20KB〜50KBの範囲で、画像が14KBに圧縮されてしまった場合）。専用ツールを開きます： <a href="/passport-photo-signature-kb/">パスポート写真＆署名 KB</a> 寸法をロックし、純白の #ffffff スタジオまたはノート背景に白くし、1 クリックで最小 KB と最大 KB を両方適用します</p>
 
       <div class="table-wrap">
         <table>
           <thead>
             <tr>
-              <th>Portal / Document Type</th>
-              <th>Physical / Pixel Dimensions</th>
-              <th>DPI / Aspect</th>
-              <th>Required KB Range</th>
+              <th>ポータル / 文書タイプ</th>
+              <th>物理 / ピクセル寸法</th>
+              <th>DPI / アスペクト</th>
+              <th>必要な KB 範囲</th>
             </tr>
           </thead>
           <tbody>
-            <tr><td><strong>Passport Size Photo (IN / EU)</strong></td><td>3.5 x 4.5 cm (413 x 531 px)</td><td>300 DPI (7:9)</td><td>20 KB to 50 KB JPG</td></tr>
-            <tr><td><strong>US Visa / OCI Square Photo</strong></td><td>2 x 2 in (600 x 600 px)</td><td>300 DPI (1:1)</td><td>50 KB to 240 KB JPG</td></tr>
-            <tr><td><strong>Exam Signature (Standard)</strong></td><td>140 x 60 px (or 3.5 x 1.5 cm)</td><td>Landscape</td><td>10 KB to 20 KB JPG</td></tr>
-            <tr><td><strong>SSC / UPSC / GDS / RTPS Photo</strong></td><td>3.5 x 4.5 cm (or 200 x 230 px)</td><td>300 DPI</td><td>20 KB to 50 KB JPG</td></tr>
-            <tr><td><strong>NSDL / UTIITSL PAN Card</strong></td><td>2.5 x 3.5 cm (213 x 213 px PAN)</td><td>200 to 300 DPI</td><td>Under 50 KB JPG</td></tr>
+            <tr><td><strong>パスポートサイズ写真 (IN / EU)</strong></td><td>3.5×4.5センチメートル（413×531ピクセル）</td><td>300 DPI (7:9)</td><td>20 KB から 50 KB JPG</td></tr>
+            <tr><td><strong>米国ビザ / OCI 正方形写真</strong></td><td>2×2インチ（600×600ピクセル）</td><td>300 DPI (1:1)</td><td>50 KB から 240 KB JPG</td></tr>
+            <tr><td><strong>試験署名 (標準)</strong></td><td>140 x 60 px（または3.5 x 1.5 cm）</td><td>横向き</td><td>10 KB～20 KB JPG</td></tr>
+            <tr><td><strong>SSC / UPSC / GDS / RTPS 写真</strong></td><td>3.5 x 4.5 cm（または200 x 230 px）</td><td>300 DPI</td><td>20 KB～50 KB JPG</td></tr>
+            <tr><td><strong>NSDL / UTIITSL PAN カード</strong></td><td>2.5×3.5センチメートル（213×213ピクセル PAN）</td><td>200から300 DPI</td><td>50 KB 未満 JPG</td></tr>
           </tbody>
         </table>
       </div>
 
       <h2 id="sec-increase-pdf">5. KBで画像サイズを増やす &amp; ローカルでPDFにリサイズ</h2>
-      <p>Two common portal edge cases trip up standard compressors: undersized photos that fail a minimum KB check, and portals that require a single-page PDF under 100 KB or 200 KB.</p>
+      <p>標準的な圧縮ツールが陥りやすいポータルの特殊なケースが2つあります。最小 KB チェックに通らない小さすぎる写真と、100 KB または 200 KB 未満の単一ページ PDF を要求するポータルです。</p>
       <ul>
-        <li><strong>Increase Image Size in KB Cleanly:</strong> When a sharp 12 KB scan gets rejected for being under 20 KB or 50 KB, open <a href="/increase-photo-size-in-kb/">Increase Image Size in KB</a> (or fill Optional Min KB on this page). PhotoKB raises quality to `1.0`, optionally applies crisp proportional upscaling, or injects a valid JPEG COM (`0xFF 0xFE`) or PNG `tEXt` chunk so the file opens everywhere at your exact minimum KB without pixelating faces.</li>
-        <li><strong>Resize Image in PDF Without Server Uploads:</strong> Select <strong>PDF</strong> in the output format pills under the preview card. PhotoKB first runs its binary-search JPEG encoder to hit your target KB and embeds the resulting image inside a zero-dependency PDF 1.4 `/DCTDecode` container locally in RAM.</li>
+        <li><strong>画像サイズを KB できれいに増やす：</strong> 12KBの鮮明なスキャンが、20KBまたは50KB以上であることが求められて却下された場合、このページの「最小KB」オプションを埋めるか、KB増加ツールを開いてください。PhotoKBは品質を1.0に引き上げ、必要に応じてクリアな比例アップスケーリングを適用したり、有効なJPEG COM (0xFF 0xFE) または PNG tEXt チャンクを挿入したりして、ファイルがどこでもピクセル化することなく正確な最小KBで開くようにします。 (<a href="/increase-photo-size-in-kb/">画像サイズを KB で増加</a>)</li>
+        <li><strong>サーバーアップロードなしで PDF 内の画像サイズを変更する：</strong> プレビューカード下の出力形式ピルからPDFを選択してください。PhotoKBはまずバイナリサーチJPEGエンコーダを実行して目標KBに到達し、その結果の画像をローカルRAM内のゼロ依存PDF 1.4コンテナに埋め込みます。</li>
       </ul>
 
       <h2 id="sec-devices">6. アプリ不要、登録不要 iPhone、Android、Samsung、Windowsでの写真KBリサイズ</h2>
-      <p>PhotoKB needs no app download, no Play Store permissions, and no account registration across phones or desktops:</p>
+      <p>PhotoKB はアプリのダウンロード、Play Store の権限、アカウント登録が不要で、スマートフォンやデスクトップで利用できます：</p>
       <ul>
-        <li><strong>iPhone &amp; iPad (Safari):</strong> Tap the upload box and select <em>Photo Library</em> or <em>Choose File</em>. Safari decodes Apple HEIC photos locally into HTML5 Canvas pixels so you can convert a 4 MB iPhone shot down to 50 KB or 100 KB JPG instantly.</li>
-        <li><strong>Android &amp; Samsung Galaxy (Chrome):</strong> Select up to 20 pictures from Samsung Gallery or Google Photos, pick a preset such as 20 KB or 100 KB, and download individual JPGs or one batch ZIP straight into your Downloads folder.</li>
-        <li><strong>Windows 10 / 11 &amp; macOS:</strong> Take a screenshot with <code>Win + Shift + S</code> (Windows) or <code>Cmd + Ctrl + Shift + 4</code> (Mac), click anywhere on PhotoKB, and press <code>Ctrl + V</code> (or <code>Cmd + V</code>) to compress directly from your clipboard.</li>
+        <li><strong>iPhone &amp; iPad (Safari)：</strong> アップロードボックスをタップして「写真ライブラリ」または「ファイルを選択」を選びます。Safari は Apple HEIC 写真をローカルで HTML5 Canvas ピクセルにデコードするため、4 MB の iPhone 撮影写真を 50 KB または 100 KB JPG に即座に変換できます。</li>
+        <li><strong>AndroidおよびSamsung Galaxy（Chrome）</strong> Samsung ギャラリーまたは Google フォトから最大 20 枚の画像を選択し、20 KB や 100 KB などのプリセットを選んで、個別の JPG またはバッチ ZIP をダウンロードフォルダに直接保存します。</li>
+        <li><strong>Windows 10 / 11 および macOS：</strong> Win + Shift + S (Windows) または Cmd + Ctrl + Shift + 4 (Mac) でスクリーンショットを撮り、PhotoKB 上の任意の場所をクリックした後、Ctrl + V (または Cmd + V) を押してクリップボードから直接圧縮します。</li>
       </ul>
 
       <h2 id="sec-mistakes">7. オンラインポータル用にJPG写真を圧縮する際の7つのよくあるミス</h2>
       <ol>
-        <li><strong>Leaving PNG selected when aiming for 20 KB or 50 KB:</strong> PNG is lossless DEFLATE compression and rarely drops under 120 KB for real camera portraits. Always switch Output Format to <strong>JPG</strong> for small KB targets.</li>
-        <li><strong>Uploading gray, shadowy phone scans of signatures:</strong> Indoor bulbs turn white notebook paper dark gray, wasting bytes and failing automated white-background checks. Toggle <strong>White Background Photo Cleaner</strong> on before downloading.</li>
-        <li><strong>Using 72 DPI measurements for 300 DPI print specs:</strong> Resizing 3.5 x 4.5 cm at 72 DPI yields only 99 x 127 pixels, which looks blocky when printed. Keep Print DPI at <strong>300 DPI</strong> for passports and exam forms.</li>
-        <li><strong>Ignoring Minimum KB rules:</strong> Portals that specify "20 KB to 50 KB" reject 16 KB files just as strictly as 55 KB files. Enter `20` in Optional Min KB and `50` in Target Max KB so PhotoKB guarantees both bounds.</li>
-        <li><strong>Distorting aspect ratios on portrait headshots:</strong> Unchecking Lock Aspect Ratio stretches faces vertically or horizontally. Keep Lock Aspect Ratio checked unless an exact rectangular signature box requires trimming first.</li>
-        <li><strong>Sending Aadhaar, passports, or bank documents to random cloud compressors:</strong> Local Canvas compression matches or beats server quality while keeping private ID bytes strictly inside your browser memory.</li>
-        <li><strong>Uploading raw 4000 x 3000 px files without checking dimensions:</strong> Keeping a 12 MP pixel grid inside 20 KB forces extreme compression artifacts. Enable Smart Scale or cap Max Width to `800 px` or `1200 px` for crisp small files.</li>
+        <li><strong>PNG を選択したまま 20 KB または 50 KB を目指す場合:</strong> PNG は無損失 DEFLATE 圧縮であり、実際のカメラポートレートでは 120 KB を下回ることはほとんどありません。常に出力形式を JPG に切り替えて小さな KB 目標に対応してください。</li>
+        <li><strong>グレーで影のある携帯スキャン署名のアップロード:</strong> 室内の電球が白いノート用紙を暗灰色に変え、バイトを浪費して自動白背景チェックに失敗します。ダウンロード前に White Background Photo Cleaner をオンにしてください。</li>
+        <li><strong>72 DPI の測定値で 300 DPI 印刷仕様:</strong> 3.5 x 4.5 cm を 72 DPI でリサイズすると、印刷時にブロック状に見える 99 x 127 ピクセルしか生成されません。パスポートや試験用フォームは印刷 DPI を 300 DPI のままにしてください。</li>
+        <li><strong>最小 KB ルールを無視する:</strong> 20 KB から 50 KB と指定されたポータルは、16 KB のファイルを 55 KB のファイルと同様に厳しく拒否します。Optional Min KB に 20、Target Max KB に 50 と入力して、PhotoKB が両方の境界を保証するようにしてください。</li>
+        <li><strong>ポートレートの顔写真でアスペクト比を歪める:</strong> Lock Aspect Ratio のチェックを外すと、顔が縦方向または横方向に伸びます。署名用の正確な長方形のボックスが必要な場合を除き、Lock Aspect Ratio はチェックしたままにしてください。</li>
+        <li><strong>Aadhaar、パスポート、または銀行書類をランダムなクラウド圧縮器に送信:</strong> ローカル キャンバス圧縮はサーバー品質に匹敵または上回り、プライベート ID バイトを厳密にブラウザ メモリ内に保ちます。</li>
+        <li><strong>寸法を確認せずに 4000 x 3000 px の生のファイルをアップロード:</strong> 20 KB という小さなファイルサイズ内に 12 MP のピクセル グリッドを維持すると、極端な圧縮アーティファクトが発生します。Smart Scale を有効にするか、Max Width を 800 px または 1200 px にキャップして、鮮明な小さなファイルにしてください。</li>
       </ol>
     </article>
 

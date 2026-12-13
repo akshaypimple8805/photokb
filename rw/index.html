@@ -112,7 +112,7 @@
         <a href="/rw/" class="active" aria-current="page">Photo KB Resizer</a>
         <a href="/increase-photo-size-in-kb/">Increase KB</a>
         <a href="/passport-photo-signature-kb/">Passport &amp; Sign</a>
-        <a href="#kb-guide">Guide</a>
+        <a href="#kb-guide">Ibyo byashobora kugirango</a>
         <a href="/contact/">Contact</a>
       </nav>
       <div class="header-controls">
@@ -381,7 +381,7 @@
     </section>
 
     <nav class="toc-card" aria-label="Table of contents">
-      <h2 class="toc-title">Quick Jump Guide</h2>
+      <h2 class="toc-title">Ibikoresho byashyizweho</h2>
       <ul class="toc-list">
         <li><a href="#sec-compression">1. Kubaka iminsi y&#x27;ubwoko bw&#x27;ubwoko bwa Photo ku KB bishyize mu kugura iminsi y&#x27;ubwoko bwa mbere. Gukurura)</a></li>
         <li><a href="#sec-mb-to-kb">2. Gutegeka MB ku KB &amp; Hit Exact 20 KB, 50 KB, 100 KB, and 200 KB Targets</a></li>
@@ -395,12 +395,12 @@
     </nav>
 
     <article id="kb-guide" class="editorial-article">
-      <h2>Urugerero rwose gukoresha Photo KB Resizer: Kwishyura kugura, Amasoko, Icyo cy&#x27;icyo, Amasoko ya Komeza</h2>
-      <p>Kurangurura urubyaha ku bigereka bya kilobyte ntikaba ntakaba gucura amaso ntafasha ibisaba byo gutanga ibisaba byo kurangurura ku server yateyewe. Ubuze kuba urubyaha rwa 20 KB rwo kurangurura mu ishuri, JPG ya 50 KB cyangwa 100 KB yo kurangurura nta kubera byinshi, gutanga MB ku KB mu Windows cyangwa phone, cyangwa urubyaha rwa passport 3.5 x 4.5 cm ku 300 DPI, PhotoKB ikora mu browser yose. Every workflow here is designed to keep faces sharp, documents readable, and exact byte counts verified in real time inside your browser with zero sign up and no app install.</p>
+      <h2>Kugira Image iyo Inyandiko iyo KB Online Free (20 KB, 50 KB, 100 KB &amp; Passport Specs)</h2>
+      <p>Kurangurura urubyaha ku bigereka bya kilobyte ntikaba ntakaba gucura amaso ntafasha ibisaba byo gutanga ibisaba byo kurangurura ku server yateyewe. Ubuze kuba urubyaha rwa 20 KB rwo kurangurura mu ishuri, JPG ya 50 KB cyangwa 100 KB yo kurangurura nta kubera byinshi, gutanga MB ku KB mu Windows cyangwa phone, cyangwa urubyaha rwa passport 3.5 x 4.5 cm ku 300 DPI, PhotoKB ikora mu browser yose. Kila gushyiraho hano gishobora gukoreshwa gukora ibice bikomeye, ibaraniriza bikomeye, n&#x27;ibyishimo bya byte byerekana real time muri browser yanyu nta sign up nta app install.</p>
 
       <h2 id="sec-compression">1. Kubaka iminsi y&#x27;ubwoko bw&#x27;ubwoko bwa Photo ku KB bishyize mu kugura iminsi y&#x27;ubwoko bwa mbere. Gukurura)</h2>
-      <p>Most free photo KB resize websites use naive one-shot compression. When you ask for a <strong>20 kb photo resize</strong>, legacy tools hardcode quality to 0.25 and silently shrink a 400 x 300 portrait down to 114 x 85 pixels, producing a blurry 6.8 KB file that wastes 65% of your allowed clarity budget. PhotoKB fixes both problems with an 11-step binary search across JPEG and WebP quality levels (`0.96` down to `0.08`) at your exact requested pixels first.</p>
-      <p>If a 413 x 531 passport image fits cleanly under 20 KB at quality `0.68`, our image size reducer in KB picks `0.68` (`~18.4 KB`), keeping skin texture, glasses, and dates crisp. Only when quality `0.08` still exceeds your cap (and Smart Scale is enabled) does PhotoKB gently scale dimensions down proportionally using square-root byte math until the output lands just inside your byte limit.</p>
+      <p>Ibice byishyiraho bya photo KB byose bishobora kugiranga byaba na compression y&#x27;icyo gahunda mo. Uko ufitegeka guhindura urupapuro rwa 20 KB, ziramarengwa zikoresha kugira ikimenyetso 0.25 na zikinyura urupapuro rwa 400 x 300 gukoresha 114 x 85 pixele, gukora ikimenyetso yitwa 6.8 KB ikaba n&#x27;ibyishimo, ikagiriza 65% y&#x27;ibyishimo byawe byafite. PhotoKB yashobora kugirango ibyo byabaye byose bishobora kugaragarijwe n’ibikoresho by’11 bishobora kugaragarijwe mu kwalite ya JPEG n’WebP (0.96 ku 0.08) ku pixels ufiteye gushaka mbere.</p>
+      <p>Iki gahunda ya 413 x 531 ya pasipoti inabwa byinshi mu 20 KB mu kureba 0.68, reducer yacu ya gahunda ya picha yashobora kugira 0.68 (~18.4 KB), kwerekana umuryango, lunet, n&#x27;amateka gusa. PhotoKB yishobora gukurikira ibicurushera bya mbere n’ibicurushera by’ikibazo byaba bikomeye gusa ibyo PhotoKB ishobora gufasha, kandi ukaba ufite umutekano w’ibicanise n’ikimenyetso cyangwa ufite umutekano w’ibicanise n’ikimenyetso.</p>
 
       <div class="table-wrap">
         <table>
@@ -413,17 +413,17 @@
             </tr>
           </thead>
           <tbody>
-            <tr><td><strong>Exact 20 KB Accuracy</strong></td><td>~18 to 19.8 KB (highest quality fit)</td><td>Often undershoots to 6.8 to 12.8 KB (blurry)</td><td>No direct target KB selector</td></tr>
-            <tr><td><strong>Silent Dimension Shrink</strong></td><td>Never unless Smart Scale fallback is required</td><td>Silent 400x300 to 114x85 shrink</td><td>Manual pixel box only, no byte cap</td></tr>
-            <tr><td><strong>Min to Max KB Range</strong></td><td>Built-in (10 to 20 KB, 20 to 50 KB + padding)</td><td>Missing minimum KB enforcement</td><td>Missing</td></tr>
-            <tr><td><strong>Server Upload &amp; Privacy</strong></td><td>0% upload (100% browser RAM Canvas)</td><td>Remote server upload + heavy ad overlays</td><td>Cloud queue + login walls for batch</td></tr>
-            <tr><td><strong>Batch ZIP &amp; PDF Export</strong></td><td>Up to 20 images in 1 pure-JS ZIP or PDF 1.4</td><td>Single-file only or CORS/hang errors on PNG</td><td>Paid tier for batch or PDF limits</td></tr>
+            <tr><td><strong>Exact 20 KB Accuracy</strong></td><td>~18 to 19.8 KB (highest quality fit)</td><td>Often undershoots to 6.8 to 12.8 KB (blurry)</td><td>Nta selekita ya KB yiteye</td></tr>
+            <tr><td><strong>Kwiyandikisha gahunda</strong></td><td>Ntago ibyo byaba, ukaba Smart Scale yiteye</td><td>Kwiyandikisha 400x300 ku 114x85</td><td>Box ya pixele yemejwe tujye, nta byte cap</td></tr>
+            <tr><td><strong>Min ku Max KB Range</strong></td><td>Built-in (10 ku 20 KB, 20 ku 50 KB + padding)</td><td>Kwishyura minimum KB enforcement</td><td>Ntabwo byaba</td></tr>
+            <tr><td><strong>Ubuzima bw&#x27;ibihangaza mu seruvu</strong></td><td>0% ubuzima (100% RAM Canvas mu browser)</td><td>Ubuzima mu seruvu rw&#x27;icyo mu by&#x27;akagore</td><td>Icyo cy&#x27;icyo + ibikoresho by&#x27;ubuzima</td></tr>
+            <tr><td><strong>Kubanza ZIP &amp; Kuza PDF</strong></td><td>Gusaba 20 imibazo ku ZIP y&#x27;ibyo pure-JS ku bwacu PDF 1.4</td><td>Ibihe by&#x27;ikomeye ku bwacu ku bwacu ku bwacu cyangwa ibyo pure-JS PNG cyangwa ibyo hang</td><td>Ibirimo by&#x27;ubuzima ku bwacu ku bwacu cyangwa ku PDF</td></tr>
           </tbody>
         </table>
       </div>
 
       <h2 id="sec-mb-to-kb">2. Gutegeka MB ku KB &amp; Hit Exact 20 KB, 50 KB, 100 KB, and 200 KB Targets</h2>
-      <p>Modern smartphone cameras shoot 12 MP to 48 MP photos weighing 3 MB to 8 MB (`3,072 KB` to `8,192 KB`), while scholarship forms, job portals, and visa applications routinely enforce strict limits such as <strong>20 KB</strong>, <strong>50 KB</strong>, <strong>100 KB</strong>, or <strong>200 KB</strong>. Converting MB to KB cleanly requires understanding binary kilobyte thresholds (`1 KB = 1,024 bytes`, `1 MB = 1,024 KB`) so portal validators never reject a 50.4 KB file that looked like 50 KB in Finder or Explorer.</p>
+      <p>Kamera za smartphone za karere zafotora ibipimo byerekana 12 MP ku 48 MP byaba na ibyishimo byerekana 3 MB ku 8 MB (3,072 KB ku 8,192 KB), ibyo formu za bursari, poriteyali za ibyo koresha, na porometeza za visa zimenyesha amahitamo yiteganitswe cane kama 20 KB, 50 KB, 100 KB, cyangwa 200 KB. Kuvandika MB mu KB byinshi byiza byerekana gutanga amahitamo ya binary kilobyte (1 KB = 1,024 bytes, 1 MB = 1,024 KB) kugira nta poritali yirinde file ya 50.4 KB yari yagize 50 KB mu Finder n&#x27;Explorer.</p>
 
       <div class="table-wrap">
         <table>
@@ -432,14 +432,14 @@
               <th>Target Size Preset</th>
               <th>Exact Byte Limit (1024 Basis)</th>
               <th>Typical Pixel Sweet Spot</th>
-              <th>Common Real-World Use Case</th>
+              <th>Ubuzima bwa mbere mu biganiro</th>
             </tr>
           </thead>
           <tbody>
-            <tr><td><strong>10 KB to 20 KB</strong></td><td>10,240 to 20,480 bytes</td><td>140 x 60 px to 300 x 150 px (Sign) or 250 x 320 px</td><td>Exam signatures, thumb impressions, tight bank KYC icons</td></tr>
-            <tr><td><strong>20 KB to 50 KB</strong></td><td>20,480 to 51,200 bytes</td><td>3.5 x 4.5 cm (413 x 531 px) @ 300 DPI</td><td>SSC, UPSC, India Post GDS, university admit card passport photos</td></tr>
-            <tr><td><strong>100 KB Target</strong></td><td>102,400 bytes max</td><td>600 x 600 px to 1080 px wide JPG</td><td>PAN card documents, scholarship PDFs, government portal attachments</td></tr>
-            <tr><td><strong>200 KB to 500 KB</strong></td><td>204,800 to 512,000 bytes</td><td>1200 to 1920 px Full HD JPG / WebP</td><td>Resume portraits, property listings, fast WordPress blog images</td></tr>
+            <tr><td><strong>10 KB ku 20 KB</strong></td><td>10,240 ku 20,480 bytes</td><td>140 x 60 px ku 300 x 150 px (Sign) cyangwa 250 x 320 px</td><td>Amashusho y&#x27;imihigo, amabwiriza y&#x27;ikinyoni, ibikoresho bya KYC bya banki</td></tr>
+            <tr><td><strong>20 KB ku 50 KB</strong></td><td>20,480 ku 51,200 bytes</td><td>3.5 x 4.5 cm (413 x 531 px) @ 300 DPI</td><td>SSC, UPSC, India Post GDS, amakaraba y&#x27;imihigo y&#x27;univesite, pepesa ya pasipo</td></tr>
+            <tr><td><strong>100 KB Target</strong></td><td>102,400 bytes max</td><td>600 x 600 px ku 1080 px wide JPG</td><td>Ibifoto bya PAN, PDF y&#x27;amashusho, ibikoresho bya porite ya gaverinoma</td></tr>
+            <tr><td><strong>200 KB ku 500 KB</strong></td><td>204,800 ku 512,000 bytes</td><td>1200 ku 1920 px Full HD JPG / WebP</td><td>Ibifoto bya CV, ibikoresho bya ibyishyiramo, ibifoto bya blogi ya WordPress</td></tr>
           </tbody>
         </table>
       </div>
@@ -447,29 +447,29 @@
       <div class="eave-grid">
         <div class="eave-box">
           <h3>Compress JPG Without Losing Quality</h3>
-          <p>JPG uses discrete cosine transform (DCT) blocks tuned for natural photography. Keeping pixel dimensions intact while lowering JPEG quality from `0.95` to `0.78` often reduces a 2.4 MB photo down to ~180 KB with virtually zero visible banding to human eyes.</p>
+          <p>JPG yashobora ku biganiro bya discrete cosine transform (DCT) byashoboye ku nyamara y’ibikoresho bya photo. Kwiyumva kugura imibare y&#x27;ijwi jpeg ku 0.95 ku 0.78, kugura imibare y&#x27;ijwi z&#x27;2.4 MB ku 180 KB, kugura imibare y&#x27;ijwi z&#x27;ibikombe by&#x27;ubwiyunge n&#x27;ubwiyunge bw&#x27;ubwiyunge.</p>
         </div>
         <div class="eave-box">
           <h3>When WebP Beats JPG</h3>
-          <p>Publishing blog heroes, e-commerce thumbnails, or portfolio galleries? Switching output format to <strong>WebP</strong> typically achieves 25% to 35% smaller KB sizes than JPG at matching visual sharpness while preserving alpha transparency.</p>
+          <p>Ubuvugizi bwa blog, imidashuro y&#x27;e-commerce, no gutanga amapicture? Kuvugurura ibyo output byaba WebP byaba ibyo byaba 25% ku 35% gahunda KB gicani ku JPG n&#x27;ibyo byaba visual sharpness n&#x27;ibyo byaba alpha transparency.</p>
         </div>
       </div>
 
       <h2 id="sec-units-dpi">3. Kuva kuwanya pixeli, cm, mm, na Inches 300 DPI (Ndashobora ku mutwe)</h2>
-      <p>Official instructions rarely ask for pixels directly. Instead, passport offices and exam boards specify physical print units in centimeters (`cm`), millimeters (`mm`), or inches (`in`) paired with a Dots Per Inch (`DPI`) density such as `300 DPI`. Inside Step 3 More Options, switching `#dim-unit` between `px`, `cm`, `mm`, and `in` recalculates exact integer pixels automatically using `1 inch = 2.54 cm = 25.4 mm`.</p>
+      <p>Instructions z&#x27;uburyo bwarabaye ntibazaba pixels. Byaba, passport offices n&#x27;exam boards bazaba physical print units in centimeters (cm), millimeters (mm), or inches (in) paired with a Dots Per Inch (DPI) density such as 300 DPI. Inside Step 3 More Options, switching the unit dropdown between px, cm, mm, and in recalculates exact integer pixels automatically using exact 1 inch = 2.54 cm = 25.4 mm.</p>
 
       <div class="formula-box">
-        <strong>Worked Unit-to-Pixel &amp; KB Math (Passport Size Photo 3.5 x 4.5 cm @ 300 DPI):</strong><br>
-        Formula: <code>Pixels = round((Centimeters / 2.54) * DPI)</code><br>
-        Width: <code>round((3.5 / 2.54) * 300) = round(413.38) = 413 px</code><br>
-        Height: <code>round((4.5 / 2.54) * 300) = round(531.49) = 531 px</code><br>
-        US Visa / OCI (2 x 2 in @ 300 DPI): <code>2 * 300 = 600 x 600 px</code><br>
-        Uncompressed RGB Bitmap = <code>413 * 531 * 3 bytes = 657,909 bytes (~642 KB)</code><br>
-        Binary-Search JPEG @ q=0.72 (~14:1 compression) = <code>~45 KB</code> (fits squarely inside a 20 to 50 KB portal window).
+        <strong>Kubona ibitekerezo byo mu Unit ku Pixel n&#x27; KB (Photo ya Passport 3.5 x 4.5 cm @ 300 DPI):</strong><br>
+        <code>Ibikoresho: Ibiterekezo = kugura((Ibiterekezo / 2.54) * DPI)</code><br>
+        <code>Ibitekerezo: round((3.5 / 2.54) * 300) = 413 px</code><br>
+        <code>Ibitekerezo: round((4.5 / 2.54) * 300) = 531 px</code><br>
+        <code>Umuhungu w&#x27;OCI (2 x 2 in @ 300 DPI): 2 * 300 = 600 x 600 px</code><br>
+        <code>Bitmap RGB Imbere = 413 * 531 * 3 bytes = 657,909 bytes (~642 KB)</code><br>
+        <code>JPEG Binary-Search @ q=0.72 (~14:1 compression) = ~45 KB (fit squarely ibikorwa byinshi 20 to 50 KB).</code>
       </div>
 
       <h2 id="sec-passport-sign">4. Foto ya Passport 3.5 x 4.5 cm, Foto ya Signature in KB na Foto ya Background ya Whita</h2>
-      <p>Rejected exam applications almost always fail on three details: wrong aspect ratio, shadows across white paper backgrounds, or falling just outside a strict Min-Max KB range (for example, an image compressed down to 14 KB when the portal demands 20 KB to 50 KB). Use our dedicated <a href="/passport-photo-signature-kb/">Passport Photo &amp; Signature KB Resizer</a> to lock dimensions, whiten gray studio or notebook backgrounds to pure `#ffffff`, and enforce both Minimum KB and Maximum KB in one click.</p>
+      <p>Abarimeza bafite ibyo byaba byo gusaba ikimenyetso byaba bishobora kuba byagenze ku ibindi bitatu: ururimi rwiza ntukora, ibyishimo byaba mu kagondo ka papiya we, cyangwa kugaruka ku isanzure ry’icyo Min-Max KB (mfashanya, imodoka yashoboye ku 14 KB n’iyo poriteleyi yashobora kubaza 20 KB ku 50 KB). Bifungura igice cy’ikimenyetso cyacu: <a href="/passport-photo-signature-kb/">Passport Photo &amp; Signature KB</a> kugura ibitekerezo, whiten gray studio au notebook backgrounds i #ffffff pure, and enforce both Minimum KB and Maximum KB i one click.</p>
 
       <div class="table-wrap">
         <table>
@@ -492,29 +492,29 @@
       </div>
 
       <h2 id="sec-increase-pdf">5. Kuongeza Ukubwa wa Foto in KB na Kuwanya Foto PDF kwa Kijiko</h2>
-      <p>Two common portal edge cases trip up standard compressors: undersized photos that fail a minimum KB check, and portals that require a single-page PDF under 100 KB or 200 KB.</p>
+      <p>Ibice bikurikira bibi bya portal bita byaba gukomeza komipureta y&#x27;iharanira: Ibishushanyu byinshi byaba ku minwa ya KB, n&#x27;ibikoresho byaba bishobora kugira urubaho rwose rwose PDF rwaba rwinshi mu 100 KB cyangwa 200 KB.</p>
       <ul>
-        <li><strong>Increase Image Size in KB Cleanly:</strong> When a sharp 12 KB scan gets rejected for being under 20 KB or 50 KB, open <a href="/increase-photo-size-in-kb/">Increase Image Size in KB</a> (or fill Optional Min KB on this page). PhotoKB raises quality to `1.0`, optionally applies crisp proportional upscaling, or injects a valid JPEG COM (`0xFF 0xFE`) or PNG `tEXt` chunk so the file opens everywhere at your exact minimum KB without pixelating faces.</li>
-        <li><strong>Resize Image in PDF Without Server Uploads:</strong> Select <strong>PDF</strong> in the output format pills under the preview card. PhotoKB first runs its binary-search JPEG encoder to hit your target KB and embeds the resulting image inside a zero-dependency PDF 1.4 `/DCTDecode` container locally in RAM.</li>
+        <li><strong>Increase Image Size in KB Cleanly:</strong> Niba imodoka ya 12 KB yashoboye kuba yagenze kubera yashobora kuba ku 20 KB cyangwa 50 KB, fura Optional Min KB ku iyi peji cyangwa fungura Increase KB yacu. PhotoKB yongera uburyo bwa 1.0, yashobora kugirango ikomeze kuronderera nk’icyo gukomeza, cyangwa kugirango ikomeza JPEG COM (0xFF 0xFE) cyangwa PNG tEXt chunk nk’iyo file irabona uburyo bwawe bwa KB mu gihe cyose nta pixel faces. (<a href="/increase-photo-size-in-kb/">Increase Image Size in KB</a>)</li>
+        <li><strong>Resize Image in PDF Without Server Uploads:</strong> Hitamo PDF mu ibikoresho byo kurondera karta ya preview. PhotoKB yishobora gukoresha encoder ya JPEG ya binary-search kugira ngo ikoreze target ya KB yashize, ngerageza image yashoboye ku PDF 1.4 container ya zero-dependency locally mu RAM.</li>
       </ul>
 
       <h2 id="sec-devices">6. Kuwanya ukubwa wa Photo KB kwenye iPhone, Android, Samsung na Windows (Binafsi app, bila kuweka akaunti)</h2>
-      <p>PhotoKB needs no app download, no Play Store permissions, and no account registration across phones or desktops:</p>
+      <p>PhotoKB yashobora kuba nta app yishobora kugurwa, nta makuru ya Play Store, nta kurandura konti mu phone zose nadeskstopi:</p>
       <ul>
-        <li><strong>iPhone &amp; iPad (Safari):</strong> Tap the upload box and select <em>Photo Library</em> or <em>Choose File</em>. Safari decodes Apple HEIC photos locally into HTML5 Canvas pixels so you can convert a 4 MB iPhone shot down to 50 KB or 100 KB JPG instantly.</li>
-        <li><strong>Android &amp; Samsung Galaxy (Chrome):</strong> Select up to 20 pictures from Samsung Gallery or Google Photos, pick a preset such as 20 KB or 100 KB, and download individual JPGs or one batch ZIP straight into your Downloads folder.</li>
-        <li><strong>Windows 10 / 11 &amp; macOS:</strong> Take a screenshot with <code>Win + Shift + S</code> (Windows) or <code>Cmd + Ctrl + Shift + 4</code> (Mac), click anywhere on PhotoKB, and press <code>Ctrl + V</code> (or <code>Cmd + V</code>) to compress directly from your clipboard.</li>
+        <li><strong>iPhone &amp; iPad (Safari):</strong> Gikunda ibanga ya upload na choga Photo Library cyangwa Choose File. Safari yabona imivuguruzwa ya Apple HEIC kugirango yivuguruzwe kugura kugura iCanvas ya HTML5 kugirango yivuguruzwe imivuguruzwa y&#x27;ijipiti 4 MB y&#x27;iphone yivuguruzwe imijipiti 50 KB no 100 KB JPG.</li>
+        <li><strong>Android &amp; Samsung Galaxy (Chrome):</strong> Hitamo ibipimo byaba 20 ku Samsung Gallery cyangwa Google Photos, gukora ibikoresho byo gukora ibipimo bishya kandi gutangira ibipimo byaba 20 KB cyangwa 100 KB, kandi gutangira JPG ibidukikije cyangwa ZIP yose mu folder ya Downloads.</li>
+        <li><strong>Windows 10 / 11 &amp; macOS:</strong> Sindikira screenshot y’i Win + Shift + S (Windows) cyangwa Cmd + Ctrl + Shift + 4 (Mac), kanda aho ufite PhotoKB, ugerageze Ctrl + V (cyangwa Cmd + V) kugirango ucompresse mo kurusamu rwa clipboard.</li>
       </ul>
 
       <h2 id="sec-mistakes">7. Mifumo miwili ya kawaida ya kuwanya JPG kwa Online Portals</h2>
       <ol>
-        <li><strong>Leaving PNG selected when aiming for 20 KB or 50 KB:</strong> PNG is lossless DEFLATE compression and rarely drops under 120 KB for real camera portraits. Always switch Output Format to <strong>JPG</strong> for small KB targets.</li>
-        <li><strong>Uploading gray, shadowy phone scans of signatures:</strong> Indoor bulbs turn white notebook paper dark gray, wasting bytes and failing automated white-background checks. Toggle <strong>White Background Photo Cleaner</strong> on before downloading.</li>
-        <li><strong>Using 72 DPI measurements for 300 DPI print specs:</strong> Resizing 3.5 x 4.5 cm at 72 DPI yields only 99 x 127 pixels, which looks blocky when printed. Keep Print DPI at <strong>300 DPI</strong> for passports and exam forms.</li>
-        <li><strong>Ignoring Minimum KB rules:</strong> Portals that specify "20 KB to 50 KB" reject 16 KB files just as strictly as 55 KB files. Enter `20` in Optional Min KB and `50` in Target Max KB so PhotoKB guarantees both bounds.</li>
-        <li><strong>Distorting aspect ratios on portrait headshots:</strong> Unchecking Lock Aspect Ratio stretches faces vertically or horizontally. Keep Lock Aspect Ratio checked unless an exact rectangular signature box requires trimming first.</li>
-        <li><strong>Sending Aadhaar, passports, or bank documents to random cloud compressors:</strong> Local Canvas compression matches or beats server quality while keeping private ID bytes strictly inside your browser memory.</li>
-        <li><strong>Uploading raw 4000 x 3000 px files without checking dimensions:</strong> Keeping a 12 MP pixel grid inside 20 KB forces extreme compression artifacts. Enable Smart Scale or cap Max Width to `800 px` or `1200 px` for crisp small files.</li>
+        <li><strong>Kuvugura PNG ikoreshejwe gukora 20 KB cyangwa 50 KB:</strong> PNG ni kompresi DEFLATE y&#x27;ubwiyunge, na rara kugura ibyo 120 KB mu photo y&#x27;ubwiyunge. Kubona iminsi y&#x27;ubwiyunge, ubuzima bw&#x27;ubwiyunge bishobora kubona iminsi y&#x27;ijepi JPG.</li>
+        <li><strong>Kurangira amashusho y&#x27;imodoka yitangiriye n&#x27;ibyishimo bya telefoni:</strong> Ibikoresho byishimwe mu nzu bikoresha papiya notebooki nyarurimi gukora gihu, gukorera bytes, ntakora imvuguruko y&#x27;ikibazo cyangwa y&#x27;ikinyabaye cyangwa y&#x27;icyo gishoboka kugirango ikorekere cyangwa ikomeze. Kwiyumva Photo Cleaner ya Background ya Mpunga mu kugura.</li>
+        <li><strong>Gusaba ukoresheje ukurwaniko 72 DPI ku biganiro by&#x27;imprimeri 300 DPI:</strong> Kuvandura 3.5 x 4.5 cm mu 72 DPI gikoresha 99 x 127 px, ikaba cyanguramo n&#x27;ibyishimo bya print. Raba Print DPI i 300 DPI ku pasipoti na ibice by&#x27;imihigo.</li>
+        <li><strong>Kubona amateka ya Minimum KB:</strong> Porotayi yashobora gutanga 20 KB ku 50 KB yashobora kugaragaza ibishyimbo 16 KB kandi 55 KB. Injiza 20 mu Optional Min KB no 50 mu Target Max KB kuva PhotoKB yagiranye ibyo ibindi byo.</li>
+        <li><strong>Kuvugurura ibicurushera bya portrait headshots:</strong> Kuvandura Lock Aspect Ratio gukoresha ubwoko bw&#x27;amashusho mu muryo w&#x27;icyo cyangwa w&#x27;icyo. Kanda Lock Aspect Ratio yashoboye, ukaba ikitabo cyo gucura cya signature kirabura ibice bya rectangle.</li>
+        <li><strong>Kugirango Aadhaar, pasipoti, na dokumenti za benki ku compressor z’ikibazo cy’ikoresho:</strong> Kuvandikisha Canvas mu isi yagize ikoresha ubuzima bwiza bwa server nk’iyo yaba n’ikoresha bitye by’ID byo gukora mu mibereho ya browser.</li>
+        <li><strong>Kwishyura ibifoto byiza 4000 x 3000 px byashobora kugira ibimenyetso byiza kuba byo byagize.</strong> Kureba grid ya 12 MP mu kibare cya 20 KB gucura kwiyandikisha cyane. Kwiyumva Smart Scale kandi kora Max Width 800 px ama 1200 px kandi imibereho y&#x27;icyo mu mibereho y&#x27;icyo.</li>
       </ol>
     </article>
 

@@ -112,7 +112,7 @@
         <a href="/si/" class="active" aria-current="page">Photo KB රිසයිසර්</a>
         <a href="/increase-photo-size-in-kb/">KB වලංගු කරන්න</a>
         <a href="/passport-photo-signature-kb/">පාස්පෝර්ත් සහ සින්හරය</a>
-        <a href="#kb-guide">Guide</a>
+        <a href="#kb-guide">එකට අදාල ක්‍රියාකාරකම</a>
         <a href="/contact/">සම්බන්ධිත වෙළෙඳපොල</a>
       </nav>
       <div class="header-controls">
@@ -197,10 +197,10 @@
                   <div class="control-block">
                     <label class="control-label" for="dpi-select">මුද්‍රණ DPI</label>
                     <select id="dpi-select" class="studio-select">
-                      <option value="72">72 DPI (Screen)</option>
+                      <option value="72">72 DPI (ස්ක්‍රීන්)</option>
                       <option value="96">96 DPI (Windows)</option>
-                      <option value="150">150 DPI (Standard Print)</option>
-                      <option value="300" selected>300 DPI (Passport / Photo Lab)</option>
+                      <option value="150">150 DPI (ප්‍රමාණවත් මුද්‍රණය)</option>
+                      <option value="300" selected>300 DPI (පාස්පොට් / රූප ප්‍රයෝජන කොටස)</option>
                     </select>
                   </div>
                 </div>
@@ -219,10 +219,10 @@
                     <label class="control-label" for="output-max-width">උපරිම පළල සීමාව</label>
                     <select id="output-max-width" class="studio-select">
                       <option value="0" selected>මුල් පළල</option>
-                      <option value="1920">1920 px (Full HD)</option>
-                      <option value="1200">1200 px (Blog / Portal)</option>
+                      <option value="1920">1920 px (සම්පූර්ණ HD)</option>
+                      <option value="1200">1200 px (බ්ලොග් / පොතල)</option>
                       <option value="1080">1080 px (Instagram)</option>
-                      <option value="800">800 px (Web Light)</option>
+                      <option value="800">800 px (වෙබ් ලයිට්)</option>
                     </select>
                   </div>
                 </div>
@@ -230,11 +230,11 @@
                 <div class="controls-2col">
                   <div class="control-block">
                     <label class="control-label" for="dim-width">පුරවුම</label>
-                    <input id="dim-width" class="studio-input" type="number" min="1" step="any" value="" placeholder="Auto">
+                    <input id="dim-width" class="studio-input" type="number" min="1" step="any" value="" placeholder="ස්වයංක්‍රිය">
                   </div>
                   <div class="control-block">
                     <label class="control-label" for="dim-height">උස</label>
-                    <input id="dim-height" class="studio-input" type="number" min="1" step="any" value="" placeholder="Auto">
+                    <input id="dim-height" class="studio-input" type="number" min="1" step="any" value="" placeholder="ස්වයංක්‍රිය">
                   </div>
                 </div>
 
@@ -381,7 +381,7 @@
     </section>
 
     <nav class="toc-card" aria-label="Table of contents">
-      <h2 class="toc-title">වේගවත් පිවිසුම් මාර්ගෝපදේශය</h2>
+      <h2 class="toc-title">අලෙවියන් විස්තර</h2>
       <ul class="toc-list">
         <li><a href="#sec-compression">1. ගුණාංග අඩංගුවක් නොතකරන් KB අඩංගුව අඩුවීම (Binary Search vs. Undershoot)</a></li>
         <li><a href="#sec-mb-to-kb">2. MB වෙනස් KB කරන්න සහ අනුරූමයාත්‍රා 20 KB, 50 KB, 100 KB සහ 200 KB අදහස් පිළිබඳව ප්‍රවර්ධනය කරන්න</a></li>
@@ -395,126 +395,126 @@
     </nav>
 
     <article id="kb-guide" class="editorial-article">
-      <h2>සම්පූර්ණ Photo KB Resizer මාර්ගෝපදේශය: අනුරූමයාත්‍රා අඩංගුව, ඒකක, මොබයිල් සහ විකුණුම් විශේෂත්</h2>
-      <p>රූපයක් අඩුවෙන් කිලෝබයිට් අදහසක් දක්වා පහරන්න පුළුල් මුහුදු කරන්න නොහොත් ප්‍රාදේශීය ස්කැන් පිටුවේ අන්තර්ජාල සේවාදායකයට යොදවීම නොහොත් ය. ඔබට විභාග ප්‍රතිපත්‍රයක් සඳහා 20 KB ප්‍රමාණයක ඡායාරූප වෙනස් කිරීමක්, ගුණය අහිමි නොකර 50 KB හෝ 100 KB JPG සම්පීඩනයක්, Windows හෝ දුරකථනයෙන් MB සිට KB පරිවර්තනයක්, හෝ 3.5 x 4.5 cm සහ 300 DPI පරිදි පාස්පෝට් ප්‍රමාණයේ ඡායාරූපයක් වෙනුවෙන්, PhotoKB ඔබේ බ්‍රව්සර් තුළ සම්පූර්ණයෙන්ම ක්‍රියාත්මක වේ. Every workflow here is designed to keep faces sharp, documents readable, and exact byte counts verified in real time inside your browser with zero sign up and no app install.</p>
+      <h2>අන්ලයින් නිමිලයේ රූපය කොටුව අඩු කිරීම් පිළිබඳ තොරතුරු (20 KB, 50 KB, 100 KB සහ පාස්පොට් විශේෂත්වය)</h2>
+      <p>රූපයක් අඩුවෙන් කිලෝබයිට් අදහසක් දක්වා පහරන්න පුළුල් මුහුදු කරන්න නොහොත් ප්‍රාදේශීය ස්කැන් පිටුවේ අන්තර්ජාල සේවාදායකයට යොදවීම නොහොත් ය. ඔබට විභාග ප්‍රතිපත්‍රයක් සඳහා 20 KB ප්‍රමාණයක ඡායාරූප වෙනස් කිරීමක්, ගුණය අහිමි නොකර 50 KB හෝ 100 KB JPG සම්පීඩනයක්, Windows හෝ දුරකථනයෙන් MB සිට KB පරිවර්තනයක්, හෝ 3.5 x 4.5 cm සහ 300 DPI පරිදි පාස්පෝට් ප්‍රමාණයේ ඡායාරූපයක් වෙනුවෙන්, PhotoKB ඔබේ බ්‍රව්සර් තුළ සම්පූර්ණයෙන්ම ක්‍රියාත්මක වේ. මෙම කොටස් ක්‍රියාකාරකම් දැනුම් පිළිබඳ මුළු ක්‍රියාවලියන් මුළු මුකුල් තිබේ, ලිපියන් වැඩිමට කැමැත්තක් නොවේ, සහ අකුරු ප්‍රමාණය අදාළ වේ නිසි වේලාවේ තේරුම් කරන ලදී. මෙම ක්‍රියාවලිය ඔබගේ බ්‍රවුසරයේදී ක්‍රියාත්මක වේ, යම් ලියාපදිංචි කරන අවස්ථාවක් නොවේ සහ ඕනෑම ආයතන ස්ථාපනය කරන අවස්ථාවක් නොවේ.</p>
 
       <h2 id="sec-compression">1. ගුණාංග අඩංගුවක් නොතකරන් KB අඩංගුව අඩුවීම (Binary Search vs. Undershoot)</h2>
-      <p>Most free photo KB resize websites use naive one-shot compression. When you ask for a <strong>20 kb photo resize</strong>, legacy tools hardcode quality to 0.25 and silently shrink a 400 x 300 portrait down to 114 x 85 pixels, producing a blurry 6.8 KB file that wastes 65% of your allowed clarity budget. PhotoKB fixes both problems with an 11-step binary search across JPEG and WebP quality levels (`0.96` down to `0.08`) at your exact requested pixels first.</p>
-      <p>If a 413 x 531 passport image fits cleanly under 20 KB at quality `0.68`, our image size reducer in KB picks `0.68` (`~18.4 KB`), keeping skin texture, glasses, and dates crisp. Only when quality `0.08` still exceeds your cap (and Smart Scale is enabled) does PhotoKB gently scale dimensions down proportionally using square-root byte math until the output lands just inside your byte limit.</p>
+      <p>පොදු ෆෝටෝ KB විස්තර වෙබ් අඩවි අනෙකුත් අලුතින් එකතු කොම්ප්‍රෙෂන් භාවිතයක් භාවිතා කරන්නේ නැත. 20 KB ෆෝටෝ විස්තරයක් අවස්ථාවක් ලබාගනී, පැරණි මෙවලම් ගුණාංගය 0.25 ට අදාළ කරන හැකියාවක් නොමැති 400 x 300 පොට්‍රේට් රූපයක් 114 x 85 පික්සල් ට කුඩා කරන හැකියාවක් ඇත. එමඟින් 6.8 KB ප්‍රමාණයක් ලබා ගැනීමට සැකසීමක් ඇත, එය 65% අනුමත විශ්ලේෂණ අරමුණක් අඩංගු කරන හැකියාවක් ඇත. PhotoKB මෙම දෙකදෙනෙක් සම්පූර්ණ කරන ලද අතර, ඔබට අවශ්‍ය පික්සල් ප්‍රමාණයක් පිළිබඳ ප්‍රථමයෙන් JPEG සහ WebP ගුණාංග මට්ටම් (0.96 වෙනි 0.08) අතර 11-ස්ටෙප් දියුම් සැකසුමක් භාවිතා කරනවා.</p>
+      <p>413 x 531 පාස්පොර්ට් රූපයක් 20 KB අඩංගු වීමට ගුණාංග 0.68 අතර සැකසීමක් ඇත, අපිගේ KB අතර රූප සැකසීමය 0.68 (~18.4 KB) ඇතුලත් කරන හැකියාවක් ඇත, එමඟින් ත්‍රමිත රූපය, ගැස්ලස්, සහ දිනයන් විශ්ලේෂණ කරන හැකියාවක් ඇත. ගුණාංග 0.08 තුළ ඔබගේ අපේක්ෂා අතර පිරිසිදු නොවේ නම් (ස්මාර්ට් ස්කේල් සකස්කරන විට) තමයි PhotoKB සංකේතික ප්‍රමාණය අනුමැතිවීම් අතර අඩංගු කරන හැකියාවක් ඇත.</p>
 
       <div class="table-wrap">
         <table>
           <thead>
             <tr>
-              <th>Capability / Metric</th>
-              <th>PhotoKB (Local Binary Search)</th>
+              <th>සම්භාවීතා / මානය</th>
+              <th>PhotoKB (ප්‍රදේශයේ දිවයින සොයන්න)</th>
               <th>Pi7 / SimpleImageResizer / 11zon</th>
-              <th>Generic Suites (iLoveIMG / ReduceImages)</th>
+              <th>සාමාන්‍ය සුහද තාක්ෂණ (iLoveIMG / ReduceImages)</th>
             </tr>
           </thead>
           <tbody>
-            <tr><td><strong>Exact 20 KB Accuracy</strong></td><td>~18 to 19.8 KB (highest quality fit)</td><td>Often undershoots to 6.8 to 12.8 KB (blurry)</td><td>No direct target KB selector</td></tr>
-            <tr><td><strong>Silent Dimension Shrink</strong></td><td>Never unless Smart Scale fallback is required</td><td>Silent 400x300 to 114x85 shrink</td><td>Manual pixel box only, no byte cap</td></tr>
-            <tr><td><strong>Min to Max KB Range</strong></td><td>Built-in (10 to 20 KB, 20 to 50 KB + padding)</td><td>Missing minimum KB enforcement</td><td>Missing</td></tr>
-            <tr><td><strong>Server Upload &amp; Privacy</strong></td><td>0% upload (100% browser RAM Canvas)</td><td>Remote server upload + heavy ad overlays</td><td>Cloud queue + login walls for batch</td></tr>
-            <tr><td><strong>Batch ZIP &amp; PDF Export</strong></td><td>Up to 20 images in 1 pure-JS ZIP or PDF 1.4</td><td>Single-file only or CORS/hang errors on PNG</td><td>Paid tier for batch or PDF limits</td></tr>
+            <tr><td><strong>නිර්දේශිත 20 KB තේරුම් දැක්ම</strong></td><td>~18 සිට 19.8 KB (උසස් ගුණාත්මක සංකල්ප)</td><td>සාමාන්‍යෙන් 6.8 සිට 12.8 KB දක්වා අඩු වෙයි (ප්‍රස්තාරාවිල්)</td><td>ප්‍රතිපත්ති KB තෝරන්නේ නැත</td></tr>
+            <tr><td><strong>නිසිරු ප්‍රමාණ සුදුසුකම් කිරීම</strong></td><td>Smart Scale fallback අවශ්‍ය නම් නොකරන්නේ නැහැ.</td><td>නිස්සද 400x300 සහ 114x85 කුඩා කිරීම</td><td>මනුවරයෙන් පික්සල් බොක්ස් එකක් තේරුම්, බයිට් මිතුරයක් නැත</td></tr>
+            <tr><td><strong>අවම සහ උපරිම KB පරාජය</strong></td><td>අත්දැකීම් (10 සියල් 20 KB, 20 සියල් 50 KB + padding)</td><td>අවම KB ක්‍රියාත්මකත්වය නොමැත</td><td>ලැබෙනවා</td></tr>
+            <tr><td><strong>සේවාදායකයා අප්ලෝඩ් සහ ප්‍රතිපත්ති</strong></td><td>0% අප්ලෝඩ් (100% බ්‍රව්සර RAM Canvas)</td><td>දුරකථන අප්ලෝඩ් සහ ගුරුත්වාර්ය ad overlays</td><td>Cloud queue සහ batch සඳහා login walls</td></tr>
+            <tr><td><strong>Batch ZIP සහ PDF Export</strong></td><td>20 වන්තරයක් දක්වා 1 pure-JS ZIP හෝ PDF 1.4</td><td>Single-file only හෝ CORS/hang errors on PNG</td><td>බැත්ච් හෝ PDF සීමාවන් සඳහා ගෙවීම් මට්ටම</td></tr>
           </tbody>
         </table>
       </div>
 
       <h2 id="sec-mb-to-kb">2. MB වෙනස් KB කරන්න සහ අනුරූමයාත්‍රා 20 KB, 50 KB, 100 KB සහ 200 KB අදහස් පිළිබඳව ප්‍රවර්ධනය කරන්න</h2>
-      <p>Modern smartphone cameras shoot 12 MP to 48 MP photos weighing 3 MB to 8 MB (`3,072 KB` to `8,192 KB`), while scholarship forms, job portals, and visa applications routinely enforce strict limits such as <strong>20 KB</strong>, <strong>50 KB</strong>, <strong>100 KB</strong>, or <strong>200 KB</strong>. Converting MB to KB cleanly requires understanding binary kilobyte thresholds (`1 KB = 1,024 bytes`, `1 MB = 1,024 KB`) so portal validators never reject a 50.4 KB file that looked like 50 KB in Finder or Explorer.</p>
+      <p>ආරම්භක ස්මාර්ට් ෆෝන් කැමරා 12 MP වන 48 MP දක්වා රූපයක් තිබේ, එම රූපයක් 3 MB වන 8 MB (3,072 KB වන 8,192 KB) දක්වා තිබේ. අධිකාරියක් ලෙස සිව්වුම් ආයතනයක්, දෘඩාංග පිළිබඳ පැවැත්වීම් සහ වීසා අයිතියක් 20 KB, 50 KB, 100 KB හෝ 200 KB යන අතර කළමනාකරඔයේ ප්‍රමාදිතව ප්‍රමාණ කළ ප්‍රතිපත්ති කරන්නේ නැහැ. MB වලින් KB දක්වා වෙනස් කිරීම සුදුසුවෙන් සිදු කිරීමට බයිනාරි කිලෝබයිට් සීමාවන් (1 KB = 1,024 බයිට්, 1 MB = 1,024 KB) ගැන දැනුමක් අවශ්‍යයි, එය පෝටර් වැලිඩේටර්ස් 50.4 KB ප්‍රමාණයක් හෝ 50 KB ප්‍රමාණයක් පවසන ගොනුවක් ප්‍රතික්ෂේප කිරීමට හේතු වන්නේ නැත.</p>
 
       <div class="table-wrap">
         <table>
           <thead>
             <tr>
-              <th>Target Size Preset</th>
-              <th>Exact Byte Limit (1024 Basis)</th>
-              <th>Typical Pixel Sweet Spot</th>
-              <th>Common Real-World Use Case</th>
+              <th>ඉලක්ක ප්‍රමාණය පෙරවුම්</th>
+              <th>නිශ්චිත බයිට් සීමාව (1024 ආධාරය)</th>
+              <th>සාමාන්‍ය පික්සල් මිදුරු ස්ථානය</th>
+              <th>සාමාන්‍ය යථාර්ථ භාවිතා අවස්ථාව</th>
             </tr>
           </thead>
           <tbody>
-            <tr><td><strong>10 KB to 20 KB</strong></td><td>10,240 to 20,480 bytes</td><td>140 x 60 px to 300 x 150 px (Sign) or 250 x 320 px</td><td>Exam signatures, thumb impressions, tight bank KYC icons</td></tr>
-            <tr><td><strong>20 KB to 50 KB</strong></td><td>20,480 to 51,200 bytes</td><td>3.5 x 4.5 cm (413 x 531 px) @ 300 DPI</td><td>SSC, UPSC, India Post GDS, university admit card passport photos</td></tr>
-            <tr><td><strong>100 KB Target</strong></td><td>102,400 bytes max</td><td>600 x 600 px to 1080 px wide JPG</td><td>PAN card documents, scholarship PDFs, government portal attachments</td></tr>
-            <tr><td><strong>200 KB to 500 KB</strong></td><td>204,800 to 512,000 bytes</td><td>1200 to 1920 px Full HD JPG / WebP</td><td>Resume portraits, property listings, fast WordPress blog images</td></tr>
+            <tr><td><strong>10 KB සිට 20 KB දක්වා</strong></td><td>10,240 සිට 20,480 බයිට් දක්වා</td><td>140 x 60 px සිට 300 x 150 px (සාක්ෂිය) හෝ 250 x 320 px</td><td>විභාග සාක්ෂි, අඟුල් ලේඛන, සංවිධ බැංකු KYC අයිකන්</td></tr>
+            <tr><td><strong>20 KB සිට 50 KB දක්වා</strong></td><td>20,480 සිට 51,200 බයිට් දක්වා</td><td>3.5 x 4.5 සෙ.මී. (413 x 531 පික්සල්) @ 300 DPI</td><td>SSC, UPSC, India Post GDS, විශ්වවිද්‍යාලය ප්‍රවේශ කැඩීම් කාඩ් පාස්පෝට් රූපයන්</td></tr>
+            <tr><td><strong>100 KB ලක්ෂ්‍යය</strong></td><td>102,400 bytes උපරිමය</td><td>600 x 600 px සමග 1080 px වැඩි පහල JPG</td><td>PAN කාඩ් ලිපියන්, විශාලාධිකාර PDFs, රජයේ පොරොන් අතර අත්අඩංගුවන්</td></tr>
+            <tr><td><strong>200 KB සහ 500 KB අතර</strong></td><td>204,800 සහ 512,000 bytes අතර</td><td>1200 සහ 1920 px Full HD JPG / WebP</td><td>නිවැරදි පිටුපොත් ඡායාරූප, අංශ ලැයිස්තු, වේගවත් WordPress බ්ලොග් ඡායාරූප</td></tr>
           </tbody>
         </table>
       </div>
 
       <div class="eave-grid">
         <div class="eave-box">
-          <h3>Compress JPG Without Losing Quality</h3>
-          <p>JPG uses discrete cosine transform (DCT) blocks tuned for natural photography. Keeping pixel dimensions intact while lowering JPEG quality from `0.95` to `0.78` often reduces a 2.4 MB photo down to ~180 KB with virtually zero visible banding to human eyes.</p>
+          <h3>ගුණය අහිමි නොකර JPG සම්පීඩනය කරන්න</h3>
+          <p>JPG යෙදුම් සහිත ප්‍රකාශන පිටුවලත් ප්‍රතිරූප සංක්‍රමණය (DCT) භාවිතා කරන්නේ සාමාන්‍ය ෆෝටෝග්‍රැෆි ලක්ෂණය අනුව කරන්නේයි. පික්සල් ප්‍රමාණ අවසානයේ පවත්වාගෙන JPEG ගුණත්වය 0.95 සිට 0.78 දක්වා අඩු කිරීම සාමාන්‍යයෙන් 2.4 MB ඡායාරූපයක් ~180 KB දක්වා අඩු කරයි, මානව අක්ෂින් වෙත දැක්වෙන බැන්ඩිං අත්දැකීමක් නොමැත.</p>
         </div>
         <div class="eave-box">
-          <h3>When WebP Beats JPG</h3>
-          <p>Publishing blog heroes, e-commerce thumbnails, or portfolio galleries? Switching output format to <strong>WebP</strong> typically achieves 25% to 35% smaller KB sizes than JPG at matching visual sharpness while preserving alpha transparency.</p>
+          <h3>WebP JPG වටිනාකම දැක්වෙන විට</h3>
+          <p>බ්ලොග් හීරෝස්, ඊ-කොමර්ස් තම්බිල් පිටුවෙන් හෝ පොත් ගැලරිය් ප්‍රකාශ කරනවා? ප්‍රමාණය WebP වෙනස් කිරීම JPG සමාන දෘෂ්ටි ස්පාෂ්ටියක් සමඟ 25% සිට 35% දක්වා අඩු KB ප්‍රමාණයක් සහ අල්ප ස්පාෂ්ටිය සුරකින ලදී.</p>
         </div>
       </div>
 
       <h2 id="sec-units-dpi">3. පිවිසුම් 300 DPI අතර Pixels, cm, mm සහ Inches අතර අඩුවීම (උදාහරණ ගණිතය සමග)</h2>
-      <p>Official instructions rarely ask for pixels directly. Instead, passport offices and exam boards specify physical print units in centimeters (`cm`), millimeters (`mm`), or inches (`in`) paired with a Dots Per Inch (`DPI`) density such as `300 DPI`. Inside Step 3 More Options, switching `#dim-unit` between `px`, `cm`, `mm`, and `in` recalculates exact integer pixels automatically using `1 inch = 2.54 cm = 25.4 mm`.</p>
+      <p>ආරක්ෂිත නිර්දේශවලින් දිවියෝ ප්‍රමාණය කියවීමට දැනුම් දෙන්න නොහැකි විය. එහෙත්, පාස්පෝට් කාර්යාල සහ විභාග මණ්ඩල ශාරීරික මුද්‍රණ ඒකක සෙන්ටිමීටර් (cm), මිලිමීටර් (mm), හෝ අංගුල (in) ලෙස සම්පූර්ණ කර ඇත, එහිදී එය අංගුලයක බින්දු (DPI) වශයෙන් සහිත වේ, උදාහරණයක් ලෙස 300 DPI. සියලු අංක පික්සල් සඳහා ස්වයංක්‍රීය ගණනය කරන ප්‍රතිපත්ති අයිතිය අතර, අංක පික්සල් (px), සෙන්ටිමීටර් (cm), මිලිමීටර් (mm) සහ ඉංච් (in) යන ඒකක තොරතුරු තිරය මඟින් අනුරූප කරන අතර, 1 ඉංච් = 2.54 සෙන්ටිමීටර් = 25.4 මිලිමීටර් යින් අනුව අක්ෂර අංක පික්සල් ගණනය කරන අතර, අංක පික්සල් ගණනය ස්වයංක්‍රීය වෙනුවෙන් අනුරූප කරන අතර, අංක පික්සල් ගණනය ස්වයංක්‍රීය වෙනුවෙන් අනුරූප කරන අතර, අංක පික්සල් ගණනය ස්වයංක්‍රීය වෙනුවෙන් අනුරූප කරන අතර, අංක පික්සල් ගණනය ස්වයංක්‍රීය වෙනුවෙන් අනුරූප කරන අතර, අංක පික්</p>
 
       <div class="formula-box">
-        <strong>Worked Unit-to-Pixel &amp; KB Math (Passport Size Photo 3.5 x 4.5 cm @ 300 DPI):</strong><br>
-        Formula: <code>Pixels = round((Centimeters / 2.54) * DPI)</code><br>
-        Width: <code>round((3.5 / 2.54) * 300) = round(413.38) = 413 px</code><br>
-        Height: <code>round((4.5 / 2.54) * 300) = round(531.49) = 531 px</code><br>
-        US Visa / OCI (2 x 2 in @ 300 DPI): <code>2 * 300 = 600 x 600 px</code><br>
-        Uncompressed RGB Bitmap = <code>413 * 531 * 3 bytes = 657,909 bytes (~642 KB)</code><br>
-        Binary-Search JPEG @ q=0.72 (~14:1 compression) = <code>~45 KB</code> (fits squarely inside a 20 to 50 KB portal window).
+        <strong>කාර්යක්ෂම ඒකක-තුළ-පික්සල් හා KB ගණන (පාස්පෝට් ප්‍රමාණයේ ඡායාරූප 3.5 x 4.5 cm @ 300 DPI):</strong><br>
+        <code>සූත්‍රය: පික්සල් = පිරිසැමියා((සෙන්ටිමීටර / 2.54) * DPI)</code><br>
+        <code>පළල: round((3.5 / 2.54) * 300) = 413 px</code><br>
+        <code>උස: round((4.5 / 2.54) * 300) = 531 px</code><br>
+        <code>එමෙරිකා වීසා / ඕසීඅයි (2 x 2 ඉන් @ 300 DPI) 2 * 300 = 600 x 600 px</code><br>
+        <code>අසම්පීර්ණ RGB බිට්මැප් = 413 * 531 * 3 බයිට් = 657,909 බයිට් (~642 KB)</code><br>
+        <code>Binary-Search JPEG @ q=0.72 (~14:1 compression) = ~45 KB (20 සිට 50 KB දක්වා පෙනෙන පොතක් තිබේ).</code>
       </div>
 
       <h2 id="sec-passport-sign">4. පාස්පොර්ට් ප්‍රමාණයේ කොටස් 3.5 x 4.5 cm, සින්දු ප්‍රමාණය KB හා සුදු පසුගිය පිටුවේ රූපය</h2>
-      <p>Rejected exam applications almost always fail on three details: wrong aspect ratio, shadows across white paper backgrounds, or falling just outside a strict Min-Max KB range (for example, an image compressed down to 14 KB when the portal demands 20 KB to 50 KB). Use our dedicated <a href="/passport-photo-signature-kb/">Passport Photo &amp; Signature KB Resizer</a> to lock dimensions, whiten gray studio or notebook backgrounds to pure `#ffffff`, and enforce both Minimum KB and Maximum KB in one click.</p>
+      <p>පරික්ෂා අයදුම්පත් නැතහොත් අවහිර වීම් අතින් අගය තුනක් හේතුවෙනි. විශාල අනුපාතය, සුදු කාගම් පසුපසේ සෑවැස්ම්, හෝ තවත් විශාල අනුපාතයක් තුළ පැමිණීම (උදාහරණයක් ලෙස, පෝර්ටලය 20 KB සිට 50 KB දක්වා ඉල්ලා සිටින විට රූපයක් 14 KB දක්වා සම්පීඩිත වීම). අපේ විශේෂ මෙහෙයුම තිරගත කරන්න: <a href="/passport-photo-signature-kb/">පැස්පොට් චිත්‍ර සහ ස්වාවසක් KB</a> ප්‍රමාණ වැඩිය යුතුව සිටින ලද්දේ නම්, දුඹු ස්ටුඩියෝ හෝ සිතුවම් පසුබිම් සුදු වර්ණයෙන් පසුබිම් වෙනස් කර ගන්න, සහ අවම කිලෝබයිට් සහ උපරිම කිලෝබයිට් දෙකම ක්ලික් එකකින් යොදා ගන්න.</p>
 
       <div class="table-wrap">
         <table>
           <thead>
             <tr>
-              <th>Portal / Document Type</th>
-              <th>Physical / Pixel Dimensions</th>
-              <th>DPI / Aspect</th>
-              <th>Required KB Range</th>
+              <th>පවුල / ලිපි වර්ගය</th>
+              <th>ප්‍රාදේශීය / පික්සල් පරිමාණ</th>
+              <th>DPI / ආකෘති අනුපාතය</th>
+              <th>අවශ්‍ය KB පරාජාගත ප්‍රමාණය</th>
             </tr>
           </thead>
           <tbody>
-            <tr><td><strong>Passport Size Photo (IN / EU)</strong></td><td>3.5 x 4.5 cm (413 x 531 px)</td><td>300 DPI (7:9)</td><td>20 KB to 50 KB JPG</td></tr>
-            <tr><td><strong>US Visa / OCI Square Photo</strong></td><td>2 x 2 in (600 x 600 px)</td><td>300 DPI (1:1)</td><td>50 KB to 240 KB JPG</td></tr>
-            <tr><td><strong>Exam Signature (Standard)</strong></td><td>140 x 60 px (or 3.5 x 1.5 cm)</td><td>Landscape</td><td>10 KB to 20 KB JPG</td></tr>
-            <tr><td><strong>SSC / UPSC / GDS / RTPS Photo</strong></td><td>3.5 x 4.5 cm (or 200 x 230 px)</td><td>300 DPI</td><td>20 KB to 50 KB JPG</td></tr>
-            <tr><td><strong>NSDL / UTIITSL PAN Card</strong></td><td>2.5 x 3.5 cm (213 x 213 px PAN)</td><td>200 to 300 DPI</td><td>Under 50 KB JPG</td></tr>
+            <tr><td><strong>පැස්පොට් ප්‍රමාණයේ රූපය (IN / EU)</strong></td><td>3.5 x 4.5 සෙ.මී. (413 x 531 පික්සල්)</td><td>300 DPI (7:9)</td><td>20 KB සිට 50 KB JPG</td></tr>
+            <tr><td><strong>US Visa / OCI ස්කේයෝවු චිත්‍රය</strong></td><td>2 x 2 අංගුල (600 x 600 px)</td><td>300 DPI (1:1)</td><td>50 KB සිට 240 KB JPG</td></tr>
+            <tr><td><strong>පරීක්ෂා කොටසේ ස්වාවසක් (ස්ටැන්ඩර්ඩ්)</strong></td><td>140 x 60 px (හෝ 3.5 x 1.5 cm)</td><td>දිගු ප්‍රමාණය</td><td>10 KB සිට 20 KB JPG</td></tr>
+            <tr><td><strong>SSC / UPSC / GDS / RTPS චිත්‍රය</strong></td><td>3.5 x 4.5 cm (හෝ 200 x 230 px)</td><td>300 DPI</td><td>20 KB සිට 50 KB JPG</td></tr>
+            <tr><td><strong>NSDL / UTIITSL PAN පාන්</strong></td><td>2.5 x 3.5 සෙංමිට්රී (213 x 213 px PAN)</td><td>200 සිට 300 DPI</td><td>50 KB ට අඩු JPG</td></tr>
           </tbody>
         </table>
       </div>
 
       <h2 id="sec-increase-pdf">5. Image Size in KB වදන්න සහ Image in PDF Locally අඩුවීම</h2>
-      <p>Two common portal edge cases trip up standard compressors: undersized photos that fail a minimum KB check, and portals that require a single-page PDF under 100 KB or 200 KB.</p>
+      <p>දෙකක් සාමාන්‍ය පෝර්ටල් අන්තිම විශේෂවලට සාමාන්‍ය සංස්කෝචක අසාර්ථක වෙනවා: අවම KB පරීක්ෂාවට අසාර්ථක වන අඩු ප්‍රමාණයේ ඡායාරූප සහ එක් පිටු PDF 100 KB හෝ 200 KB ට අඩු වශයෙන් අවශ්‍ය පෝර්ටල්.</p>
       <ul>
-        <li><strong>Increase Image Size in KB Cleanly:</strong> When a sharp 12 KB scan gets rejected for being under 20 KB or 50 KB, open <a href="/increase-photo-size-in-kb/">Increase Image Size in KB</a> (or fill Optional Min KB on this page). PhotoKB raises quality to `1.0`, optionally applies crisp proportional upscaling, or injects a valid JPEG COM (`0xFF 0xFE`) or PNG `tEXt` chunk so the file opens everywhere at your exact minimum KB without pixelating faces.</li>
-        <li><strong>Resize Image in PDF Without Server Uploads:</strong> Select <strong>PDF</strong> in the output format pills under the preview card. PhotoKB first runs its binary-search JPEG encoder to hit your target KB and embeds the resulting image inside a zero-dependency PDF 1.4 `/DCTDecode` container locally in RAM.</li>
+        <li><strong>KB ප්‍රමාණය ස්වභාවිකව වැඩි කරන්න:</strong> තීරු 12 KB ස්කැන් එක 20 KB හෝ 50 KB කියන අතර අඩු බැලීමක් ලෙස අස්විය පහලින් Optional Min KB එක මෙන්න පිළිබඳ පිටුවෙන් පිටපත් කරන්න හෝ Increase KB තොරතුරු යන්ත්‍රය තිබේ. PhotoKB එක ගුණාංගය 1.0 දක්වා ඉහළ නංවාගෙන, විකල්පව ස්පාෂ්ට සාපේක්ෂ උපස්කාලනය යොදාගන්නවා, හෝ JPEG COM (0xFF 0xFE) හෝ PNG tEXt චන්ක් එකක් ඇතුළත් කරනවා, ඒකෙන් ෆයිල් එක හැමටම විවෘත වෙනවා ඔයාගේ අවශ්‍ය අවම KB වලින් මුහුණ පිළිබඳ පික්සල් වෙනස් නොවෙනවා. (<a href="/increase-photo-size-in-kb/">රූපයේ ප්‍රමාණය KB අතර වර්ධනය කරන්න</a>)</li>
+        <li><strong>සේවාදායක උඩුගත කිරීමක් නැතිව PDF තුළ ඡායාරූප ප්‍රමාණය වෙනස් කරන්න:</strong> ප්‍රවේශ කැඩීමේ ප්‍රතිපත්ති පිලිමින් තුළ PDF තෝරන්න. PhotoKB ඔබගේ ලකුණු KB අදාළ කරන binary-search JPEG එන්කොඩර් ප්‍රධාරණය කරන්නේ එක්තරාම් ප්‍රතිපත්ති PDF 1.4 කොන්ටේනර් තෙරෙන් RAM තුළ එක් කරන්නේ නැත.</li>
       </ul>
 
       <h2 id="sec-devices">6. iPhone, Android, Samsung සහ Windows හි Photo KB Resize (App එකක් නැහැ, Sign Up එකක් නැහැ)</h2>
-      <p>PhotoKB needs no app download, no Play Store permissions, and no account registration across phones or desktops:</p>
+      <p>PhotoKB ට යෙදුම් ඩවුන්ලෝඩ්, Play Store අවශ්‍යතා, හෝ ගිණුම් ලියාපදිංචි ඕනෑම දුරකථන හෝ ඩෙස්ක්ටොප් වලටත් අවශ්‍ය නොවේ:</p>
       <ul>
-        <li><strong>iPhone &amp; iPad (Safari):</strong> Tap the upload box and select <em>Photo Library</em> or <em>Choose File</em>. Safari decodes Apple HEIC photos locally into HTML5 Canvas pixels so you can convert a 4 MB iPhone shot down to 50 KB or 100 KB JPG instantly.</li>
-        <li><strong>Android &amp; Samsung Galaxy (Chrome):</strong> Select up to 20 pictures from Samsung Gallery or Google Photos, pick a preset such as 20 KB or 100 KB, and download individual JPGs or one batch ZIP straight into your Downloads folder.</li>
-        <li><strong>Windows 10 / 11 &amp; macOS:</strong> Take a screenshot with <code>Win + Shift + S</code> (Windows) or <code>Cmd + Ctrl + Shift + 4</code> (Mac), click anywhere on PhotoKB, and press <code>Ctrl + V</code> (or <code>Cmd + V</code>) to compress directly from your clipboard.</li>
+        <li><strong>iPhone &amp; iPad (Safari):</strong> උඩුගල පිටුව ටැප් කර ෆොටෝ ලයිබ්‍රරි හරහා චුස් ෆයිල් තෝරන්න. Safari අප්ල් Apple HEIC ඡායාරූප ස්වයංක්‍රීයව HTML5 Canvas පික්සල් වශයෙන් පිළික්ෂා කරනවා, ඒ නිසා ඔබට 4 MB iPhone ඡායාරූපයක් වේගයෙන් 50 KB හෝ 100 KB JPG වශයෙන් හෝඩා ගත හැකිය.</li>
+        <li><strong>Android සහ Samsung Galaxy (Chrome):</strong> Samsung Gallery හෝ Google Photos වෙතින් ඡායාරූප 20 ක් දක්වා තෝරන්න, 20 KB හෝ 100 KB වැනි preset එකක් තෝරන්න, සහ අතිරේක JPG හෝ එක් batch ZIP ලෙස ඔබේ Downloads පැතිරයට බාගත කරන්න.</li>
+        <li><strong>Windows 10 / 11 සහ macOS:</strong> Win + Shift + S (Windows) කියන්නෙ Cmd + Ctrl + Shift + 4 (Mac) භාවිතා කර ස්ක්‍රීන් සැපිරෙන්න, PhotoKB වෙත කොට්ටේ ක්ලික් කරන්න, පහලින් Ctrl + V (Mac වල Cmd + V) ඔබට අදහස් කරන්න.</li>
       </ul>
 
       <h2 id="sec-mistakes">7. JPG Photos අඩුවීමේ අනෙකුත් 7 දෝෂයන් Online Portals සඳහා</h2>
       <ol>
-        <li><strong>Leaving PNG selected when aiming for 20 KB or 50 KB:</strong> PNG is lossless DEFLATE compression and rarely drops under 120 KB for real camera portraits. Always switch Output Format to <strong>JPG</strong> for small KB targets.</li>
-        <li><strong>Uploading gray, shadowy phone scans of signatures:</strong> Indoor bulbs turn white notebook paper dark gray, wasting bytes and failing automated white-background checks. Toggle <strong>White Background Photo Cleaner</strong> on before downloading.</li>
-        <li><strong>Using 72 DPI measurements for 300 DPI print specs:</strong> Resizing 3.5 x 4.5 cm at 72 DPI yields only 99 x 127 pixels, which looks blocky when printed. Keep Print DPI at <strong>300 DPI</strong> for passports and exam forms.</li>
-        <li><strong>Ignoring Minimum KB rules:</strong> Portals that specify "20 KB to 50 KB" reject 16 KB files just as strictly as 55 KB files. Enter `20` in Optional Min KB and `50` in Target Max KB so PhotoKB guarantees both bounds.</li>
-        <li><strong>Distorting aspect ratios on portrait headshots:</strong> Unchecking Lock Aspect Ratio stretches faces vertically or horizontally. Keep Lock Aspect Ratio checked unless an exact rectangular signature box requires trimming first.</li>
-        <li><strong>Sending Aadhaar, passports, or bank documents to random cloud compressors:</strong> Local Canvas compression matches or beats server quality while keeping private ID bytes strictly inside your browser memory.</li>
-        <li><strong>Uploading raw 4000 x 3000 px files without checking dimensions:</strong> Keeping a 12 MP pixel grid inside 20 KB forces extreme compression artifacts. Enable Smart Scale or cap Max Width to `800 px` or `1200 px` for crisp small files.</li>
+        <li><strong>20 KB හෝ 50 KB යන අතරට යොදවා ගැනීමට PNG තිරස්ථානය තිබේ පහලින්:</strong> PNG එක lossless DEFLATE compression එකක් වේ, නිසි real camera portraits එකක් 120 KB ට අඩු වෙනවා කියලා නැතිවුණා. කුඩා KB ඉල්ලීම් සඳහා නිතර JPG එකතු කරන්න.</li>
+        <li><strong>කලා ප්‍රතිපාදන ප්‍රතික්‍රියාවන් ගැලපෙන දුරකථන ස්කැන් අප්ලෝඩ් කිරීම:</strong> අන්තර්ගත බල්බ් වෙන්වීම් වෙනත් පොත් කාගුරු දරුවෙන් දැඩි ගුරු කරනවා, බයිට් අඩුම් කරනවා සහ ස්වයංක්‍රීය සුදු පසුගිය පරීක්ෂා වෙන්වීම් අනුරූප නොවේ. ඩවුන්ලෝඩ් කිරීමට පෙර සුදු පසුබිම් ස්වච්ඡ කිරීම ක්‍රියාත්මක කරන්න.</li>
+        <li><strong>300 DPI මුද්‍රණ විශේෂ්‍රති සඳහා 72 DPI මාන පිරිසිදු කරන ප්‍රකාශයක්:</strong> 3.5 x 4.5 cm පරිමාණය 72 DPI එකට සම්බන්ධව 99 x 127 pixels ලෙස පෙන්වෙයි, මෙය මුදුදු කරන්නේ blocky ලෙස දැක්වෙයි. පැස්පෝර්ට් හා ප්‍රශ්න පත් සඳහා මුද්‍රණ DPI ව 300 DPI ලෙස තබාගන්න.</li>
+        <li><strong>අවස්ථාවන් ක්‍රමය අවසන් කර ඇත:</strong> 20 KB වෙනි 50 KB කියන පොර්ටල් 16 KB ගොනු 55 KB ගොනු වලට සමාන ක්‍රියාවලියක් ලෙස අස්වියමි. විකල්ප අවම KB ලෙස 20 හා ඉලක්ක උපරිම KB ලෙස 50 ඇතුළත් කරන්න, ඒවා PhotoKB විසින් තහවුරු කරනු ඇත.</li>
+        <li><strong>ප්‍රතිමා ප්‍රමාණ අනුපාත අලෙවිකරණය: පොර්ට්‍රේට් හිරුණු ප්‍රතිමාවන්</strong> ආකෘතිය අලංකුරු ලබා ගැනීම අලෙවියි කර ගැනීමේදී මුහුදු ස්වභාවීයව ස්ට්‍රෙච් වෙනවා. ලොක් ඇස්පෙක්ට් රේෂියෝ චෙක් කර තැන් රැදී තැබීම පවත්වන්න, නිශ්චිත ආයත සිග්නේචර් බොක්ස් එකක් ප්‍රථමයෙන් කපා ගැනීමට අවශ්‍ය නම් එහෙම නොකරන්න.</li>
+        <li><strong>ආදාරය, පාස්පොර්ත් හෝ බැංකු ලිපි යම් අනෙකුත් ක්ලවුඩ් කම්ප්‍රෙසර් එකකට යොදවීමට:</strong> ප්‍රදේශයේ Canvas අන්තර්ගත කුමක්දීම සේවාදායක ගුණය සමග සමාන හෝ අවස්ථාවක් ලබා ගැනීමට සහායක වේ, ඒ විශේෂීය ID බයිට් ප්‍රතිපාදනය ඔබගේ බ්‍රව්සර් මමෝරියේ තත්වයෙන් තිබේ.</li>
+        <li><strong>4000 x 3000 px ප්‍රමාණය පරීක්ෂා කරන්නේ නැහැ ප්‍රතිපාදන කිරීමක්:</strong> 12 MP පික්සල් ජාලය 20 KB තුළ තබාගැනීම අතිගුරු සංස්ක්‍රමණ අර්ථාභාවයන් ස්ථාපිත කරයි. ස්මාර්ට් ස්කේල් සක්‍රිය කරන්න හෝ උපරිම පළල 800 px හෝ 1200 px දක්වා සීමා කරන්න, ස්පාෂ්ට සහ කුඩා ගොනු සඳහා.</li>
       </ol>
     </article>
 

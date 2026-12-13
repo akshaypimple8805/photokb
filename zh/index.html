@@ -112,7 +112,7 @@
         <a href="/zh/" class="active" aria-current="page">Photo KB 调整器</a>
         <a href="/increase-photo-size-in-kb/">增大 KB</a>
         <a href="/passport-photo-signature-kb/">护照与签名</a>
-        <a href="#kb-guide">使用指南</a>
+        <a href="#kb-guide">工作原理</a>
         <a href="/contact/">联系我们</a>
       </nav>
       <div class="header-controls">
@@ -197,10 +197,10 @@
                   <div class="control-block">
                     <label class="control-label" for="dpi-select">打印 DPI</label>
                     <select id="dpi-select" class="studio-select">
-                      <option value="72">72 DPI (Screen)</option>
+                      <option value="72">72 DPI (屏幕)</option>
                       <option value="96">96 DPI (Windows)</option>
-                      <option value="150">150 DPI (Standard Print)</option>
-                      <option value="300" selected>300 DPI (Passport / Photo Lab)</option>
+                      <option value="150">150 DPI (标准打印)</option>
+                      <option value="300" selected>300 DPI (护照 / 照相馆)</option>
                     </select>
                   </div>
                 </div>
@@ -219,10 +219,10 @@
                     <label class="control-label" for="output-max-width">最大宽度上限</label>
                     <select id="output-max-width" class="studio-select">
                       <option value="0" selected>原始宽度</option>
-                      <option value="1920">1920 px (Full HD)</option>
-                      <option value="1200">1200 px (Blog / Portal)</option>
-                      <option value="1080">1080 px (Instagram)</option>
-                      <option value="800">800 px (Web Light)</option>
+                      <option value="1920">1920 px (全高清)</option>
+                      <option value="1200">1200 px (博客 / 门户)</option>
+                      <option value="1080">1080 像素 (Instagram)</option>
+                      <option value="800">800 px (轻量网页)</option>
                     </select>
                   </div>
                 </div>
@@ -230,11 +230,11 @@
                 <div class="controls-2col">
                   <div class="control-block">
                     <label class="control-label" for="dim-width">宽度</label>
-                    <input id="dim-width" class="studio-input" type="number" min="1" step="any" value="" placeholder="Auto">
+                    <input id="dim-width" class="studio-input" type="number" min="1" step="any" value="" placeholder="自动">
                   </div>
                   <div class="control-block">
                     <label class="control-label" for="dim-height">高度</label>
-                    <input id="dim-height" class="studio-input" type="number" min="1" step="any" value="" placeholder="Auto">
+                    <input id="dim-height" class="studio-input" type="number" min="1" step="any" value="" placeholder="自动">
                   </div>
                 </div>
 
@@ -381,7 +381,7 @@
     </section>
 
     <nav class="toc-card" aria-label="Table of contents">
-      <h2 class="toc-title">快速跳转指南</h2>
+      <h2 class="toc-title">涵盖的主题</h2>
       <ul class="toc-list">
         <li><a href="#sec-compression">1. 在 KB 中无损压缩照片（二分搜索 vs. 欠压）</a></li>
         <li><a href="#sec-mb-to-kb">2. 将 MB 转换为 KB 并精确达到 20 KB、50 KB、100 KB 和 200 KB 目标</a></li>
@@ -395,126 +395,126 @@
     </nav>
 
     <article id="kb-guide" class="editorial-article">
-      <h2>完整照片 KB 调整指南：精确压缩、单位、移动端与考试规格</h2>
-      <p>将图片调整到精确的千字节目标，既不应模糊人脸，也不应将私人扫描件上传到未知服务器。无论您需要为考试表格调整 20 KB 照片大小，还是在不损失质量的情况下压缩 50 KB 或 100 KB JPG，或在 Windows 或手机上进行 MB 到 KB 转换，亦或是制作 300 DPI 的 3.5 x 4.5 厘米护照尺寸照片，PhotoKB 均完全在浏览器中运行。 Every workflow here is designed to keep faces sharp, documents readable, and exact byte counts verified in real time inside your browser with zero sign up and no app install.</p>
+      <h2>如何在线免费调整图片大小至 KB (20 KB、50 KB、100 KB &amp; 护照规格)</h2>
+      <p>将图片调整到精确的千字节目标，既不应模糊人脸，也不应将私人扫描件上传到未知服务器。无论您需要为考试表格调整 20 KB 照片大小，还是在不损失质量的情况下压缩 50 KB 或 100 KB JPG，或在 Windows 或手机上进行 MB 到 KB 转换，亦或是制作 300 DPI 的 3.5 x 4.5 厘米护照尺寸照片，PhotoKB 均完全在浏览器中运行。 此处的每个工作流均旨在保持面部清晰、文本可读，并实时在浏览器内验证精确的字节计数，无需注册，无需安装应用程序。</p>
 
       <h2 id="sec-compression">1. 在 KB 中无损压缩照片（二分搜索 vs. 欠压）</h2>
-      <p>Most free photo KB resize websites use naive one-shot compression. When you ask for a <strong>20 kb photo resize</strong>, legacy tools hardcode quality to 0.25 and silently shrink a 400 x 300 portrait down to 114 x 85 pixels, producing a blurry 6.8 KB file that wastes 65% of your allowed clarity budget. PhotoKB fixes both problems with an 11-step binary search across JPEG and WebP quality levels (`0.96` down to `0.08`) at your exact requested pixels first.</p>
-      <p>If a 413 x 531 passport image fits cleanly under 20 KB at quality `0.68`, our image size reducer in KB picks `0.68` (`~18.4 KB`), keeping skin texture, glasses, and dates crisp. Only when quality `0.08` still exceeds your cap (and Smart Scale is enabled) does PhotoKB gently scale dimensions down proportionally using square-root byte math until the output lands just inside your byte limit.</p>
+      <p>大多数免费照片 KB 调整网站使用天真的一次性压缩。当您要求调整 20 KB 照片时，传统工具将质量锁定在 0.25，并默默将 400 x 300 的肖像图缩小至 114 x 85 像素，生成一个模糊的 6.8 KB 文件，浪费了您 65% 的清晰度预算。PhotoKB 通过在 JPEG 和 WebP 质量级别（从 0.96 到 0.08）之间进行 11 步二分搜索，同时优先保持您请求的像素尺寸，从而解决了这两个问题。</p>
+      <p>如果一张 413 x 531 的护照图片在质量 0.68 时干净地小于 20 KB，我们的 KB 图片压缩器会选择 0.68（约 18.4 KB），保持皮肤纹理、眼镜和日期清晰。仅当质量 0.08 仍超过您的上限（且启用了智能缩放）时，PhotoKB 才会使用平方根字节数学方法按比例轻轻缩小尺寸，直到输出刚好落在字节限制范围内。</p>
 
       <div class="table-wrap">
         <table>
           <thead>
             <tr>
-              <th>Capability / Metric</th>
-              <th>PhotoKB (Local Binary Search)</th>
+              <th>功能 / 指标</th>
+              <th>PhotoKB (局部二进制搜索)</th>
               <th>Pi7 / SimpleImageResizer / 11zon</th>
-              <th>Generic Suites (iLoveIMG / ReduceImages)</th>
+              <th>通用套件 (iLoveIMG / ReduceImages)</th>
             </tr>
           </thead>
           <tbody>
-            <tr><td><strong>Exact 20 KB Accuracy</strong></td><td>~18 to 19.8 KB (highest quality fit)</td><td>Often undershoots to 6.8 to 12.8 KB (blurry)</td><td>No direct target KB selector</td></tr>
-            <tr><td><strong>Silent Dimension Shrink</strong></td><td>Never unless Smart Scale fallback is required</td><td>Silent 400x300 to 114x85 shrink</td><td>Manual pixel box only, no byte cap</td></tr>
-            <tr><td><strong>Min to Max KB Range</strong></td><td>Built-in (10 to 20 KB, 20 to 50 KB + padding)</td><td>Missing minimum KB enforcement</td><td>Missing</td></tr>
-            <tr><td><strong>Server Upload &amp; Privacy</strong></td><td>0% upload (100% browser RAM Canvas)</td><td>Remote server upload + heavy ad overlays</td><td>Cloud queue + login walls for batch</td></tr>
-            <tr><td><strong>Batch ZIP &amp; PDF Export</strong></td><td>Up to 20 images in 1 pure-JS ZIP or PDF 1.4</td><td>Single-file only or CORS/hang errors on PNG</td><td>Paid tier for batch or PDF limits</td></tr>
+            <tr><td><strong>精确 20 KB 精准度</strong></td><td>~18 到 19.8 KB (最高质量匹配)</td><td>常低于 6.8 到 12.8 KB (模糊)</td><td>无直接目标 KB 选择器</td></tr>
+            <tr><td><strong>静默尺寸缩放</strong></td><td>除非需要智能缩放回退，否则从不</td><td>静默 400x300 到 114x85 缩放</td><td>仅手动像素框，无字节上限</td></tr>
+            <tr><td><strong>最小到最大 KB 范围</strong></td><td>内置（10 到 20 KB，20 到 50 KB + 填充）</td><td>缺少最小 KB 强制执行</td><td>不可用</td></tr>
+            <tr><td><strong>服务器上传与隐私</strong></td><td>0% 上传（100% 浏览器 RAM Canvas）</td><td>远程服务器上传 + 大量广告覆盖层</td><td>云端队列 + 批量登录墙</td></tr>
+            <tr><td><strong>批量 ZIP 与 PDF 导出</strong></td><td>最多 20 张图片在纯 JS ZIP 或 PDF 1.4 中</td><td>仅单文件或 PNG 上的 CORS/挂起错误</td><td>批量或 PDF 限制的付费层级</td></tr>
           </tbody>
         </table>
       </div>
 
       <h2 id="sec-mb-to-kb">2. 将 MB 转换为 KB 并精确达到 20 KB、50 KB、100 KB 和 200 KB 目标</h2>
-      <p>Modern smartphone cameras shoot 12 MP to 48 MP photos weighing 3 MB to 8 MB (`3,072 KB` to `8,192 KB`), while scholarship forms, job portals, and visa applications routinely enforce strict limits such as <strong>20 KB</strong>, <strong>50 KB</strong>, <strong>100 KB</strong>, or <strong>200 KB</strong>. Converting MB to KB cleanly requires understanding binary kilobyte thresholds (`1 KB = 1,024 bytes`, `1 MB = 1,024 KB`) so portal validators never reject a 50.4 KB file that looked like 50 KB in Finder or Explorer.</p>
+      <p>现代智能手机相机拍摄的照片为 1200 万至 4800 万像素，文件大小在 3 MB 到 8 MB（3072 KB 到 8192 KB）之间，而奖学金申请表、求职门户和签证申请通常会强制执行 20 KB、50 KB、100 KB 或 200 KB 等严格限制。将 MB 转换为 KB 需要理解二进制千字节阈值（1 KB = 1024 字节，1 MB = 1024 KB），以便门户验证器不会拒绝一个在 Finder 或资源管理器中看起来像 50 KB 的 50.4 KB 文件。</p>
 
       <div class="table-wrap">
         <table>
           <thead>
             <tr>
-              <th>Target Size Preset</th>
-              <th>Exact Byte Limit (1024 Basis)</th>
-              <th>Typical Pixel Sweet Spot</th>
-              <th>Common Real-World Use Case</th>
+              <th>目标尺寸预设</th>
+              <th>精确字节限制（1024 基准）</th>
+              <th>典型像素最佳位置</th>
+              <th>常见现实场景</th>
             </tr>
           </thead>
           <tbody>
-            <tr><td><strong>10 KB to 20 KB</strong></td><td>10,240 to 20,480 bytes</td><td>140 x 60 px to 300 x 150 px (Sign) or 250 x 320 px</td><td>Exam signatures, thumb impressions, tight bank KYC icons</td></tr>
-            <tr><td><strong>20 KB to 50 KB</strong></td><td>20,480 to 51,200 bytes</td><td>3.5 x 4.5 cm (413 x 531 px) @ 300 DPI</td><td>SSC, UPSC, India Post GDS, university admit card passport photos</td></tr>
-            <tr><td><strong>100 KB Target</strong></td><td>102,400 bytes max</td><td>600 x 600 px to 1080 px wide JPG</td><td>PAN card documents, scholarship PDFs, government portal attachments</td></tr>
-            <tr><td><strong>200 KB to 500 KB</strong></td><td>204,800 to 512,000 bytes</td><td>1200 to 1920 px Full HD JPG / WebP</td><td>Resume portraits, property listings, fast WordPress blog images</td></tr>
+            <tr><td><strong>10 KB 至 20 KB</strong></td><td>10,240 至 20,480 字节</td><td>140 x 60 px 至 300 x 150 px (签名) 或 250 x 320 px</td><td>考试签名、印章、紧凑银行KYC图标</td></tr>
+            <tr><td><strong>20 KB 至 50 KB</strong></td><td>20,480 至 51,200 字节</td><td>3.5 x 4.5 厘米 (413 x 531 px) @ 300 DPI</td><td>SSC、UPSC、印度邮政GDS、大学录取通知书护照照片</td></tr>
+            <tr><td><strong>100 KB 目标</strong></td><td>最多 102,400 字节</td><td>600 x 600 px 至 1080 px 宽 JPG</td><td>PAN卡文件、奖学金PDF、政府门户附件</td></tr>
+            <tr><td><strong>200 KB 至 500 KB</strong></td><td>204,800 至 512,000 字节</td><td>1200 至 1920 px 全高清 JPG / WebP</td><td>简历肖像、房源列表、快速WordPress博客图片</td></tr>
           </tbody>
         </table>
       </div>
 
       <div class="eave-grid">
         <div class="eave-box">
-          <h3>Compress JPG Without Losing Quality</h3>
-          <p>JPG uses discrete cosine transform (DCT) blocks tuned for natural photography. Keeping pixel dimensions intact while lowering JPEG quality from `0.95` to `0.78` often reduces a 2.4 MB photo down to ~180 KB with virtually zero visible banding to human eyes.</p>
+          <h3>无损压缩 JPG</h3>
+          <p>JPG 使用针对自然摄影调优的离散余弦变换（DCT）块。在保持像素尺寸不变的同时，将 JPEG 质量从 0.95 降低到 0.78，通常可将 2.4 MB 的照片缩小到约 180 KB，且人眼几乎看不出明显的色带。</p>
         </div>
         <div class="eave-box">
-          <h3>When WebP Beats JPG</h3>
-          <p>Publishing blog heroes, e-commerce thumbnails, or portfolio galleries? Switching output format to <strong>WebP</strong> typically achieves 25% to 35% smaller KB sizes than JPG at matching visual sharpness while preserving alpha transparency.</p>
+          <h3>WebP 超越 JPG 时</h3>
+          <p>发布博客英雄图、电商缩略图或作品集画廊？切换输出格式为 WebP，通常在保持视觉锐度的同时，比 JPG 体积小 25% 到 35%，且保留 alpha 透明通道。</p>
         </div>
       </div>
 
       <h2 id="sec-units-dpi">3. 在 300 DPI 下按像素、厘米、毫米和英寸调整图像大小（附计算示例）</h2>
-      <p>Official instructions rarely ask for pixels directly. Instead, passport offices and exam boards specify physical print units in centimeters (`cm`), millimeters (`mm`), or inches (`in`) paired with a Dots Per Inch (`DPI`) density such as `300 DPI`. Inside Step 3 More Options, switching `#dim-unit` between `px`, `cm`, `mm`, and `in` recalculates exact integer pixels automatically using `1 inch = 2.54 cm = 25.4 mm`.</p>
+      <p>官方指令很少直接要求像素。而是护照办公室和考试委员会指定以厘米（cm）、毫米（mm）或英寸（in）为单位的实体打印单位，并配合点每英寸（DPI）密度，如 300 DPI。在第 3 步“更多选项”中，像素单位下拉菜单在 px、cm、mm、in 之间切换，会自动使用精确的 1 英寸 = 2.54 厘米 = 25.4 毫imeter重新计算整数像素。</p>
 
       <div class="formula-box">
-        <strong>Worked Unit-to-Pixel &amp; KB Math (Passport Size Photo 3.5 x 4.5 cm @ 300 DPI):</strong><br>
-        Formula: <code>Pixels = round((Centimeters / 2.54) * DPI)</code><br>
-        Width: <code>round((3.5 / 2.54) * 300) = round(413.38) = 413 px</code><br>
-        Height: <code>round((4.5 / 2.54) * 300) = round(531.49) = 531 px</code><br>
-        US Visa / OCI (2 x 2 in @ 300 DPI): <code>2 * 300 = 600 x 600 px</code><br>
-        Uncompressed RGB Bitmap = <code>413 * 531 * 3 bytes = 657,909 bytes (~642 KB)</code><br>
-        Binary-Search JPEG @ q=0.72 (~14:1 compression) = <code>~45 KB</code> (fits squarely inside a 20 to 50 KB portal window).
+        <strong>工作单位到像素 &amp; KB 数学 (护照尺寸 3.5 x 4.5 厘米 @ 300 DPI):</strong><br>
+        <code>公式：像素 = round((厘米 / 2.54) * DPI)</code><br>
+        <code>宽度：round((3.5 / 2.54) * 300) = 413 px</code><br>
+        <code>高度：round((4.5 / 2.54) * 300) = 531 px</code><br>
+        <code>美国签证 / OCI（2 x 2 英寸 @ 300 DPI）：2 * 300 = 600 x 600 px</code><br>
+        <code>未压缩 RGB 位图 = 413 * 531 * 3 字节 = 657,909 字节（约 642 KB）</code><br>
+        <code>二分查找 JPEG @ q=0.72（约 14:1 压缩）= 约 45 KB（完美符合 20 到 50 KB 的门户窗口）。</code>
       </div>
 
       <h2 id="sec-passport-sign">4. 护照照片 3.5 x 4.5 厘米、签名大小 KB 及白底照片</h2>
-      <p>Rejected exam applications almost always fail on three details: wrong aspect ratio, shadows across white paper backgrounds, or falling just outside a strict Min-Max KB range (for example, an image compressed down to 14 KB when the portal demands 20 KB to 50 KB). Use our dedicated <a href="/passport-photo-signature-kb/">Passport Photo &amp; Signature KB Resizer</a> to lock dimensions, whiten gray studio or notebook backgrounds to pure `#ffffff`, and enforce both Minimum KB and Maximum KB in one click.</p>
+      <p>被拒绝的考试申请几乎总是因三个细节失败：宽高比错误、白色纸张背景上的阴影，或略超出严格的最小-最大 KB 范围（例如，图像被压缩至 14 KB，而门户要求 20 KB 到 50 KB）。打开我们的专用工具： <a href="/passport-photo-signature-kb/">护照照片与签名 KB</a> 锁定尺寸，将灰色工作室或笔记本背景变为纯 #ffffff，并一次性强制执行最小 KB 和最大 KB。</p>
 
       <div class="table-wrap">
         <table>
           <thead>
             <tr>
-              <th>Portal / Document Type</th>
-              <th>Physical / Pixel Dimensions</th>
-              <th>DPI / Aspect</th>
-              <th>Required KB Range</th>
+              <th>门户 / 文档类型</th>
+              <th>物理 / 像素尺寸</th>
+              <th>DPI / 宽高比</th>
+              <th>所需 KB 范围</th>
             </tr>
           </thead>
           <tbody>
-            <tr><td><strong>Passport Size Photo (IN / EU)</strong></td><td>3.5 x 4.5 cm (413 x 531 px)</td><td>300 DPI (7:9)</td><td>20 KB to 50 KB JPG</td></tr>
-            <tr><td><strong>US Visa / OCI Square Photo</strong></td><td>2 x 2 in (600 x 600 px)</td><td>300 DPI (1:1)</td><td>50 KB to 240 KB JPG</td></tr>
-            <tr><td><strong>Exam Signature (Standard)</strong></td><td>140 x 60 px (or 3.5 x 1.5 cm)</td><td>Landscape</td><td>10 KB to 20 KB JPG</td></tr>
-            <tr><td><strong>SSC / UPSC / GDS / RTPS Photo</strong></td><td>3.5 x 4.5 cm (or 200 x 230 px)</td><td>300 DPI</td><td>20 KB to 50 KB JPG</td></tr>
-            <tr><td><strong>NSDL / UTIITSL PAN Card</strong></td><td>2.5 x 3.5 cm (213 x 213 px PAN)</td><td>200 to 300 DPI</td><td>Under 50 KB JPG</td></tr>
+            <tr><td><strong>护照尺寸照片（IN / EU）</strong></td><td>3.5 x 4.5 厘米（413 x 531 px）</td><td>300 DPI (7:9)</td><td>20 KB 到 50 KB JPG</td></tr>
+            <tr><td><strong>美国签证 / OCI 方形照片</strong></td><td>2 x 2 英寸（600 x 600 px）</td><td>300 DPI (1:1)</td><td>50 KB 到 240 KB JPG</td></tr>
+            <tr><td><strong>考试签名（标准）</strong></td><td>140 x 60 px (或 3.5 x 1.5 cm)</td><td>横向</td><td>10 KB 至 20 KB JPG</td></tr>
+            <tr><td><strong>SSC / UPSC / GDS / RTPS 照片</strong></td><td>3.5 x 4.5 cm (或 200 x 230 px)</td><td>300 DPI</td><td>20 KB 至 50 KB JPG</td></tr>
+            <tr><td><strong>NSDL / UTIITSL PAN 卡</strong></td><td>2.5 x 3.5 厘米（213 x 213 像素 PAN）</td><td>200 至 300 DPI</td><td>50 KB 以下 JPG</td></tr>
           </tbody>
         </table>
       </div>
 
       <h2 id="sec-increase-pdf">5. 增加图像 KB 大小并在本地调整 PDF 图像大小</h2>
-      <p>Two common portal edge cases trip up standard compressors: undersized photos that fail a minimum KB check, and portals that require a single-page PDF under 100 KB or 200 KB.</p>
+      <p>两种常见的门户陷阱会绊倒标准压缩器：未达到最小 KB 检查的尺寸过小的照片，以及需要单页 PDF 且小于 100 KB 或 200 KB 的门户。</p>
       <ul>
-        <li><strong>Increase Image Size in KB Cleanly:</strong> When a sharp 12 KB scan gets rejected for being under 20 KB or 50 KB, open <a href="/increase-photo-size-in-kb/">Increase Image Size in KB</a> (or fill Optional Min KB on this page). PhotoKB raises quality to `1.0`, optionally applies crisp proportional upscaling, or injects a valid JPEG COM (`0xFF 0xFE`) or PNG `tEXt` chunk so the file opens everywhere at your exact minimum KB without pixelating faces.</li>
-        <li><strong>Resize Image in PDF Without Server Uploads:</strong> Select <strong>PDF</strong> in the output format pills under the preview card. PhotoKB first runs its binary-search JPEG encoder to hit your target KB and embeds the resulting image inside a zero-dependency PDF 1.4 `/DCTDecode` container locally in RAM.</li>
+        <li><strong>干净地增加图片 KB：</strong> 当清晰的 12 KB 扫描件因低于 20 KB 或 50 KB 被拒绝时，在此页面填写可选最小 KB，或打开我们的 Increase KB 工具。PhotoKB 将质量提升至 1.0，可选地应用清晰的比例放大，或注入有效的 JPEG COM（0xFF 0xFE）或 PNG tEXt 块，使文件在各处均能打开，且精确达到您的最小 KB，不会像素化面部。 (<a href="/increase-photo-size-in-kb/">增加图片 KB 大小</a>)</li>
+        <li><strong>无服务器上传重新调整 PDF 图片大小：</strong> 在预览卡片的输出格式药丸中选择 PDF。PhotoKB 首先运行其二进制搜索 JPEG 编码器以命中目标 KB，将生成的图像嵌入到本地 RAM 中的零依赖 PDF 1.4 容器中。</li>
       </ul>
 
       <h2 id="sec-devices">6. iPhone、Android、Samsung 和 Windows 上的 PhotoKB 调整大小（无需 App，无需注册）</h2>
-      <p>PhotoKB needs no app download, no Play Store permissions, and no account registration across phones or desktops:</p>
+      <p>PhotoKB 不需要下载应用、无 Play Store 权限，也无需在手机或电脑上注册账户：</p>
       <ul>
-        <li><strong>iPhone &amp; iPad (Safari):</strong> Tap the upload box and select <em>Photo Library</em> or <em>Choose File</em>. Safari decodes Apple HEIC photos locally into HTML5 Canvas pixels so you can convert a 4 MB iPhone shot down to 50 KB or 100 KB JPG instantly.</li>
-        <li><strong>Android &amp; Samsung Galaxy (Chrome):</strong> Select up to 20 pictures from Samsung Gallery or Google Photos, pick a preset such as 20 KB or 100 KB, and download individual JPGs or one batch ZIP straight into your Downloads folder.</li>
-        <li><strong>Windows 10 / 11 &amp; macOS:</strong> Take a screenshot with <code>Win + Shift + S</code> (Windows) or <code>Cmd + Ctrl + Shift + 4</code> (Mac), click anywhere on PhotoKB, and press <code>Ctrl + V</code> (or <code>Cmd + V</code>) to compress directly from your clipboard.</li>
+        <li><strong>iPhone &amp; iPad (Safari)：</strong> 点击上传框并选择照片库或选择文件。Safari 将 Apple HEIC 照片本地解码为 HTML5 Canvas 像素，因此您可以即时将 4 MB 的 iPhone 照片压缩至 50 KB 或 100 KB JPG。</li>
+        <li><strong>Android &amp; 三星 Galaxy (Chrome)：</strong> 从三星相册或 Google Photos 选择最多 20 张照片，选择 20 KB 或 100 KB 等预设，并将单个 JPGs 或一个批次 ZIP 下载到您的下载文件夹。</li>
+        <li><strong>Windows 10 / 11 和 macOS：</strong> 使用 Win + Shift + S（Windows）或 Cmd + Ctrl + Shift + 4（Mac）截屏，在 PhotoKB 任意位置点击，然后按 Ctrl + V（或 Cmd + V）直接从剪贴板压缩。</li>
       </ul>
 
       <h2 id="sec-mistakes">7. 为在线门户压缩 JPG 照片时的七个常见错误</h2>
       <ol>
-        <li><strong>Leaving PNG selected when aiming for 20 KB or 50 KB:</strong> PNG is lossless DEFLATE compression and rarely drops under 120 KB for real camera portraits. Always switch Output Format to <strong>JPG</strong> for small KB targets.</li>
-        <li><strong>Uploading gray, shadowy phone scans of signatures:</strong> Indoor bulbs turn white notebook paper dark gray, wasting bytes and failing automated white-background checks. Toggle <strong>White Background Photo Cleaner</strong> on before downloading.</li>
-        <li><strong>Using 72 DPI measurements for 300 DPI print specs:</strong> Resizing 3.5 x 4.5 cm at 72 DPI yields only 99 x 127 pixels, which looks blocky when printed. Keep Print DPI at <strong>300 DPI</strong> for passports and exam forms.</li>
-        <li><strong>Ignoring Minimum KB rules:</strong> Portals that specify "20 KB to 50 KB" reject 16 KB files just as strictly as 55 KB files. Enter `20` in Optional Min KB and `50` in Target Max KB so PhotoKB guarantees both bounds.</li>
-        <li><strong>Distorting aspect ratios on portrait headshots:</strong> Unchecking Lock Aspect Ratio stretches faces vertically or horizontally. Keep Lock Aspect Ratio checked unless an exact rectangular signature box requires trimming first.</li>
-        <li><strong>Sending Aadhaar, passports, or bank documents to random cloud compressors:</strong> Local Canvas compression matches or beats server quality while keeping private ID bytes strictly inside your browser memory.</li>
-        <li><strong>Uploading raw 4000 x 3000 px files without checking dimensions:</strong> Keeping a 12 MP pixel grid inside 20 KB forces extreme compression artifacts. Enable Smart Scale or cap Max Width to `800 px` or `1200 px` for crisp small files.</li>
+        <li><strong>目标为 20 KB 或 50 KB 时仍保留 PNG：</strong> PNG 是无损 DEFLATE 压缩，真实相机人像很少低于 120 KB。小 KB 目标请始终将输出格式切换为 JPG。</li>
+        <li><strong>上传灰暗阴影的手机签名扫描件：</strong> 室内灯光会让白色笔记本纸变成深灰色，浪费字节且无法通过自动白底检查。下载前请先打开白底照片清理器。</li>
+        <li><strong>用 72 DPI 衡量 300 DPI 打印规格：</strong> 3.5 x 4.5 cm 在 72 DPI 下仅生成 99 x 127 像素，打印时会出现锯齿。护照和考试表格请保持 300 DPI。</li>
+        <li><strong>忽略最小 KB 规则：</strong> 要求 20 KB 到 50 KB 的门户会像拒绝 55 KB 文件一样严格拒绝 16 KB 文件。在可选最小 KB 输入 20，目标最大 KB 输入 50，PhotoKB 即可保证两个边界。</li>
+        <li><strong>人像头像忽略宽高比：</strong> 取消锁定宽高比会拉伸面部。除非需要先修剪精确的矩形签名框，否则请保持锁定宽高比。</li>
+        <li><strong>将 Aadhaar、护照或银行文件发送到随机云压缩服务：</strong> 本地 Canvas 压缩质量可匹配或超越服务器，同时将私有 ID 字节严格保留在浏览器内存中。</li>
+        <li><strong>上传原始 4000 x 3000 px 文件而不检查尺寸：</strong> 将 1200 万像素网格压入 20 KB 会导致严重压缩伪影。启用智能缩放，或将最大宽度限制为 800 px 或 1200 px，以获得清晰的小文件。</li>
       </ol>
     </article>
 
