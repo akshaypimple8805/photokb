@@ -209,6 +209,21 @@ def upload_step_html(t, drop_title=None, drop_hint=None):
           <div id="batch-list" class="batch-list" hidden aria-label="{html_lib.escape(t['lbl_batch_count'])}"></div>"""
 
 
+def i18n_script_html(t):
+    keys = (
+        "btn_load_demo", "btn_download", "btn_download_short", "btn_download_pdf",
+        "btn_download_zip", "btn_copy", "btn_copied", "lbl_orig_badge", "lbl_new_badge",
+        "mobile_ready_sub", "mobile_see_result", "sticky_result_btn",
+        "toast_cleared", "toast_copied", "toast_crop_applied", "toast_crop_reset",
+        "toast_zip_ready", "toast_zip_building", "toast_pdf_ready",
+        "toast_err_invalid", "toast_err_batch_max", "toast_err_encode",
+        "toast_err_clipboard", "lbl_remove",
+    )
+    payload = {k: t[k] for k in keys if k in t}
+    raw = json.dumps(payload, ensure_ascii=False).replace("</", "<\\/")
+    return f'  <script id="i18n-data" type="application/json">{raw}</script>'
+
+
 def more_options_drawer_html(t, default_preset="original", default_unit="px", default_dpi="300", whiten_checked=False, whiten_threshold=208, drawer_open=False):
     open_attr = " open" if drawer_open else ""
     whiten_attr = " checked" if whiten_checked else ""
@@ -225,6 +240,9 @@ def more_options_drawer_html(t, default_preset="original", default_unit="px", de
                       <option value="visa-2x2"{sel_opt('visa-2x2', default_preset)}>{html_lib.escape(t['opt_preset_visa'])}</option>
                       <option value="sig-140x60"{sel_opt('sig-140x60', default_preset)}>{html_lib.escape(t['opt_preset_sig'])}</option>
                       <option value="ig-1080"{sel_opt('ig-1080', default_preset)}>{html_lib.escape(t['opt_preset_ig'])}</option>
+                      <option value="yt-1280x720"{sel_opt('yt-1280x720', default_preset)}>{html_lib.escape(t['opt_preset_yt'])}</option>
+                      <option value="ig-story-1080x1920"{sel_opt('ig-story-1080x1920', default_preset)}>{html_lib.escape(t['opt_preset_ig_story'])}</option>
+                      <option value="a4-300"{sel_opt('a4-300', default_preset)}>{html_lib.escape(t['opt_preset_a4'])}</option>
                     </select>
                   </div>
                   <div class="control-block">
@@ -260,24 +278,19 @@ def more_options_drawer_html(t, default_preset="original", default_unit="px", de
                   </div>
                 </div>
 
-                <div class="controls-2col">
+                <div class="controls-lock-row">
                   <div class="control-block">
                     <label class="control-label" for="dim-width">{html_lib.escape(t['lbl_width'])}</label>
                     <input id="dim-width" class="studio-input" type="number" min="1" step="any" value="" placeholder="{html_lib.escape(t.get('ph_auto', 'Auto'))}">
                   </div>
+                  <label class="lock-padlock-btn" for="lock-aspect" title="{html_lib.escape(t['lbl_lock_aspect'])}" aria-label="{html_lib.escape(t['lbl_lock_aspect'])}">
+                    <input id="lock-aspect" type="checkbox" checked class="sr-only">
+                    <svg class="icon-lock" viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>
+                  </label>
                   <div class="control-block">
                     <label class="control-label" for="dim-height">{html_lib.escape(t['lbl_height'])}</label>
                     <input id="dim-height" class="studio-input" type="number" min="1" step="any" value="" placeholder="{html_lib.escape(t.get('ph_auto', 'Auto'))}">
                   </div>
-                </div>
-
-                <div class="slot-actions">
-                  <label class="toggle-chip" for="lock-aspect">
-                    <input id="lock-aspect" type="checkbox" checked>
-                    <span>{html_lib.escape(t['lbl_lock_aspect'])}</span>
-                  </label>
-                  <button id="btn-rot-90" class="btn-ghost" type="button">{html_lib.escape(t['btn_rotate'])}</button>
-                  <button id="btn-flip-h" class="btn-ghost" type="button">{html_lib.escape(t['btn_flip'])}</button>
                 </div>
 
                 <div class="controls-2col">
@@ -303,24 +316,19 @@ def more_options_drawer_html(t, default_preset="original", default_unit="px", de
                   </label>
                 </div>
 
-                <div class="controls-2col">
-                  <div class="control-block">
-                    <div class="control-label-row">
-                      <label class="control-label" for="quality-range">{html_lib.escape(t['lbl_quality'])}</label>
-                      <span id="quality-val" class="range-val">92%</span>
-                    </div>
-                    <input id="quality-range" class="studio-range" type="range" min="8" max="100" step="1" value="92">
+                <div class="control-block">
+                  <div class="control-label-row">
+                    <label class="control-label" for="quality-range">{html_lib.escape(t['lbl_quality'])}</label>
+                    <span id="quality-val" class="range-val">92%</span>
                   </div>
-                  <div class="control-block">
-                    <label class="control-label" for="export-format">{html_lib.escape(t['lbl_export_format'])}</label>
-                    <select id="export-format" class="studio-select">
-                      <option value="image/jpeg" selected>{html_lib.escape(t['opt_jpg'])}</option>
-                      <option value="image/webp">{html_lib.escape(t['opt_webp'])}</option>
-                      <option value="image/png">{html_lib.escape(t['opt_png'])}</option>
-                      <option value="application/pdf">{html_lib.escape(t['opt_pdf'])}</option>
-                    </select>
-                  </div>
+                  <input id="quality-range" class="studio-range" type="range" min="8" max="100" step="1" value="92">
                 </div>
+                <select id="export-format" class="sr-only" tabindex="-1" aria-hidden="true">
+                  <option value="image/jpeg" selected>{html_lib.escape(t['opt_jpg'])}</option>
+                  <option value="image/webp">{html_lib.escape(t['opt_webp'])}</option>
+                  <option value="image/png">{html_lib.escape(t['opt_png'])}</option>
+                  <option value="application/pdf">{html_lib.escape(t['opt_pdf'])}</option>
+                </select>
               </div>
             </details>"""
 
@@ -332,20 +340,36 @@ def result_card_html(t, demo_notice=None, download_label=None):
           <div class="result-header">
             <h2 class="panel-title">{html_lib.escape(t['res_title'])}</h2>
             <div class="result-meta">
-              <span id="orig-size-badge" class="meta-pill">{html_lib.escape(t['lbl_orig_badge'])}: 0 KB</span>
-              <span id="new-size-badge" class="meta-pill meta-pill--ok">{html_lib.escape(t['lbl_new_badge'])}: 0 KB</span>
-              <span id="size-delta-badge" class="meta-pill">0%</span>
-              <span id="output-dims" class="meta-pill">0 x 0 px</span>
+              <span id="orig-size-badge" class="meta-pill">{html_lib.escape(t['lbl_orig_badge'])}: ...</span>
+              <span id="new-size-badge" class="meta-pill meta-pill--ok">{html_lib.escape(t['lbl_new_badge'])}: ...</span>
+              <span id="size-delta-badge" class="meta-pill">...</span>
+              <span id="output-dims" class="meta-pill">...</span>
             </div>
           </div>
 
           <div id="demo-notice">{html_lib.escape(d_notice)}</div>
 
-          <div class="ba-slider-controls">
-            <label class="toggle-chip" for="split-compare-toggle">
-              <input id="split-compare-toggle" type="checkbox" checked>
-              <span>{html_lib.escape(t['lbl_split_compare'])}</span>
-            </label>
+          <div id="canvas-action-toolbar" class="canvas-toolbar" role="toolbar" aria-label="Canvas quick actions">
+            <button id="btn-rot-left" type="button" class="toolbar-btn" title="{html_lib.escape(t['btn_rot_left'])}" aria-label="{html_lib.escape(t['btn_rot_left'])}">
+              <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 12a9 9 0 1 0 3-6.7L3 8"/><path d="M3 3v5h5"/></svg>
+              <span>{html_lib.escape(t['btn_rot_left'])}</span>
+            </button>
+            <button id="btn-rot-90" type="button" class="toolbar-btn" title="{html_lib.escape(t['btn_rotate'])}" aria-label="{html_lib.escape(t['btn_rotate'])}">
+              <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12a9 9 0 1 1-3-6.7L21 8"/><path d="M21 3v5h-5"/></svg>
+              <span>+90&deg;</span>
+            </button>
+            <button id="btn-flip-h" type="button" class="toolbar-btn" title="{html_lib.escape(t['btn_flip'])}" aria-label="{html_lib.escape(t['btn_flip'])}" aria-pressed="false">
+              <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v18"/><path d="M8 7l-5 5 5 5V7z"/><path d="M16 7l5 5-5 5V7z"/></svg>
+              <span>{html_lib.escape(t['btn_flip'])}</span>
+            </button>
+            <button id="btn-quick-crop" type="button" class="toolbar-btn" title="{html_lib.escape(t['btn_crop_tool'])}" aria-label="{html_lib.escape(t['btn_crop_tool'])}" aria-pressed="false">
+              <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 2v14a2 2 0 0 0 2 2h14"/><path d="M18 22V8a2 2 0 0 0-2-2H2"/></svg>
+              <span>{html_lib.escape(t['btn_crop_tool'])}</span>
+            </button>
+            <button id="split-compare-toggle" type="button" class="toolbar-btn active" title="{html_lib.escape(t['lbl_split_compare'])}" aria-label="{html_lib.escape(t['lbl_split_compare'])}" aria-pressed="true">
+              <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="12" y1="3" x2="12" y2="21"/><polyline points="8 8 4 12 8 16"/><polyline points="16 8 20 12 16 16"/></svg>
+              <span>{html_lib.escape(t['btn_compare'])}</span>
+            </button>
             <input id="ba-slider-range" class="sr-only" type="range" min="0" max="100" value="50" aria-label="{html_lib.escape(t['lbl_compare_hint'])}">
           </div>
 
@@ -353,6 +377,19 @@ def result_card_html(t, demo_notice=None, download_label=None):
             <div id="ba-canvas-box" class="ba-canvas-box">
               <canvas id="preview-canvas" width="900" height="600" aria-label="{html_lib.escape(t['res_title'])}"></canvas>
               <div id="ba-slider-handle" role="slider" aria-label="{html_lib.escape(t['lbl_split_compare'])}" aria-valuemin="0" aria-valuemax="100" aria-valuenow="50" tabindex="0"></div>
+              <div id="crop-overlay" class="crop-overlay" hidden>
+                <div class="crop-box">
+                  <div class="crop-grid" aria-hidden="true"><span></span><span></span><span></span><span></span></div>
+                  <span class="crop-handle crop-handle--nw" data-crop-handle="nw"></span>
+                  <span class="crop-handle crop-handle--n" data-crop-handle="n"></span>
+                  <span class="crop-handle crop-handle--ne" data-crop-handle="ne"></span>
+                  <span class="crop-handle crop-handle--e" data-crop-handle="e"></span>
+                  <span class="crop-handle crop-handle--se" data-crop-handle="se"></span>
+                  <span class="crop-handle crop-handle--s" data-crop-handle="s"></span>
+                  <span class="crop-handle crop-handle--sw" data-crop-handle="sw"></span>
+                  <span class="crop-handle crop-handle--w" data-crop-handle="w"></span>
+                </div>
+              </div>
             </div>
           </div>
 
@@ -381,35 +418,189 @@ def home_workbench_html(t):
         <p class="hero-subtitle">{html_lib.escape(t['subtitle'])}</p>
       </div>
 
-      <div class="studio-grid">
+      <div id="tool-shell" class="studio-grid">
         <div class="controls-panel">
 {upload_step_html(t)}
 
           <div class="control-section">
             <div class="control-block">
               <span class="control-label">{html_lib.escape(t['step2_title'])}</span>
-              <div id="kb-presets" class="pill-group" role="group" aria-label="{html_lib.escape(t['step2_title'])}">
-                <button type="button" class="pill-btn" data-kb="10" aria-pressed="false">{html_lib.escape(t['preset_10kb'])}</button>
-                <button type="button" class="pill-btn" data-kb="20" aria-pressed="false">{html_lib.escape(t['preset_20kb'])}</button>
-                <button type="button" class="pill-btn active" data-kb="50" aria-pressed="true">{html_lib.escape(t['preset_50kb'])}</button>
-                <button type="button" class="pill-btn" data-kb="100" aria-pressed="false">{html_lib.escape(t['preset_100kb'])}</button>
-                <button type="button" class="pill-btn" data-kb="200" aria-pressed="false">{html_lib.escape(t['preset_200kb'])}</button>
-                <button type="button" class="pill-btn" data-kb="custom" aria-pressed="false">{html_lib.escape(t['preset_custom'])}</button>
+              <div id="resize-mode-tabs" class="mode-tabs" role="tablist" aria-label="{html_lib.escape(t['step2_title'])}">
+                <button type="button" role="tab" class="mode-tab-btn active" data-mode="kb" aria-selected="true" aria-controls="tab-panel-kb">{html_lib.escape(t['tab_exact_kb'])}</button>
+                <button type="button" role="tab" class="mode-tab-btn" data-mode="pct" aria-selected="false" aria-controls="tab-panel-pct">{html_lib.escape(t['tab_by_pct'])}</button>
+                <button type="button" role="tab" class="mode-tab-btn" data-mode="dims" aria-selected="false" aria-controls="tab-panel-dims">{html_lib.escape(t['tab_dimensions'])}</button>
+                <button type="button" role="tab" class="mode-tab-btn" data-mode="crop" aria-selected="false" aria-controls="tab-panel-crop">{html_lib.escape(t['tab_crop_bg'])}</button>
               </div>
             </div>
 
-            <div class="controls-2col">
+            <div id="tab-panel-kb" class="mode-panel" data-mode-panel="kb" role="tabpanel">
               <div class="control-block">
-                <label class="control-label" for="target-kb-input">{html_lib.escape(t['lbl_target_kb'])}</label>
-                <input id="target-kb-input" class="studio-input" type="number" min="1" max="20480" step="1" value="50">
+                <div id="kb-presets" class="pill-group" role="group" aria-label="{html_lib.escape(t['tab_exact_kb'])}">
+                  <button type="button" class="pill-btn" data-kb="10" aria-pressed="false">{html_lib.escape(t['preset_10kb'])}</button>
+                  <button type="button" class="pill-btn" data-kb="20" aria-pressed="false">{html_lib.escape(t['preset_20kb'])}</button>
+                  <button type="button" class="pill-btn active" data-kb="50" aria-pressed="true">{html_lib.escape(t['preset_50kb'])}</button>
+                  <button type="button" class="pill-btn" data-kb="100" aria-pressed="false">{html_lib.escape(t['preset_100kb'])}</button>
+                  <button type="button" class="pill-btn" data-kb="200" aria-pressed="false">{html_lib.escape(t['preset_200kb'])}</button>
+                  <button type="button" class="pill-btn" data-kb="custom" aria-pressed="false">{html_lib.escape(t['preset_custom'])}</button>
+                </div>
               </div>
-              <div class="control-block">
-                <label class="control-label" for="min-kb-input">{html_lib.escape(t['lbl_min_kb'])}</label>
-                <input id="min-kb-input" class="studio-input" type="number" min="0" max="10240" step="1" value="0" placeholder="{html_lib.escape(t['ph_min_kb'])}">
+              <div class="controls-2col">
+                <div class="control-block">
+                  <label class="control-label" for="target-kb-input">{html_lib.escape(t['lbl_target_kb'])}</label>
+                  <input id="target-kb-input" class="studio-input" type="number" min="1" max="20480" step="1" value="50">
+                </div>
+                <div class="control-block">
+                  <label class="control-label" for="min-kb-input">{html_lib.escape(t['lbl_min_kb'])}</label>
+                  <input id="min-kb-input" class="studio-input" type="number" min="0" max="10240" step="1" value="0" placeholder="{html_lib.escape(t['ph_min_kb'])}">
+                </div>
               </div>
             </div>
 
-{more_options_drawer_html(t)}
+            <div id="tab-panel-pct" class="mode-panel" data-mode-panel="pct" role="tabpanel" hidden>
+              <div class="control-block">
+                <div class="control-label-row">
+                  <label class="control-label" for="scale-pct-range">{html_lib.escape(t['lbl_scale_pct'])}</label>
+                  <span id="scale-pct-val" class="range-val">100%</span>
+                </div>
+                <div id="pct-presets" class="pill-group" role="group" aria-label="{html_lib.escape(t['lbl_scale_pct'])}">
+                  <button type="button" class="pill-btn" data-pct="25" aria-pressed="false">25%</button>
+                  <button type="button" class="pill-btn" data-pct="50" aria-pressed="false">50%</button>
+                  <button type="button" class="pill-btn" data-pct="75" aria-pressed="false">75%</button>
+                  <button type="button" class="pill-btn" data-pct="90" aria-pressed="false">90%</button>
+                </div>
+                <input id="scale-pct-range" class="studio-range" type="range" min="10" max="150" step="1" value="100">
+                <div id="pct-dims-readout" class="pct-dims-readout num">440 &times; 330 px</div>
+              </div>
+            </div>
+
+            <div id="tab-panel-dims" class="mode-panel" data-mode-panel="dims" role="tabpanel" hidden>
+              <div class="control-block">
+                <label class="control-label" for="dim-preset-select">{html_lib.escape(t['lbl_exam_preset'])}</label>
+                <select id="dim-preset-select" class="studio-select">
+                  <option value="original" selected>{html_lib.escape(t['opt_preset_orig'])}</option>
+                  <option value="passport-35x45">{html_lib.escape(t['opt_preset_passport'])}</option>
+                  <option value="visa-2x2">{html_lib.escape(t['opt_preset_visa'])}</option>
+                  <option value="sig-140x60">{html_lib.escape(t['opt_preset_sig'])}</option>
+                  <option value="ig-1080">{html_lib.escape(t['opt_preset_ig'])}</option>
+                  <option value="yt-1280x720">{html_lib.escape(t['opt_preset_yt'])}</option>
+                  <option value="ig-story-1080x1920">{html_lib.escape(t['opt_preset_ig_story'])}</option>
+                  <option value="a4-300">{html_lib.escape(t['opt_preset_a4'])}</option>
+                </select>
+              </div>
+
+              <div class="controls-lock-row">
+                <div class="control-block">
+                  <label class="control-label" for="dim-width">{html_lib.escape(t['lbl_width'])}</label>
+                  <input id="dim-width" class="studio-input" type="number" min="1" step="any" value="" placeholder="{html_lib.escape(t.get('ph_auto', 'Auto'))}">
+                </div>
+                <label class="lock-padlock-btn" for="lock-aspect" title="{html_lib.escape(t['lbl_lock_aspect'])}" aria-label="{html_lib.escape(t['lbl_lock_aspect'])}">
+                  <input id="lock-aspect" type="checkbox" checked class="sr-only">
+                  <svg class="icon-lock" viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>
+                </label>
+                <div class="control-block">
+                  <label class="control-label" for="dim-height">{html_lib.escape(t['lbl_height'])}</label>
+                  <input id="dim-height" class="studio-input" type="number" min="1" step="any" value="" placeholder="{html_lib.escape(t.get('ph_auto', 'Auto'))}">
+                </div>
+              </div>
+
+              <div class="controls-2col">
+                <div class="control-block">
+                  <span class="control-label">{html_lib.escape(t['lbl_unit'])}</span>
+                  <div id="unit-pills" class="segmented-pills" role="group" aria-label="{html_lib.escape(t['lbl_unit'])}">
+                    <button type="button" class="seg-btn active" data-unit="px" aria-pressed="true">px</button>
+                    <button type="button" class="seg-btn" data-unit="cm" aria-pressed="false">cm</button>
+                    <button type="button" class="seg-btn" data-unit="mm" aria-pressed="false">mm</button>
+                    <button type="button" class="seg-btn" data-unit="in" aria-pressed="false">in</button>
+                  </div>
+                  <select id="dim-unit" class="sr-only" tabindex="-1" aria-hidden="true">
+                    <option value="px" selected>{html_lib.escape(t['opt_unit_px'])}</option>
+                    <option value="cm">{html_lib.escape(t['opt_unit_cm'])}</option>
+                    <option value="mm">{html_lib.escape(t['opt_unit_mm'])}</option>
+                    <option value="in">{html_lib.escape(t['opt_unit_in'])}</option>
+                  </select>
+                </div>
+                <div class="control-block">
+                  <label class="control-label" for="dpi-select">{html_lib.escape(t['lbl_dpi'])}</label>
+                  <select id="dpi-select" class="studio-select">
+                    <option value="72">{html_lib.escape(t.get('opt_dpi_72', '72 DPI (Screen)'))}</option>
+                    <option value="96">{html_lib.escape(t.get('opt_dpi_96', '96 DPI (Windows)'))}</option>
+                    <option value="150">{html_lib.escape(t.get('opt_dpi_150', '150 DPI (Standard Print)'))}</option>
+                    <option value="300" selected>{html_lib.escape(t.get('opt_dpi_300', '300 DPI (Passport / Photo Lab)'))}</option>
+                  </select>
+                </div>
+              </div>
+            </div>
+
+            <div id="tab-panel-crop" class="mode-panel" data-mode-panel="crop" role="tabpanel" hidden>
+              <div class="control-block">
+                <span class="control-label">{html_lib.escape(t['lbl_crop_ratio'])}</span>
+                <div id="crop-ratio-pills" class="pill-group" role="group" aria-label="{html_lib.escape(t['lbl_crop_ratio'])}">
+                  <button type="button" class="pill-btn active" data-ratio="free" aria-pressed="true">{html_lib.escape(t['crop_free'])}</button>
+                  <button type="button" class="pill-btn" data-ratio="1:1" aria-pressed="false">1:1</button>
+                  <button type="button" class="pill-btn" data-ratio="4:3" aria-pressed="false">4:3</button>
+                  <button type="button" class="pill-btn" data-ratio="16:9" aria-pressed="false">16:9</button>
+                  <button type="button" class="pill-btn" data-ratio="3:2" aria-pressed="false">3:2</button>
+                  <button type="button" class="pill-btn" data-ratio="7:9" aria-pressed="false">7:9</button>
+                  <button type="button" class="pill-btn" data-ratio="2:2" aria-pressed="false">2:2</button>
+                </div>
+              </div>
+              <div class="slot-actions">
+                <button id="btn-apply-crop" class="btn-ghost btn-ghost--accent" type="button">{html_lib.escape(t['btn_apply_crop'])}</button>
+                <button id="btn-reset-crop" class="btn-ghost" type="button">{html_lib.escape(t['btn_reset_crop'])}</button>
+              </div>
+              <div class="controls-2col">
+                <div class="control-block">
+                  <label class="toggle-chip" for="whiten-bg">
+                    <input id="whiten-bg" type="checkbox">
+                    <span>{html_lib.escape(t['lbl_whiten_bg'])}</span>
+                  </label>
+                </div>
+                <div class="control-block">
+                  <div class="control-label-row">
+                    <label class="control-label" for="whiten-threshold">{html_lib.escape(t['lbl_whiten_thresh'])}</label>
+                    <span id="whiten-threshold-val" class="range-val">208</span>
+                  </div>
+                  <input id="whiten-threshold" class="studio-range" type="range" min="140" max="248" step="1" value="208">
+                </div>
+              </div>
+            </div>
+
+            <details id="more-options-drawer" class="more-options-drawer">
+              <summary class="more-options-summary">{html_lib.escape(t['more_options_title'])}</summary>
+              <div class="more-options-body">
+                <div class="controls-2col">
+                  <div class="control-block">
+                    <div class="control-label-row">
+                      <label class="control-label" for="quality-range">{html_lib.escape(t['lbl_quality'])}</label>
+                      <span id="quality-val" class="range-val">92%</span>
+                    </div>
+                    <input id="quality-range" class="studio-range" type="range" min="8" max="100" step="1" value="92">
+                  </div>
+                  <div class="control-block">
+                    <label class="control-label" for="output-max-width">{html_lib.escape(t['lbl_max_width'])}</label>
+                    <select id="output-max-width" class="studio-select">
+                      <option value="0" selected>{html_lib.escape(t['opt_max_native'])}</option>
+                      <option value="1920">{html_lib.escape(t.get('opt_mw_1920', '1920 px (Full HD)'))}</option>
+                      <option value="1200">{html_lib.escape(t.get('opt_mw_1200', '1200 px (Blog / Portal)'))}</option>
+                      <option value="1080">{html_lib.escape(t.get('opt_mw_1080', '1080 px (Instagram)'))}</option>
+                      <option value="800">{html_lib.escape(t.get('opt_mw_800', '800 px (Web Light)'))}</option>
+                    </select>
+                  </div>
+                </div>
+                <div class="control-block">
+                  <label class="toggle-chip" for="smart-scale">
+                    <input id="smart-scale" type="checkbox" checked>
+                    <span>{html_lib.escape(t['lbl_smart_scale'])}</span>
+                  </label>
+                </div>
+                <select id="export-format" class="sr-only" tabindex="-1" aria-hidden="true">
+                  <option value="image/jpeg" selected>{html_lib.escape(t['opt_jpg'])}</option>
+                  <option value="image/webp">{html_lib.escape(t['opt_webp'])}</option>
+                  <option value="image/png">{html_lib.escape(t['opt_png'])}</option>
+                  <option value="application/pdf">{html_lib.escape(t['opt_pdf'])}</option>
+                </select>
+              </div>
+            </details>
           </div>
         </div>
 
@@ -644,7 +835,7 @@ def render_homepage_html(lang_code, href_code, is_rtl, t):
             {
                 "@type": "WebApplication",
                 "@id": f"{page_url}#app",
-                "name": f'{t["brand_name"]} Exact Image Size Reducer in KB',
+                "name": f'{t["brand_name"]} Photo Resizer in KB',
                 "url": page_url,
                 "applicationCategory": "MultimediaApplication",
                 "applicationSubCategory": "SoftwareApplication",
@@ -652,6 +843,7 @@ def render_homepage_html(lang_code, href_code, is_rtl, t):
                 "browserRequirements": "Requires HTML5 Canvas and JavaScript",
                 "featureList": [
                     "11-step binary-search exact KB compression (10 KB, 20 KB, 50 KB, 100 KB, 200 KB, or custom Min-Max KB)",
+                    "Percentage scaling (10% to 150%) and interactive 8-handle visual aspect cropping",
                     "Unit conversion across px, cm, mm, and inches at 72, 96, 150, and 300 DPI",
                     "Batch compression for up to 20 images with pure JavaScript ZIP and single-page PDF 1.4 export",
                     "White background cleaner for passport photos and handwritten exam signatures locally in browser RAM",
@@ -718,12 +910,16 @@ def render_homepage_html(lang_code, href_code, is_rtl, t):
   </main>
   <div id="mobile-sticky-bar" class="mobile-sticky-bar" aria-live="polite">
     <div class="mobile-sticky-info">
-      <strong id="sticky-kb-val" class="num" data-sticky-kb>0 KB</strong>
-      <span id="mobile-size-sub" class="mobile-sticky-sub" data-mobile-size>{html_lib.escape(t['mobile_ready_sub'])}</span>
+      <strong id="sticky-kb-val" class="num" data-sticky-kb>Ready</strong>
+      <span id="mobile-size-sub" class="mobile-sticky-sub" data-mobile-size>{html_lib.escape(t_local['mobile_ready_sub'])}</span>
     </div>
-    <a href="#result-card" class="mobile-sticky-cta">{html_lib.escape(t['mobile_see_result'])} &darr;</a>
+    <div class="mobile-sticky-actions">
+      <button id="sticky-dl-btn" type="button" class="mobile-sticky-dl">{html_lib.escape(t_local['btn_download_short'])}</button>
+      <a id="sticky-cta-btn" href="#result-card" class="mobile-sticky-cta">{html_lib.escape(t_local['sticky_result_btn'])} &darr;</a>
+    </div>
   </div>
 {footer_html(t_local)}
+{i18n_script_html(t_local)}
 {SITE_SCRIPTS}
 </body>
 </html>
@@ -737,7 +933,7 @@ def build_split_pages(en):
         <p class="hero-subtitle">Boost undersized JPG, PNG, WebP, or PDF photos cleanly up to 20 KB, 50 KB, 100 KB, 200 KB, 500 KB, or 1024 KB without losing visual sharpness.</p>
       </div>
 
-      <div class="studio-grid">
+      <div id="tool-shell" class="studio-grid">
         <div class="controls-panel">
 {upload_step_html(en, drop_title="Drop small photos (e.g. 8 KB or 15 KB) to increase KB", drop_hint="Supports 1 to 20 JPG, PNG, WebP images or Ctrl+V paste")}
 
@@ -775,7 +971,7 @@ def build_split_pages(en):
           </div>
         </div>
 
-{result_card_html(en, demo_notice="Sample lightweight 140 x 110 px image loaded under 18 KB so you can test increasing photo KB up to 100 KB or 500 KB instantly.", download_label="Download Increased Photo")}
+{result_card_html(en, demo_notice="Sample lightweight 140 x 110 px image loaded under 18 KB so you can test increasing photo KB up to 100 KB or 500 KB instantly.", download_label="Download JPG")}
       </div>
     </section>
 
@@ -795,7 +991,7 @@ def build_split_pages(en):
         <p class="hero-subtitle">Resize passport size photo 3.5 x 4.5 cm at 300 DPI, US Visa 2 x 2 in, or 140 x 60 px exam signatures with white background cleanup and 10 to 20 KB or 20 to 50 KB limits.</p>
       </div>
 
-      <div class="studio-grid">
+      <div id="tool-shell" class="studio-grid">
         <div class="controls-panel">
 {upload_step_html(en, drop_title="Drop passport photo or handwritten signature image", drop_hint="Clean gray backgrounds automatically to pure #ffffff white")}
 
@@ -807,6 +1003,9 @@ def build_split_pages(en):
                 <option value="visa-2x2">US Visa / OCI / PAN Square (2 x 2 in @ 300 DPI = 600 x 600 px)</option>
                 <option value="sig-140x60">Exam Signature Standard (140 x 60 px)</option>
                 <option value="ig-1080">Large Document Sheet (1080 px Max)</option>
+                <option value="yt-1280x720">YouTube Thumbnail (1280 x 720 px)</option>
+                <option value="ig-story-1080x1920">Instagram Story (1080 x 1920 px)</option>
+                <option value="a4-300">A4 Print Sheet (2480 x 3508 px @ 300 DPI)</option>
                 <option value="original">Keep Original Pixel Dimensions</option>
               </select>
             </div>
@@ -873,47 +1072,38 @@ def build_split_pages(en):
                   </div>
                 </div>
 
-                <div class="controls-2col">
+                <div class="controls-lock-row">
                   <div class="control-block">
                     <label class="control-label" for="dim-width">Width</label>
                     <input id="dim-width" class="studio-input" type="number" min="0.1" step="any" value="3.5">
                   </div>
+                  <label class="lock-padlock-btn" for="lock-aspect" title="Lock Aspect Ratio" aria-label="Lock Aspect Ratio">
+                    <input id="lock-aspect" type="checkbox" checked class="sr-only">
+                    <svg class="icon-lock" viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>
+                  </label>
                   <div class="control-block">
                     <label class="control-label" for="dim-height">Height</label>
                     <input id="dim-height" class="studio-input" type="number" min="0.1" step="any" value="4.5">
                   </div>
                 </div>
 
-                <div class="slot-actions">
-                  <label class="toggle-chip" for="lock-aspect">
-                    <input id="lock-aspect" type="checkbox" checked>
-                    <span>Lock Aspect Ratio</span>
-                  </label>
-                  <button id="btn-rot-90" class="btn-ghost" type="button">Rotate 90&deg;</button>
-                  <button id="btn-flip-h" class="btn-ghost" type="button">Flip H</button>
+                <div class="control-block">
+                  <label class="control-label" for="output-max-width">Max Width Cap</label>
+                  <select id="output-max-width" class="studio-select">
+                    <option value="0" selected>Exact Preset Width</option>
+                    <option value="1920">1920 px</option>
+                    <option value="1200">1200 px</option>
+                    <option value="1080">1080 px</option>
+                    <option value="800">800 px</option>
+                  </select>
                 </div>
 
-                <div class="controls-2col">
-                  <div class="control-block">
-                    <label class="control-label" for="output-max-width">Max Width Cap</label>
-                    <select id="output-max-width" class="studio-select">
-                      <option value="0" selected>Exact Preset Width</option>
-                      <option value="1920">1920 px</option>
-                      <option value="1200">1200 px</option>
-                      <option value="1080">1080 px</option>
-                      <option value="800">800 px</option>
-                    </select>
-                  </div>
-                  <div class="control-block">
-                    <label class="control-label" for="export-format">Output Format</label>
-                    <select id="export-format" class="studio-select">
-                      <option value="image/jpeg" selected>JPG (Required by Exam Portals)</option>
-                      <option value="image/webp">WebP</option>
-                      <option value="image/png">PNG</option>
-                      <option value="application/pdf">PDF</option>
-                    </select>
-                  </div>
-                </div>
+                <select id="export-format" class="sr-only" tabindex="-1" aria-hidden="true">
+                  <option value="image/jpeg" selected>JPG (Required by Exam Portals)</option>
+                  <option value="image/webp">WebP</option>
+                  <option value="image/png">PNG</option>
+                  <option value="application/pdf">PDF</option>
+                </select>
 
                 <div class="control-block">
                   <label class="toggle-chip" for="smart-scale">
@@ -934,7 +1124,7 @@ def build_split_pages(en):
           </div>
         </div>
 
-{result_card_html(en, demo_notice="Sample portrait loaded with off-white studio backdrop so you can see White Background Cleaner and 20 to 50 KB passport resizing right away.", download_label="Download Passport / Sign JPG")}
+{result_card_html(en, demo_notice="Sample portrait loaded with off-white studio backdrop so you can see White Background Cleaner and 20 to 50 KB passport resizing right away.", download_label="Download JPG")}
       </div>
     </section>
 
@@ -1138,9 +1328,13 @@ def build_split_pages(en):
       <strong id="sticky-kb-val" class="num" data-sticky-kb>Ready</strong>
       <span id="mobile-size-sub" class="mobile-sticky-sub" data-mobile-size>Local KB preview ready</span>
     </div>
-    <a href="#result-card" class="mobile-sticky-cta">See Result &darr;</a>
+    <div class="mobile-sticky-actions">
+      <button id="sticky-dl-btn" type="button" class="mobile-sticky-dl">Download</button>
+      <a id="sticky-cta-btn" href="#result-card" class="mobile-sticky-cta">Result &darr;</a>
+    </div>
   </div>
 {footer_html(en)}
+{i18n_script_html(en)}
 {SITE_SCRIPTS}
 </body>
 </html>

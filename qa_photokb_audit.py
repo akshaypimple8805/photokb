@@ -11,6 +11,7 @@ Verifies:
 - dir="rtl" for ar/ur/he/fa/ps and 72-option #lang-switcher + 73-way hreflang
 """
 
+import argparse
 import hashlib
 import html as html_lib
 import json
@@ -33,29 +34,42 @@ SHARED_IDS = [
 ]
 
 WORKBENCH_BASE_IDS = SHARED_IDS + [
-    "calculator", "mobile-sticky-bar", "drop-zone", "file-input", "batch-list",
-    "btn-load-demo", "btn-clear-files", "demo-notice",
-    "kb-presets", "more-options-drawer",
-    "dim-preset-select", "dim-unit", "dim-width", "dim-height", "lock-aspect", "dpi-select",
-    "btn-rot-90", "btn-flip-h", "whiten-bg", "whiten-threshold", "smart-scale",
+    "calculator", "tool-shell", "mobile-sticky-bar", "sticky-dl-btn", "sticky-cta-btn",
+    "drop-zone", "file-input", "batch-list", "btn-load-demo", "btn-clear-files", "demo-notice",
+    "more-options-drawer", "dim-preset-select", "dim-unit", "dim-width", "dim-height",
+    "lock-aspect", "dpi-select", "canvas-action-toolbar", "btn-rot-left", "btn-rot-90",
+    "btn-flip-h", "btn-quick-crop", "whiten-bg", "whiten-threshold", "smart-scale",
     "quality-range", "quality-val", "output-max-width", "export-format", "quick-format-pills",
-    "result-card", "preview-canvas", "split-compare-toggle", "ba-slider-range", "ba-slider-handle",
-    "orig-size-badge", "new-size-badge", "size-delta-badge", "output-dims",
-    "btn-download", "btn-download-zip", "btn-copy",
+    "result-card", "preview-canvas", "crop-overlay", "split-compare-toggle",
+    "ba-slider-range", "ba-slider-handle", "orig-size-badge", "new-size-badge",
+    "size-delta-badge", "output-dims", "btn-download", "btn-download-zip", "btn-copy", "i18n-data",
 ]
 
 HOME_REQUIRED_IDS = WORKBENCH_BASE_IDS + [
-    "target-kb-input", "min-kb-input", "quick-howto",
+    "kb-presets", "target-kb-input", "min-kb-input", "quick-howto",
+    "resize-mode-tabs", "tab-panel-kb", "tab-panel-pct", "tab-panel-dims", "tab-panel-crop",
+    "pct-presets", "scale-pct-range", "scale-pct-val", "pct-dims-readout",
+    "unit-pills", "crop-ratio-pills", "btn-apply-crop", "btn-reset-crop",
 ]
 
 SPLIT_REQUIRED_IDS = {
     "increase-photo-size-in-kb": WORKBENCH_BASE_IDS + [
-        "increase-kb-input", "upscale-factor", "quick-howto",
+        "kb-presets", "increase-kb-input", "upscale-factor", "quick-howto",
     ],
     "passport-photo-signature-kb": WORKBENCH_BASE_IDS + [
-        "target-kb-input", "min-kb-input", "quick-howto",
+        "kb-presets", "target-kb-input", "min-kb-input", "quick-howto",
     ],
 }
+
+I18N_REQUIRED_KEYS = (
+    "btn_load_demo", "btn_download", "btn_download_short", "btn_download_pdf",
+    "btn_download_zip", "btn_copy", "btn_copied", "lbl_orig_badge", "lbl_new_badge",
+    "mobile_ready_sub", "mobile_see_result", "sticky_result_btn",
+    "toast_cleared", "toast_copied", "toast_crop_applied", "toast_crop_reset",
+    "toast_zip_ready", "toast_zip_building", "toast_pdf_ready",
+    "toast_err_invalid", "toast_err_batch_max", "toast_err_encode",
+    "toast_err_clipboard", "lbl_remove",
+)
 
 LEGAL_SLUGS = {"about", "contact", "privacy-policy", "disclaimer", "terms"}
 
@@ -82,6 +96,10 @@ def has_id(html_text, dom_id):
 
 
 def main():
+    parser = argparse.ArgumentParser(description="QA audit for PhotoKB")
+    parser.add_argument("--skip-locales", action="store_true", help="Skip missing-key and untranslated-es checks on non-English locales before translation.")
+    args = parser.parse_args()
+
     errors = []
 
     required_root = [
@@ -124,10 +142,11 @@ def main():
             "DEFLATE", "DCT", "JPEG COM", "tEXt", "PKZIP", "PDF 1.4", "0xFF", "0xFE",
             "Aadhaar", "Play Store", "Finder", "Explorer", "Full HD", "RGB", "OCI", "US Visa",
             "round", "Centimeters", "Pixels", "Width", "Height", "Formula", "Instagram", "HD", "Galaxy",
+            "YouTube", "Reel", "Demo Photo",
         ),
     )
 
-    if not (115 <= len(en) <= 280):
+    if not (115 <= len(en) <= 285):
         errors.append(f"EN_KEY_COUNT_OUT_OF_RANGE:{len(en)}")
     for k, v in en.items():
         if "\u2014" in v or "--" in v or "Direct Answer:" in v:
@@ -139,7 +158,7 @@ def main():
         if not jp.exists():
             continue
         present_langs += 1
-        if code == "en":
+        if code == "en" or args.skip_locales:
             continue
         data = json.loads(jp.read_text(encoding="utf-8"))
         missing = [k for k in en if k not in data]
@@ -275,6 +294,23 @@ def main():
                 errors.append("TERMS_MISSING_INDIA_LAW")
 
         if is_home_or_locale or folder in SPLIT_REQUIRED_IDS:
+            if not (args.skip_locales and is_home_or_locale and folder != ""):
+                if ">0 KB<" in txt or ">0 x 0 px<" in txt or ": 0 KB<" in txt:
+                    errors.append(f"PLACEHOLDER_0KB_FLASH:{rel}")
+                for h2_txt in re.findall(r"<h2[^>]*>([\s\S]*?)</h2>", txt, flags=re.I):
+                    if re.search(r"\bGuide\b", strip_tags(h2_txt), flags=re.I):
+                        errors.append(f"BANNED_GUIDE_H2:{rel}:{strip_tags(h2_txt)}")
+            m_i18n = re.search(r'<script id="i18n-data" type="application/json">([\s\S]*?)</script>', txt)
+            if not m_i18n:
+                errors.append(f"MISSING_I18N_DATA:{rel}")
+            else:
+                try:
+                    i18n_obj = json.loads(m_i18n.group(1))
+                    missing_rt = [k for k in I18N_REQUIRED_KEYS if not i18n_obj.get(k)]
+                    if missing_rt:
+                        errors.append(f"MISSING_I18N_KEYS:{rel}:{missing_rt[:5]}")
+                except Exception as exc:
+                    errors.append(f"INVALID_I18N_DATA:{rel}:{exc}")
             vis_faqs = [
                 (html_lib.unescape(q).strip(), html_lib.unescape(a).strip())
                 for q, a in re.findall(r'<details class="faq-item"[^>]*>\s*<summary>([\s\S]*?)</summary>\s*<p>([\s\S]*?)</p>', txt)
@@ -300,7 +336,7 @@ def main():
             extra_sm = sorted(sm_urls - html_urls)
             errors.append(f"SITEMAP_PARITY_ERR:missing={missing_sm[:5]}:extra={extra_sm[:5]}")
 
-    if (SITE / "es" / "index.html").exists() and (SITE / "index.html").exists():
+    if not args.skip_locales and (SITE / "es" / "index.html").exists() and (SITE / "index.html").exists():
         def body_chunks(html_text):
             m = re.search(r"<main[^>]*>([\s\S]*?)</main>", html_text)
             t = re.sub(r"<script[\s\S]*?</script>|<style[\s\S]*?</style>", " ", m.group(1) if m else html_text)

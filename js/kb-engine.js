@@ -78,6 +78,42 @@
       heightPx: 0,
       minKB: 0,
       targetKB: 0
+    },
+    'ig-story-1080x1920': {
+      id: 'ig-story-1080x1920',
+      label: 'Instagram Story / Reel (1080 x 1920 px)',
+      unit: 'px',
+      width: 1080,
+      height: 1920,
+      dpi: 96,
+      widthPx: 1080,
+      heightPx: 1920,
+      minKB: 0,
+      targetKB: 0
+    },
+    'yt-1280x720': {
+      id: 'yt-1280x720',
+      label: 'YouTube Thumbnail (1280 x 720 px)',
+      unit: 'px',
+      width: 1280,
+      height: 720,
+      dpi: 96,
+      widthPx: 1280,
+      heightPx: 720,
+      minKB: 0,
+      targetKB: 0
+    },
+    'a4-300': {
+      id: 'a4-300',
+      label: 'A4 Print Sheet (21 x 29.7 cm @ 300 DPI)',
+      unit: 'cm',
+      width: 21,
+      height: 29.7,
+      dpi: 300,
+      widthPx: 2480,
+      heightPx: 3508,
+      minKB: 0,
+      targetKB: 0
     }
   };
 
@@ -99,6 +135,125 @@
     var r = ((Math.round(Number(deg) || 0) % 360) + 360) % 360;
     if (r === 90 || r === 180 || r === 270) return r;
     return 0;
+  }
+
+  function rotateDeg(deg, delta) {
+    return normRot((Number(deg) || 0) + (Number(delta) || 0));
+  }
+
+  function rotateLeft(deg) {
+    return rotateDeg(deg, -90);
+  }
+
+  function rotateRight(deg) {
+    return rotateDeg(deg, 90);
+  }
+
+  /**
+   * Normalize a visual crop rectangle { x, y, w, h } into [0..1] bounds.
+   */
+  function normalizeCropRect(cropRect) {
+    if (!cropRect || typeof cropRect !== 'object') {
+      return { x: 0, y: 0, w: 1, h: 1 };
+    }
+    var rawX = Number(cropRect.x);
+    var rawY = Number(cropRect.y);
+    var rawW = Number(cropRect.w);
+    var rawH = Number(cropRect.h);
+    if (!isFinite(rawX)) rawX = 0;
+    if (!isFinite(rawY)) rawY = 0;
+    if (!isFinite(rawW) || rawW <= 0) rawW = 1;
+    if (!isFinite(rawH) || rawH <= 0) rawH = 1;
+
+    var x = clamp(rawX, 0, 0.99);
+    var y = clamp(rawY, 0, 0.99);
+    var w = clamp(rawW, 0.01, 1 - x);
+    var h = clamp(rawH, 0.01, 1 - y);
+    return {
+      x: Number(x.toFixed(6)),
+      y: Number(y.toFixed(6)),
+      w: Number(w.toFixed(6)),
+      h: Number(h.toFixed(6))
+    };
+  }
+
+  /**
+   * Compute integer source pixel crop box (sx, sy, sw, sh) before rotation/flip/resize.
+   */
+  function computeCroppedDims(natW, natH, cropRect) {
+    var srcW = Math.max(1, Math.round(Number(natW) || 1));
+    var srcH = Math.max(1, Math.round(Number(natH) || 1));
+    var cr = normalizeCropRect(cropRect);
+    var sx = clamp(Math.round(cr.x * srcW), 0, Math.max(0, srcW - 1));
+    var sy = clamp(Math.round(cr.y * srcH), 0, Math.max(0, srcH - 1));
+    var sw = clamp(Math.round(cr.w * srcW), 1, srcW - sx);
+    var sh = clamp(Math.round(cr.h * srcH), 1, srcH - sy);
+    return {
+      sx: sx,
+      sy: sy,
+      sw: sw,
+      sh: sh,
+      cropRect: cr
+    };
+  }
+
+  function transformNormPoint(u, v, rot, flipH, inverse) {
+    var r = normRot(rot);
+    var f = Boolean(flipH);
+    var x = u - 0.5;
+    var y = v - 0.5;
+    var rx, ry;
+    if (!inverse) {
+      var fx = f ? -x : x;
+      var fy = y;
+      if (r === 90) {
+        rx = -fy; ry = fx;
+      } else if (r === 180) {
+        rx = -fx; ry = -fy;
+      } else if (r === 270) {
+        rx = fy; ry = -fx;
+      } else {
+        rx = fx; ry = fy;
+      }
+      return { x: rx + 0.5, y: ry + 0.5 };
+    }
+    if (r === 90) {
+      rx = y; ry = -x;
+    } else if (r === 180) {
+      rx = -x; ry = -y;
+    } else if (r === 270) {
+      rx = -y; ry = x;
+    } else {
+      rx = x; ry = y;
+    }
+    return {
+      x: (f ? -rx : rx) + 0.5,
+      y: ry + 0.5
+    };
+  }
+
+  function sourceCropToVisualRect(cropRect, rot, flipH) {
+    var cr = normalizeCropRect(cropRect);
+    var p1 = transformNormPoint(cr.x, cr.y, rot, flipH, false);
+    var p2 = transformNormPoint(cr.x + cr.w, cr.y + cr.h, rot, flipH, false);
+    return normalizeCropRect({
+      x: Math.min(p1.x, p2.x),
+      y: Math.min(p1.y, p2.y),
+      w: Math.abs(p2.x - p1.x),
+      h: Math.abs(p2.y - p1.y)
+    });
+  }
+
+  function visualRectToSourceCrop(visRect, rot, flipH) {
+    var vr = normalizeCropRect(visRect);
+    var p1 = transformNormPoint(vr.x, vr.y, rot, flipH, true);
+    var p2 = transformNormPoint(vr.x + vr.w, vr.y + vr.h, rot, flipH, true);
+    return normalizeCropRect({
+      x: Math.min(p1.x, p2.x),
+      y: Math.min(p1.y, p2.y),
+      w: Math.abs(p2.x - p1.x),
+      h: Math.abs(p2.y - p1.y)
+    });
   }
 
   /**
@@ -147,12 +302,13 @@
   }
 
   /**
-   * Compute target pixel dimensions for resizing, exam presets, rotation, and upscaling.
+   * Compute target pixel dimensions for cropping, rotation, percentage scaling, exam presets, and upscaling.
    */
   function computeTargetDims(natW, natH, opts) {
     var o = opts || {};
-    var srcW = Math.max(1, Math.round(Number(natW) || 1));
-    var srcH = Math.max(1, Math.round(Number(natH) || 1));
+    var cropped = computeCroppedDims(natW, natH, o.cropRect);
+    var srcW = cropped.sw;
+    var srcH = cropped.sh;
     var rot = normRot(o.rot);
     var swapped = rot === 90 || rot === 270;
     var effW = swapped ? srcH : srcW;
@@ -167,6 +323,8 @@
     var lockAspect = o.lockAspect !== false;
     var upscaleFactor = Number(o.upscaleFactor || 1);
     if (!isFinite(upscaleFactor) || upscaleFactor <= 0) upscaleFactor = 1;
+    var hasScalePct = o.scalePercent != null && o.scalePercent !== '' && isFinite(Number(o.scalePercent)) && Number(o.scalePercent) > 0;
+    var scalePercent = hasScalePct ? clamp(Number(o.scalePercent), 10, 150) : 100;
 
     var reqW = toPixels(o.width, unit, dpi);
     var reqH = toPixels(o.height, unit, dpi);
@@ -191,6 +349,9 @@
         outW = reqW > 0 ? reqW : toPixels(presetObj.width, presetObj.unit, pDpi);
         outH = reqH > 0 ? reqH : toPixels(presetObj.height, presetObj.unit, pDpi);
       }
+    } else if (hasScalePct && (o.preferScalePercent || (reqW === 0 && reqH === 0))) {
+      outW = Math.max(1, Math.round(effW * (scalePercent / 100)));
+      outH = Math.max(1, Math.round(effH * (scalePercent / 100)));
     } else if (reqW > 0 && reqH > 0) {
       outW = reqW;
       outH = reqH;
@@ -223,10 +384,12 @@
       height: Math.max(1, Math.round(outH)),
       effNatW: effW,
       effNatH: effH,
+      crop: cropped,
       rot: rot,
       dpi: dpi,
       unit: unit,
-      preset: presetKey
+      preset: presetKey,
+      scalePercent: scalePercent
     };
   }
 
@@ -932,6 +1095,14 @@
   return {
     EXAM_PRESETS: EXAM_PRESETS,
     PAPER_SIZES_PT: PAPER_SIZES_PT,
+    normRot: normRot,
+    rotateDeg: rotateDeg,
+    rotateLeft: rotateLeft,
+    rotateRight: rotateRight,
+    normalizeCropRect: normalizeCropRect,
+    computeCroppedDims: computeCroppedDims,
+    sourceCropToVisualRect: sourceCropToVisualRect,
+    visualRectToSourceCrop: visualRectToSourceCrop,
     toPixels: toPixels,
     fromPixels: fromPixels,
     computeTargetDims: computeTargetDims,
