@@ -954,7 +954,7 @@
     function setCropOverlayOpen(open, skipRender) {
       var overlay = $('crop-overlay');
       var quickCropBtn = $('btn-quick-crop');
-      state.cropOverlayOpen = Boolean(open) && Boolean(overlay);
+      state.cropOverlayOpen = Boolean(open) && Boolean(overlay) && Boolean(getActiveItem());
       if (overlay) {
         overlay.hidden = !state.cropOverlayOpen;
         overlay.style.touchAction = 'none';
@@ -1233,6 +1233,70 @@
       scheduleRender(true);
     }
 
+    function setActionControlsEnabled(hasItem) {
+      var ids = [
+        'btn-download', 'btn-copy', 'sticky-dl-btn',
+        'btn-rot-left', 'btn-rot-90', 'btn-flip-h',
+        'btn-quick-crop', 'split-compare-toggle',
+        'btn-apply-crop', 'btn-reset-crop'
+      ];
+      ids.forEach(function (id) {
+        var el = $(id);
+        if (el) el.disabled = !hasItem;
+      });
+    }
+
+    function paintEmptyPreviewCanvas() {
+      var pw = 900;
+      var ph = 520;
+      if (previewCanvas.width !== pw || previewCanvas.height !== ph) {
+        previewCanvas.width = pw;
+        previewCanvas.height = ph;
+      }
+      var ctx = previewCanvas.getContext('2d');
+      if (!ctx) return;
+      var isDark = document.documentElement.getAttribute('data-theme') === 'dark';
+      ctx.clearRect(0, 0, pw, ph);
+      ctx.fillStyle = isDark ? '#131c31' : '#f8fafc';
+      ctx.fillRect(0, 0, pw, ph);
+
+      ctx.strokeStyle = isDark ? '#334155' : '#cbd5e1';
+      ctx.lineWidth = 3;
+      ctx.setLineDash([12, 10]);
+      ctx.strokeRect(36, 36, pw - 72, ph - 72);
+      ctx.setLineDash([]);
+
+      ctx.fillStyle = isDark ? '#1e293b' : '#eff6ff';
+      ctx.beginPath();
+      ctx.arc(pw / 2, ph / 2 - 44, 42, 0, Math.PI * 2);
+      ctx.fill();
+
+      ctx.strokeStyle = isDark ? '#60a5fa' : '#2563eb';
+      ctx.lineWidth = 4;
+      ctx.lineCap = 'round';
+      ctx.lineJoin = 'round';
+      ctx.beginPath();
+      ctx.moveTo(pw / 2, ph / 2 - 26);
+      ctx.lineTo(pw / 2, ph / 2 - 62);
+      ctx.moveTo(pw / 2 - 14, ph / 2 - 48);
+      ctx.lineTo(pw / 2, ph / 2 - 62);
+      ctx.lineTo(pw / 2 + 14, ph / 2 - 48);
+      ctx.stroke();
+
+      var dzTitle = qs($('drop-zone'), '.drop-zone-title');
+      var promptTxt = (dzTitle && dzTitle.textContent) || tx('drop_title', 'Drop 1 to 20 photos here or click to upload');
+      var demoHint = tx('btn_load_demo', 'Demo Photo');
+
+      ctx.fillStyle = isDark ? '#e2e8f0' : '#0f172a';
+      ctx.font = 'bold 26px system-ui, -apple-system, Segoe UI, Roboto, sans-serif';
+      ctx.textAlign = 'center';
+      ctx.fillText(promptTxt.slice(0, 56), pw / 2, ph / 2 + 38);
+
+      ctx.fillStyle = isDark ? '#94a3b8' : '#475569';
+      ctx.font = '600 18px system-ui, -apple-system, Segoe UI, Roboto, sans-serif';
+      ctx.fillText(demoHint, pw / 2, ph / 2 + 74);
+    }
+
     function clearPreviewState() {
       state.lastOutputCanvas = null;
       state.lastOrigCanvas = null;
@@ -1241,14 +1305,19 @@
       state.lastDims = null;
       state.lastFinalBlob = null;
       setCropOverlayOpen(false, true);
-      var ctx = previewCanvas.getContext('2d');
-      if (ctx) {
-        ctx.clearRect(0, 0, previewCanvas.width, previewCanvas.height);
+      setActionControlsEnabled(false);
+      var demoNotice = $('demo-notice');
+      if (demoNotice) demoNotice.hidden = true;
+      var baHandle = $('ba-slider-handle');
+      if (baHandle) baHandle.hidden = true;
+      paintEmptyPreviewCanvas();
+      if ($('orig-size-badge')) $('orig-size-badge').textContent = tx('lbl_orig_badge', 'Before') + ': -- KB';
+      if ($('new-size-badge')) $('new-size-badge').textContent = tx('lbl_new_badge', 'After') + ': -- KB';
+      if ($('size-delta-badge')) {
+        $('size-delta-badge').textContent = '--';
+        $('size-delta-badge').classList.remove('is-smaller', 'is-larger');
       }
-      if ($('orig-size-badge')) $('orig-size-badge').textContent = tx('lbl_orig_badge', 'Before') + ': 0 KB';
-      if ($('new-size-badge')) $('new-size-badge').textContent = tx('lbl_new_badge', 'After') + ': 0 KB';
-      if ($('size-delta-badge')) $('size-delta-badge').textContent = '0%';
-      if ($('output-dims')) $('output-dims').textContent = '0 × 0 px';
+      if ($('output-dims')) $('output-dims').textContent = '-- × -- px';
       renderBatchList();
       updatePctReadout();
       updateStickyBar(0, null);
@@ -1447,6 +1516,8 @@
         clearPreviewState();
         return;
       }
+      setActionControlsEnabled(true);
+      syncSplitUI();
 
       var token = ++state.renderToken;
       processItem(item, state.cropOverlayOpen).then(function (res) {
@@ -2471,7 +2542,7 @@
     }
 
     readInitialDOM();
-    loadDemoSample();
+    clearPreviewState();
   }
 
   function boot() {

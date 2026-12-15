@@ -347,7 +347,7 @@ def result_card_html(t, demo_notice=None, download_label=None):
             </div>
           </div>
 
-          <div id="demo-notice">{html_lib.escape(d_notice)}</div>
+          <div id="demo-notice" hidden>{html_lib.escape(d_notice)}</div>
 
           <div id="canvas-action-toolbar" class="canvas-toolbar" role="toolbar" aria-label="Canvas quick actions">
             <button id="btn-rot-left" type="button" class="toolbar-btn" title="{html_lib.escape(t['btn_rot_left'])}" aria-label="{html_lib.escape(t['btn_rot_left'])}">
