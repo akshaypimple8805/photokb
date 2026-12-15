@@ -910,7 +910,7 @@ def render_homepage_html(lang_code, href_code, is_rtl, t):
   </main>
   <div id="mobile-sticky-bar" class="mobile-sticky-bar" aria-live="polite">
     <div class="mobile-sticky-info">
-      <strong id="sticky-kb-val" class="num" data-sticky-kb>Ready</strong>
+      <strong id="sticky-kb-val" class="num" data-sticky-kb>{html_lib.escape(t_local['lbl_new_badge'])}</strong>
       <span id="mobile-size-sub" class="mobile-sticky-sub" data-mobile-size>{html_lib.escape(t_local['mobile_ready_sub'])}</span>
     </div>
     <div class="mobile-sticky-actions">
@@ -1325,7 +1325,7 @@ def build_split_pages(en):
   </main>
   <div id="mobile-sticky-bar" class="mobile-sticky-bar" aria-live="polite">
     <div class="mobile-sticky-info">
-      <strong id="sticky-kb-val" class="num" data-sticky-kb>Ready</strong>
+      <strong id="sticky-kb-val" class="num" data-sticky-kb>{html_lib.escape(en['lbl_new_badge'])}</strong>
       <span id="mobile-size-sub" class="mobile-sticky-sub" data-mobile-size>Local KB preview ready</span>
     </div>
     <div class="mobile-sticky-actions">
