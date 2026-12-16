@@ -8,5 +8,5 @@
 
 ## Policies
 - Zero server uploads: all HTML5 Canvas, ZIP, and PDF work runs locally in browser RAM.
-- Contact: marathijosh143@gmail.com
+- Contact: kpimple234+photokb@gmail.com
 - Legal pages: /about/, /contact/, /privacy-policy/, /disclaimer/, /terms/
