@@ -1,9 +1,9 @@
-const CACHE_NAME = "photokb-343e441b";
+const CACHE_NAME = "photokb-a8308226";
 const PRECACHE = [
   "/",
-  "/styles.css?v=343e441b",
-  "/js/kb-engine.js?v=343e441b",
-  "/js/kb-ui.js?v=343e441b",
+  "/styles.css?v=a8308226",
+  "/js/kb-engine.js?v=a8308226",
+  "/js/kb-ui.js?v=a8308226",
   "/site.webmanifest"
 ];
 

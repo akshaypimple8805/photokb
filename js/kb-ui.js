@@ -329,7 +329,7 @@
     var btn = $('btn-copy-email');
     if (!btn) return;
     btn.addEventListener('click', function () {
-      var email = btn.getAttribute('data-email') || 'kpimple234+photokb@gmail.com';
+      var email = btn.getAttribute('data-email') || 'marathijosh143@gmail.com';
       var orig = btn.dataset.origLabel || btn.textContent;
       btn.dataset.origLabel = orig;
 
